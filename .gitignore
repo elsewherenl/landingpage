@@ -1,10 +1,28 @@
 CLAUDE.md
 
-# Gated artist pages, local only until the artist is signed up
-elias.html
-images/elias/
-images/responsive/elias-*
-images/wall/elias-*
+# Elias Kepplinger (deployed but password-gated, noindex): full-size originals and unused images
+images/elias/Elias_About_Climber.png
+images/elias/Elias_About_Forest.png
+images/elias/Elias_About_Water.jpg
+images/elias/Elias_About_Water_web.jpg
+images/elias/Elias_Hero_Original.png
+images/elias/Elias_Hero_Skiers.png
+images/elias/Elias_Hero_Windmills.png
+images/elias/Elias_Hero_Windmills_web.jpg
+images/elias/Elias_Hero_web.jpg
+images/elias/Elias_Styria.jpg
+images/elias/Elias_The_Moving_Mountain.jpg
+images/elias/Elias_Untitled_4.jpg
+images/elias/Elias_Untitled_4_web.jpg
+images/elias/Elias_Untitled_Glacier.jpg
+images/elias/Elias_Untitled_Plateau.png
+images/elias/Elias_Untitled_Switzerland.jpg
+images/elias/Elias_Work_3.png
+images/responsive/elias-kepplinger-about-water-*
+images/responsive/elias-kepplinger-hero-[0-9]*
+images/responsive/elias-kepplinger-hero-windmills-*
+images/responsive/elias-kepplinger-untitled-4-*
+images/wall/elias-kepplinger-untitled-pines.webp
 
 # Jésula Toussaint Visser (public): full-size originals and the unused portrait
 images/jesula/Jesula 1.jpg
