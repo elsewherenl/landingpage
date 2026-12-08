@@ -471,143 +471,253 @@
             margin-top: 1.5rem;
         }
 
-        /* Intro: text about 60%, images about 40% (same split as About) */
-        .sourcing-intro {
+        /* Art Sourcing layout (trial, 2026-12-08): three editorial sections.
+           1. Intro text left, first interior large on the right.
+           2. Second interior left, "A considered approach." right.
+           3. The four services in a numbered row, then the contact block.
+           Up to 960px everything stacks in one column. */
+        .sourcing-page {
+            --terracotta-red: #95392E;
+            --body-ink: rgba(44, 44, 44, 0.8);
+        }
+
+        /* Main heading about 25% larger than About's */
+        .sourcing-page .text-block h1 {
+            font-size: 2.625rem;
+            line-height: 1.15;
+        }
+
+        @media (min-width: 1280px) {
+            .sourcing-page .text-block h1 {
+                font-size: 2.75rem;
+                line-height: 1.15;
+            }
+        }
+
+        /* Body copy a little darker than About's */
+        .sourcing-page .text-block .subtitle {
+            color: var(--body-ink);
+        }
+
+        /* Sections 1 and 2 interlock as two staggered columns:
+           left, the intro text with the dark interior under it; right, the
+           fireplace with "A considered approach." under it. Each photo
+           sits beside the other column's text, so there's no empty space
+           under the short intro. Top-aligned, so the title starts exactly
+           where About's does. */
+        .sourcing-editorial {
             display: grid;
-            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-            gap: 4rem;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+            column-gap: 4.5rem;
             align-items: start;
         }
 
-        .sourcing-images {
+        .sourcing-col {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
-            width: min(100%, 26rem);
-            justify-self: end;
+            gap: 4.5rem;
         }
 
-        .sourcing-images figure {
+        /* Right column as wide as the fireplace photo (about 530px tall at
+           most). The left column is a little narrower, and the right one
+           starts right after the gap, so the two photos sit closer
+           together (about 55-70px closer than with equal columns). */
+        .sourcing-col--right {
+            width: 100%;
+            max-width: 44rem;
+            justify-self: start;
+        }
+
+        .sourcing-editorial .text-block {
+            max-width: 30rem;
+        }
+
+        .sourcing-figure {
             margin: 0;
         }
 
-        .sourcing-images img {
+        .sourcing-figure img {
             display: block;
             width: 100%;
             height: auto;
         }
 
-        /* Phones and portrait tablets (up to 960px, where the Menu button
-           takes over): one column, in the order intro text, photos, services,
-           contact. Side by side, the columns are too narrow below this. */
-        @media (max-width: 960px) {
-            .sourcing-intro {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .sourcing-text {
-                display: contents;
-            }
-
-            .sourcing-block { order: 1; }
-            .sourcing-images { order: 2; }
-            .services-block { order: 3; margin-top: 0; }
-            .contact-block { order: 4; margin-top: 0; }
-
-            /* Full width on phones; capped on tablets so the 826px photo
-               isn't stretched past what it can show sharply */
-            .sourcing-images {
-                width: 100%;
-                max-width: 34rem;
-                justify-self: start;
-            }
+        /* The dark interior is only 826px wide, so it's kept smaller to
+           stay sharp (about 480px tall) */
+        .sourcing-figure--dark {
+            max-width: 32rem;
         }
 
-        /* Services: a row of four, each with its name above a hairline and a
-           short description below. No gap between columns (padding instead),
-           so the hairlines read as one continuous line. */
+        /* Underlined text CTAs: "Discuss your project →", "Get in touch →" */
+        .sourcing-cta {
+            display: inline-block;
+            margin-top: 1.2rem;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--deep-charcoal);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.35em;
+            text-decoration-color: rgba(44, 44, 44, 0.4);
+            letter-spacing: 0.01em;
+            transition: text-decoration-color 0.3s ease;
+        }
+
+        .sourcing-cta:hover {
+            text-decoration-color: currentColor;
+        }
+
+        /* Services: heading, a hairline, then four numbered columns */
         .services-block {
-            margin-top: 1.2rem; /* plus the last paragraph's 0.8rem: about 32px, as on About */
+            margin-top: 4.5rem;
+        }
+
+        .services-block h2 {
+            margin-bottom: 1.25rem;
         }
 
         .service-list {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            margin-top: 1.5rem;
-            padding: 0;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            column-gap: 2.5rem;
+            margin: 0;
+            padding: 1.5rem 0 0;
+            border-top: 1px solid rgba(44, 44, 44, 0.15);
         }
 
-        /* Each service spans two rows of the list's grid (subgrid), so the names
-           in a row share one height and their underlines stay level even when
-           one name wraps onto two lines */
-        .service-list li {
-            display: grid;
-            grid-row: span 2;
-            grid-template-rows: subgrid;
-            row-gap: 0;
-            padding-right: 2rem;
+        .service-num {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: var(--terracotta-red);
+            margin-bottom: 0.6rem;
+            font-variant-numeric: tabular-nums;
         }
 
         .service-list h3 {
             font-family: 'SuisseIntl', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            letter-spacing: 0.01em;
+            font-size: 1.05rem;
+            font-weight: 400;
+            letter-spacing: 0.005em;
+            line-height: 1.35;
             color: var(--deep-charcoal);
-            /* Shrinks to the name, so its line is exactly as long as the name */
-            justify-self: start;
-            align-self: end;
-            padding-bottom: 0.9rem;
-            border-bottom: 1px solid rgba(44, 44, 44, 0.15);
+            margin-bottom: 0.6rem;
         }
 
         .text-block .service-list p {
-            margin: 0.9rem 0 2rem;
-            color: rgba(44, 44, 44, 0.68);
-        }
-
-        /* No extra space under the last row; the next section sets the gap */
-        .text-block .service-list li:nth-last-child(-n + 2) p {
-            margin-bottom: 0;
-        }
-
-        @media (max-width: 768px) {
-            .service-list li {
-                padding-right: 1.25rem;
-            }
-
-            .text-block .service-list p {
-                margin-bottom: 1.75rem;
-            }
-        }
-
-        /* Narrowest phones: one service per row */
-        @media (max-width: 359px) {
-            .service-list {
-                grid-template-columns: 1fr;
-            }
-
-            .text-block .service-list li:nth-last-child(2) p {
-                margin-bottom: 1.75rem;
-            }
-
-            .service-list li {
-                padding-right: 0;
-            }
+            margin: 0;
+            color: var(--body-ink);
         }
 
         .contact-block {
-            margin-top: 2rem; /* about 32px, as above "Working with elsewhere." */
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(44, 44, 44, 0.15);
+            max-width: none;
         }
 
-        /* A little more room than a normal paragraph (0.8rem) between the
-           sentence and the links */
         .text-block .contact-intro {
-            margin-bottom: 1.2rem;
+            max-width: 36rem;
+            margin-bottom: 0;
         }
 
+        .contact-block .sourcing-cta {
+            margin-top: 1rem;
+        }
+
+        .contact-alt {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.5rem;
+        }
+
+        .contact-alt a {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: color 0.3s ease;
+        }
+
+        .contact-alt a:hover {
+            color: var(--deep-charcoal);
+        }
+
+        /* Phones and portrait tablets: one column. Each section reads text
+           first, then its photograph; services become a numbered list with
+           hairlines between them. */
+        @media (max-width: 960px) {
+            /* One column, in reading order: intro, fireplace, approach,
+               dark interior */
+            .sourcing-editorial {
+                display: flex;
+                flex-direction: column;
+                gap: 2.5rem;
+            }
+
+            .sourcing-col {
+                display: contents;
+            }
+
+            .sourcing-intro-text { order: 1; }
+            .sourcing-figure--fireplace { order: 2; }
+            .sourcing-approach-text { order: 3; margin-top: 1rem; }
+            .sourcing-figure--dark { order: 4; max-width: 34rem; }
+
+            .sourcing-editorial .text-block {
+                max-width: 36rem;
+            }
+
+            .services-block {
+                margin-top: 3.5rem;
+            }
+
+            .service-list {
+                grid-template-columns: 1fr;
+                padding-top: 0;
+                border-top: 0;
+            }
+
+            .service-list li {
+                display: grid;
+                grid-template-columns: 2.5rem minmax(0, 1fr);
+                padding: 1.4rem 0;
+                border-bottom: 1px solid rgba(44, 44, 44, 0.12);
+            }
+
+            .service-list li:first-child {
+                padding-top: 0.4rem;
+            }
+
+            .service-list li:last-child {
+                border-bottom: 0;
+            }
+
+            .service-num {
+                grid-row: span 2;
+                margin: 0;
+                padding-top: 0.2rem;
+            }
+
+            .service-list h3 {
+                margin-bottom: 0.3rem;
+            }
+
+            .contact-block {
+                margin-top: 2rem;
+                padding-top: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sourcing-page .text-block h1 {
+                font-size: 2.4rem;
+            }
+        }
         .text-block p {
             font-size: 1rem;
             font-weight: 300;
@@ -1062,68 +1172,75 @@
         </div>
     </header>
 
-    <main class="about-container">
-        <!-- Intro: heading, copy, services and contact on the left (about 60%), the two interiors
-             stacked on the right at one width, each at its own shape. The image
-             column is capped at 26rem so the 826px photo stays sharp on Retina
-             screens and the stack doesn't tower over the text. -->
-        <div class="sourcing-intro">
-            <div class="sourcing-text">
-            <section class="text-block sourcing-block">
-                <h1>Art Sourcing &amp; Advisory</h1>
+    <main class="about-container sourcing-page">
+        <!-- Layout trial (2026-12-08): staggered editorial columns, then services and contact. The previous
+             layout is in git (commit 659adc7). -->
+        <div class="sourcing-editorial">
+            <div class="sourcing-col sourcing-col--left">
+                <section class="text-block sourcing-intro-text">
+                    <h1>Art Sourcing &amp; Advisory</h1>
 
-                <p class="subtitle">We work with private collectors, interior designers, architects, and commercial clients to source and curate contemporary photography for their spaces.</p>
+                    <p class="subtitle">We work with private collectors, interior designers, architects, and commercial clients to source and curate contemporary photography for their spaces.</p>
 
-                <p class="subtitle">Our curatorial practice extends beyond the artists we represent. Drawing on <a href="/spotlight" class="text-link">ongoing research</a> and international artist relationships, we identify distinctive works that respond to the character, creative vision, and requirements of each project.</p>
+                    <a href="#contact" class="sourcing-cta">Discuss your project &rarr;</a>
+                </section>
 
-                <p class="subtitle">From individual artworks to wider collections, we offer a personalised approach, guiding clients through artwork selection, production, and framing.</p>
-            </section>
-
-            <!-- What we offer: sits under the intro in the left column, beside the
-                 photos, with the four services two by two (one column on the
-                 narrowest phones) -->
-            <section class="text-block services-block">
-                <h2>Working with elsewhere.</h2>
-
-                <ul class="service-list">
-                    <li>
-                        <h3>Collection access</h3>
-                        <p>Discover works from our <a href="/artists" class="text-link">curated collection</a>.</p>
-                    </li>
-                    <li>
-                        <h3>Sourcing &amp; curation</h3>
-                        <p>Photography sourced and selected for your space and vision.</p>
-                    </li>
-                    <li>
-                        <h3>Production &amp; framing</h3>
-                        <p>Advice on sizing, printing, and framing.</p>
-                    </li>
-                    <li>
-                        <h3>Delivery &amp; installation</h3>
-                        <p>Coordination of delivery and installation as required.</p>
-                    </li>
-                </ul>
-            </section>
-
-            <section class="text-block contact-block">
-                <h2>Have a project in mind?</h2>
-                <p class="subtitle contact-intro">Whether you&rsquo;re looking for an individual artwork or sourcing photography for a larger project, we&rsquo;d love to hear from you.</p>
-                <div class="contact-links">
-                    <a href="mailto:hello@elsewherecollective.nl?subject=Art%20sourcing%20enquiry">hello@elsewherecollective.nl</a>
-                    <a href="https://www.instagram.com/elsewhere___collective" target="_blank" rel="noopener">@elsewhere<span class="ig-handle-dash">___</span>collective</a>
-                </div>
-            </section>
+                <figure class="sourcing-figure sourcing-figure--dark">
+                    <picture><source type="image/webp" srcset="images/responsive/sourcing-dark-interior-480.webp 480w, images/responsive/sourcing-dark-interior-826.webp 826w" sizes="(max-width: 960px) min(calc(100vw - 3rem), 34rem), 32rem"><img src="images/sourcing/sourcing-dark-interior_web.jpg" alt="Two large framed black-and-white portrait photographs in a dark, warmly lit lounge with zebra-print chairs and a glass coffee table" width="826" height="779" loading="lazy" decoding="async"></picture>
+                </figure>
             </div>
 
-            <div class="sourcing-images">
-                <figure>
-                    <picture><source type="image/webp" srcset="images/responsive/sourcing-living-room-fireplace-480.webp 480w, images/responsive/sourcing-living-room-fireplace-800.webp 800w, images/responsive/sourcing-living-room-fireplace-1200.webp 1200w, images/responsive/sourcing-living-room-fireplace-1400.webp 1400w" sizes="(max-width: 960px) min(calc(100vw - 3rem), 34rem), 26rem"><img src="images/sourcing/sourcing-living-room-fireplace_web.jpg" alt="A framed colour photograph above a sideboard in a Parisian living room with a marble fireplace, gilt mirror, and herringbone floor" width="1400" height="1050" fetchpriority="high" decoding="async"></picture>
+            <div class="sourcing-col sourcing-col--right">
+                <figure class="sourcing-figure sourcing-figure--fireplace">
+                    <picture><source type="image/webp" srcset="images/responsive/sourcing-living-room-fireplace-480.webp 480w, images/responsive/sourcing-living-room-fireplace-800.webp 800w, images/responsive/sourcing-living-room-fireplace-1200.webp 1200w, images/responsive/sourcing-living-room-fireplace-1400.webp 1400w" sizes="(max-width: 960px) calc(100vw - 3rem), min(44vw, 44rem)"><img src="images/sourcing/sourcing-living-room-fireplace_web.jpg" alt="A framed colour photograph above a sideboard in a Parisian living room with a marble fireplace, gilt mirror, and herringbone floor" width="1400" height="1050" fetchpriority="high" decoding="async"></picture>
                 </figure>
-                <figure>
-                    <picture><source type="image/webp" srcset="images/responsive/sourcing-dark-interior-480.webp 480w, images/responsive/sourcing-dark-interior-826.webp 826w" sizes="(max-width: 960px) min(calc(100vw - 3rem), 34rem), 26rem"><img src="images/sourcing/sourcing-dark-interior_web.jpg" alt="Two large framed black-and-white portrait photographs in a dark, warmly lit lounge with zebra-print chairs and a glass coffee table" width="826" height="779" loading="lazy" decoding="async"></picture>
-                </figure>
+
+                <section class="text-block sourcing-approach-text">
+                    <h2>A considered approach.</h2>
+
+                    <p class="subtitle">Our curatorial practice extends beyond the artists we represent. Drawing on <a href="/spotlight" class="text-link">ongoing research</a> and international artist relationships, we identify distinctive works that respond to the character, creative vision, and requirements of each project.</p>
+
+                    <p class="subtitle">From individual artworks to wider collections, we offer a personalised approach, guiding clients through artwork selection, production, and framing.</p>
+                </section>
             </div>
         </div>
+
+        <section class="text-block services-block">
+            <h2>Working with elsewhere.</h2>
+
+            <ol class="service-list">
+                <li>
+                    <span class="service-num" aria-hidden="true">01</span>
+                    <h3>Collection access</h3>
+                    <p>Discover works from our <a href="/artists" class="text-link">curated collection</a>.</p>
+                </li>
+                <li>
+                    <span class="service-num" aria-hidden="true">02</span>
+                    <h3>Sourcing &amp; curation</h3>
+                    <p>Photography sourced and selected for your space and vision.</p>
+                </li>
+                <li>
+                    <span class="service-num" aria-hidden="true">03</span>
+                    <h3>Production &amp; framing</h3>
+                    <p>Advice on sizing, printing, and framing.</p>
+                </li>
+                <li>
+                    <span class="service-num" aria-hidden="true">04</span>
+                    <h3>Delivery &amp; installation</h3>
+                    <p>Coordination of delivery and installation as required.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="text-block contact-block" id="contact">
+            <h2>Have a project in mind?</h2>
+            <p class="subtitle contact-intro">Whether you&rsquo;re looking for an individual artwork or sourcing photography for a larger project, we&rsquo;d love to hear from you.</p>
+            <a href="mailto:hello@elsewherecollective.nl?subject=Art%20sourcing%20enquiry" class="sourcing-cta">Get in touch &rarr;</a>
+            <div class="contact-alt">
+                <a href="mailto:hello@elsewherecollective.nl?subject=Art%20sourcing%20enquiry">hello@elsewherecollective.nl</a>
+                <a href="https://www.instagram.com/elsewhere___collective" target="_blank" rel="noopener">@elsewhere<span class="ig-handle-dash">___</span>collective</a>
+            </div>
+        </section>
     </main>
 
     <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
