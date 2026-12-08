@@ -222,7 +222,7 @@
             '.nlp-media{display:none}' +
             '.nlp-title{font-size:2rem;margin-bottom:14px}' +
             '.nlp-text{font-size:.95rem}' +
-            '.nlp-giveaway{display:none}' +
+            '.nlp-giveaway{margin-top:12px;font-size:.85rem}' +
             '.nlp-form{margin-top:24px;gap:12px}' +
             '.nlp-close{top:4px;right:4px}' +
         '}' +
