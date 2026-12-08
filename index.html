@@ -576,6 +576,28 @@
             color: var(--text-muted);
         }
 
+        /* Image count on a tile with a series: sits on the image's bottom-right
+           corner (the caption starts where the image ends) */
+        .grid-item-label {
+            position: relative;
+        }
+
+        .grid-item-count {
+            position: absolute;
+            right: 0.6rem;
+            bottom: calc(100% + 0.6rem);
+            z-index: 1;
+            font-family: 'SuisseIntl', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            color: var(--deep-charcoal);
+            background: rgba(243, 239, 233, 0.82);
+            padding: 0.3rem 0.45rem;
+            pointer-events: none;
+        }
+
         .gallery-header {
             display: flex;
             flex-direction: column;
@@ -1092,6 +1114,26 @@
             width: 100%;
             max-width: var(--fullscreen-image-width, 480px);
             padding: 0;
+        }
+
+        .fullscreen-caption .caption-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .fullscreen-caption .caption-count {
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .fullscreen-caption .caption-count[hidden] {
+            display: none;
         }
 
         .fullscreen-caption .caption-title {
@@ -1719,116 +1761,17 @@
                 <div class="grid-layout grid-layout--4">
                 <div class="grid-col">
                     
-                        <article class="grid-item" data-index="0" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="0" data-theme="">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Torre San Giovanni, by Murray Ballard" width="500" height="390" loading="eager" fetchpriority="high">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Cube, by Orestis Ilias" width="500" height="380" loading="eager" fetchpriority="high">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Torre San Giovanni</h3>
-                                    <p class="a">Murray Ballard</p>
+                                    <h3 class="t">The Cube</h3>
+                                    <p class="a">Orestis Ilias</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
                         <article class="grid-item" data-index="5" data-theme="Cultural Exchange">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Teoswa, by Yimin Chen" width="500" height="380" loading="lazy">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Teoswa</h3>
-                                    <p class="a">Yimin Chen</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="9" data-theme="Cultural Exchange">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Yellow River, by Zhang Kechun" width="500" height="390" loading="lazy">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">The Yellow River</h3>
-                                    <p class="a">Zhang Kechun</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                </div>
-                <div class="grid-col">
-                    
-                        <article class="grid-item" data-index="1" data-theme="Inner Life">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Drafted, by Jésula Toussaint Visser" width="500" height="750" loading="eager">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Drafted</h3>
-                                    <p class="a">Jésula Toussaint Visser</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="8" data-theme="Cultural Exchange">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Semi-Fiction, by Larissa Araz" width="500" height="330" loading="lazy">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Semi-Fiction</h3>
-                                    <p class="a">Larissa Araz</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="11" data-theme="Natural Worlds">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Moving Mountain, by Elias Kepplinger" width="500" height="500" loading="lazy">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">The Moving Mountain</h3>
-                                    <p class="a">Elias Kepplinger</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                </div>
-                <div class="grid-col">
-                    
-                        <article class="grid-item" data-index="2" data-theme="Cultural Exchange">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Ashes of the Arabian&#39;s Pearl, by Valentin Valette" width="500" height="630" loading="eager">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Ashes of the Arabian&#39;s Pearl</h3>
-                                    <p class="a">Valentin Valette</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="6" data-theme="Natural Worlds">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Somewhere in Africa, by Brigitte Bourger" width="500" height="390" loading="lazy">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Somewhere in Africa</h3>
-                                    <p class="a">Brigitte Bourger</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="10" data-theme="Cultural Exchange">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Restricted Images, by Patrick Waterhouse" width="500" height="390" loading="lazy">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Restricted Images</h3>
-                                    <p class="a">Patrick Waterhouse</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                </div>
-                <div class="grid-col">
-                    
-                        <article class="grid-item" data-index="3" data-theme="Cultural Exchange">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Horse / Men, by Nad E Ali" width="500" height="330" loading="eager">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Horse / Men</h3>
-                                    <p class="a">Nad E Ali</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="4" data-theme="Cultural Exchange">
                             <figure>
                                 <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Rhodanie, by Bertrand Stofleth" width="500" height="390" loading="lazy">
                                 <figcaption class="grid-item-label">
@@ -1838,12 +1781,114 @@
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="7" data-theme="Natural Worlds">
+                        <article class="grid-item" data-index="9" data-theme="Inner Life">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Spectra, by Julien Lacroix" width="500" height="750" loading="lazy">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Photograph by Viktor Kostenko" width="500" height="500" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <h3 class="t">Untitled</h3>
+                                    <p class="a">Viktor Kostenko</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                </div>
+                <div class="grid-col">
+                    
+                        <article class="grid-item" data-index="1" data-theme="Cultural Exchange">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Horse / Men, by Nad E Ali" width="500" height="330" loading="eager">
+                                <figcaption class="grid-item-label">
+                                    <span class="grid-item-count" aria-hidden="true">1 / 6</span>
+                                    <h3 class="t">Horse / Men</h3>
+                                    <p class="a">Nad E Ali</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="4" data-theme="Cultural Exchange">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Ice Fishers, by Aleksey Kondratyev" width="500" height="400" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <h3 class="t">Ice Fishers</h3>
+                                    <p class="a">Aleksey Kondratyev</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="7" data-theme="Inner Life">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Lake, by Alyssa Warren" width="500" height="390" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <h3 class="t">The Lake</h3>
+                                    <p class="a">Alyssa Warren</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="10" data-theme="Cultural Exchange">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Semi-Fiction, by Larissa Araz" width="500" height="330" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <span class="grid-item-count" aria-hidden="true">1 / 5</span>
+                                    <h3 class="t">Semi-Fiction</h3>
+                                    <p class="a">Larissa Araz</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                </div>
+                <div class="grid-col">
+                    
+                        <article class="grid-item" data-index="2" data-theme="Natural Worlds">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Moving Mountain, by Elias Kepplinger" width="500" height="500" loading="eager">
+                                <figcaption class="grid-item-label">
+                                    <h3 class="t">The Moving Mountain</h3>
+                                    <p class="a">Elias Kepplinger</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="6" data-theme="Natural Worlds">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Till Mines Do Us Part, by Ece Gökalp" width="500" height="630" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <span class="grid-item-count" aria-hidden="true">1 / 6</span>
+                                    <h3 class="t">Till Mines Do Us Part</h3>
+                                    <p class="a">Ece Gökalp</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="11" data-theme="Inner Life">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Half Remembered, Half Imagined, by Luca Ortis" width="500" height="380" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <h3 class="t">Half Remembered, Half Imagined</h3>
+                                    <p class="a">Luca Ortis</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                </div>
+                <div class="grid-col">
+                    
+                        <article class="grid-item" data-index="3" data-theme="Natural Worlds">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Spectra, by Julien Lacroix" width="500" height="750" loading="eager">
                                 <figcaption class="grid-item-label">
                                     <h3 class="t">Spectra</h3>
                                     <p class="a">Julien Lacroix</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="8" data-theme="Cultural Exchange">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Italia on the road, by Stefan Giftthaler" width="500" height="400" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <h3 class="t">Italia on the road</h3>
+                                    <p class="a">Stefan Giftthaler</p>
                                 </figcaption>
                             </figure>
                         </article>
@@ -1853,27 +1898,27 @@
                 <div class="grid-layout grid-layout--2">
                 <div class="grid-col">
                     
-                        <article class="grid-item" data-index="0" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="0" data-theme="">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199629/Murray_Ballard_izgkrk.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Torre San Giovanni, by Murray Ballard" width="500" height="390" loading="eager" fetchpriority="high">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1776871784/Orestis_The_Cube_jzcv1z.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Cube, by Orestis Ilias" width="500" height="380" loading="eager" fetchpriority="high">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Torre San Giovanni</h3>
-                                    <p class="a">Murray Ballard</p>
+                                    <h3 class="t">The Cube</h3>
+                                    <p class="a">Orestis Ilias</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="2" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="3" data-theme="Natural Worlds">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1789929479/Valentin_Valette_sbbb1j.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Ashes of the Arabian&#39;s Pearl, by Valentin Valette" width="500" height="630" loading="eager">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Spectra, by Julien Lacroix" width="500" height="750" loading="eager">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Ashes of the Arabian&#39;s Pearl</h3>
-                                    <p class="a">Valentin Valette</p>
+                                    <h3 class="t">Spectra</h3>
+                                    <p class="a">Julien Lacroix</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="4" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="5" data-theme="Cultural Exchange">
                             <figure>
                                 <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199621/Betrand_Stofleth_1_2_instli.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Rhodanie, by Bertrand Stofleth" width="500" height="390" loading="lazy">
                                 <figcaption class="grid-item-label">
@@ -1883,42 +1928,32 @@
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="6" data-theme="Natural Worlds">
+                        <article class="grid-item" data-index="7" data-theme="Inner Life">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199617/Brigitte_B_xgukvf.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Somewhere in Africa, by Brigitte Bourger" width="500" height="390" loading="lazy">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1784198482/lakeside_copy_2_g4ecul.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Lake, by Alyssa Warren" width="500" height="390" loading="lazy">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Somewhere in Africa</h3>
-                                    <p class="a">Brigitte Bourger</p>
+                                    <h3 class="t">The Lake</h3>
+                                    <p class="a">Alyssa Warren</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="8" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="9" data-theme="Inner Life">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Semi-Fiction, by Larissa Araz" width="500" height="330" loading="lazy">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1772204531/Viktor_Kostenko_iqtj9y.webp 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Photograph by Viktor Kostenko" width="500" height="500" loading="lazy">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Semi-Fiction</h3>
-                                    <p class="a">Larissa Araz</p>
+                                    <h3 class="t">Untitled</h3>
+                                    <p class="a">Viktor Kostenko</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="9" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="11" data-theme="Inner Life">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Yellow River, by Zhang Kechun" width="500" height="390" loading="lazy">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1771871847/Luca_O_amlsk2.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Half Remembered, Half Imagined, by Luca Ortis" width="500" height="380" loading="lazy">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">The Yellow River</h3>
-                                    <p class="a">Zhang Kechun</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="11" data-theme="Natural Worlds">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Moving Mountain, by Elias Kepplinger" width="500" height="500" loading="lazy">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">The Moving Mountain</h3>
-                                    <p class="a">Elias Kepplinger</p>
+                                    <h3 class="t">Half Remembered, Half Imagined</h3>
+                                    <p class="a">Luca Ortis</p>
                                 </figcaption>
                             </figure>
                         </article>
@@ -1926,52 +1961,65 @@
                 </div>
                 <div class="grid-col">
                     
-                        <article class="grid-item" data-index="1" data-theme="Inner Life">
-                            <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Drafted, by Jésula Toussaint Visser" width="500" height="750" loading="eager">
-                                <figcaption class="grid-item-label">
-                                    <h3 class="t">Drafted</h3>
-                                    <p class="a">Jésula Toussaint Visser</p>
-                                </figcaption>
-                            </figure>
-                        </article>
-                    
-                        <article class="grid-item" data-index="3" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="1" data-theme="Cultural Exchange">
                             <figure>
                                 <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Horse / Men, by Nad E Ali" width="500" height="330" loading="eager">
                                 <figcaption class="grid-item-label">
+                                    <span class="grid-item-count" aria-hidden="true">1 / 6</span>
                                     <h3 class="t">Horse / Men</h3>
                                     <p class="a">Nad E Ali</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="5" data-theme="Cultural Exchange">
+                        <article class="grid-item" data-index="2" data-theme="Natural Worlds">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765200002/Yimin_Chen_ujhcpr.png 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Teoswa, by Yimin Chen" width="500" height="380" loading="lazy">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="The Moving Mountain, by Elias Kepplinger" width="500" height="500" loading="eager">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Teoswa</h3>
-                                    <p class="a">Yimin Chen</p>
+                                    <h3 class="t">The Moving Mountain</h3>
+                                    <p class="a">Elias Kepplinger</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
-                        <article class="grid-item" data-index="7" data-theme="Natural Worlds">
+                        <article class="grid-item" data-index="4" data-theme="Cultural Exchange">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1796666191/Spectra_xegrut.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Spectra, by Julien Lacroix" width="500" height="750" loading="lazy">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Ice Fishers, by Aleksey Kondratyev" width="500" height="400" loading="lazy">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Spectra</h3>
-                                    <p class="a">Julien Lacroix</p>
+                                    <h3 class="t">Ice Fishers</h3>
+                                    <p class="a">Aleksey Kondratyev</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="6" data-theme="Natural Worlds">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1792002067/Latmos_6w_m_b1elt6.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Till Mines Do Us Part, by Ece Gökalp" width="500" height="630" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <span class="grid-item-count" aria-hidden="true">1 / 6</span>
+                                    <h3 class="t">Till Mines Do Us Part</h3>
+                                    <p class="a">Ece Gökalp</p>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    
+                        <article class="grid-item" data-index="8" data-theme="Cultural Exchange">
+                            <figure>
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Italia on the road, by Stefan Giftthaler" width="500" height="400" loading="lazy">
+                                <figcaption class="grid-item-label">
+                                    <h3 class="t">Italia on the road</h3>
+                                    <p class="a">Stefan Giftthaler</p>
                                 </figcaption>
                             </figure>
                         </article>
                     
                         <article class="grid-item" data-index="10" data-theme="Cultural Exchange">
                             <figure>
-                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Restricted Images, by Patrick Waterhouse" width="500" height="390" loading="lazy">
+                                <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_250,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 250w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_375,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 375w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_500,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 500w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_750,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 750w" sizes="(max-width: 768px) 45vw, 22vw" alt="Semi-Fiction, by Larissa Araz" width="500" height="330" loading="lazy">
                                 <figcaption class="grid-item-label">
-                                    <h3 class="t">Restricted Images</h3>
-                                    <p class="a">Patrick Waterhouse</p>
+                                    <span class="grid-item-count" aria-hidden="true">1 / 5</span>
+                                    <h3 class="t">Semi-Fiction</h3>
+                                    <p class="a">Larissa Araz</p>
                                 </figcaption>
                             </figure>
                         </article>
@@ -1980,7 +2028,7 @@
                 </div>
                 <!-- GENERATED:GRID:END -->
                 </div>
-                <script type="application/json" id="gridData">[{"title":"Torre San Giovanni","artist":"Murray Ballard","caption":"A wreck of a migrant boat in Salento, southern Italy. From Ballard's series Ghosts in the Field, exploring how the region is being reshaped by an ecological crisis, tourism, and old local folklore, this work speaks to today's societal issues where leisure and crisis can sit alongside each other.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1765199629/Murray_Ballard_izgkrk.jpg","width":500,"height":390},{"title":"Drafted","artist":"Jésula Toussaint Visser","caption":"A self-portrait of becoming. An imagined version of the self before it takes shape.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1785853977/Jesula_Toussaint_Visser_Drafted_-_Elsewhere_Collective_2smaller_ty9lsm.jpg","width":500,"height":750,"artist_page":"/jesula"},{"title":"Ashes of the Arabian's Pearl","artist":"Valentin Valette","caption":"Exploring the dynamics of economic development in Oman, through those who build the nation and those it is built for.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1789929479/Valentin_Valette_sbbb1j.jpg","width":500,"height":630},{"title":"Horse / Men","artist":"Nad E Ali","caption":"Each year in Lahore, Pakistan, the Shiʿi Muslim community gathers for the Shabih-e Zuljanah processions, commemorating the martyrdom of Imam Husayn (peace be upon him).\n\nCentred around horses representing his revered steed, Zuljanah, the processions become spaces of collective remembrance, faith, and shared identity.\n\nIn Horse / Men, Nad offers a personal reflection on these rituals, focusing on the relationship between the horses, their caretakers, and the surrounding crowds.\n\nAmid the intensity of the procession, the horses both disrupt and direct the movement of people, becoming points of stillness and grace.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg","width":500,"height":330,"artist_page":"/nad"},{"title":"Rhodanie","artist":"Bertrand Stofleth","caption":"Walking the Rhône river from source to sea, Stofleth finds the small and everyday along its grand course.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1765199621/Betrand_Stofleth_1_2_instli.jpg","width":500,"height":390},{"title":"Teoswa","artist":"Yimin Chen","caption":"Born in the steel labyrinth of Shenzhen, I felt little belonging to its restless skyline. Instead, I was drawn to the villages where human warmth lingers, where fading traditions still breathe. Teoswa is a journey into the ancestral echoes of his mother's hometown - the Teochew region of Guangdong - and an intimate search for the meaning of home.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1765200002/Yimin_Chen_ujhcpr.png","width":500,"height":380},{"title":"Somewhere in Africa","artist":"Brigitte Bourger","caption":"Figures in motion - from a series on lives by the sea.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1765199617/Brigitte_B_xgukvf.jpg","width":500,"height":390},{"title":"Spectra","artist":"Julien Lacroix","caption":"Spectra began with a dream of the Dent du Géant rising out of the Arctic Ocean. Julien uses photomontage to rearrange elements of his own mountain photographs, creating landscapes that feel familiar yet ambiguous. Somewhere between reality and imagination, he invites us to question how we perceive the natural world.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796666191/Spectra_xegrut.jpg","width":500,"height":750},{"title":"Semi-Fiction","artist":"Larissa Araz","caption":"In Semi-Fiction, Larissa draws on her own life and on fiction to imagine the communities and places she belongs to. Some of the places have since disappeared, whilst others never existed.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1795177823/semi_fiction00.JPG_so1b11.jpg","width":500,"height":330},{"title":"The Yellow River","artist":"Zhang Kechun","caption":"Change and permanence along one of civilisation's great rivers.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1765199633/Zhang_The_Yellow_River_1_1_n7jibx.jpg","width":500,"height":390},{"title":"Restricted Images","artist":"Patrick Waterhouse","caption":"Working with Warlpiri artists in Central Australia, Patrick's black and white photographs of them are transformed through their traditional dot painting.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1765199633/PW_Restricted_Images_3_2_hl7yos.jpg","width":500,"height":390},{"title":"The Moving Mountain","artist":"Elias Kepplinger","caption":"Once a strong living being filled with vitality and magic, now barely kept alive by the last remaining blue ice. She appears as a human in the last years of life, unable to survive on her own, needing to be fed, needing cover when it’s too hot, unable to clean herself. Humanity tries to prevent this disappearance through technology, but we must question whether this is even possible in the face of an untameable natural world. A work dedicated to the mountain, the glacier, the untamed, and the wild, to draw attention to their disappearance.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg","width":500,"height":500}]</script>
+                <script type="application/json" id="gridData">[{"title":"The Cube","artist":"Orestis Ilias","caption":"Raw marble from Pedeli's Quarry outside Athens - source of the Parthenon. Here it sits, ready to rebuild the city.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1776871784/Orestis_The_Cube_jzcv1z.jpg","width":500,"height":380},{"title":"Horse / Men","artist":"Nad E Ali","caption":"Each year in Lahore, Pakistan, the Shiʿi Muslim community gathers for the Shabih-e Zuljanah processions, commemorating the martyrdom of Imam Husayn (peace be upon him).\n\nCentred around horses representing his revered steed, Zuljanah, the processions become spaces of collective remembrance, faith, and shared identity.\n\nIn Horse / Men, Nad offers a personal reflection on these rituals, focusing on the relationship between the horses, their caretakers, and the surrounding crowds.\n\nAmid the intensity of the procession, the horses both disrupt and direct the movement of people, becoming points of stillness and grace.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg","width":500,"height":330,"artist_page":"/nad","series":["https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741390/Nad_E_Ali_2.jpg_mtrayv.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741434/Nad_E_Ali_3.jpg_vlwnef.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741434/Nad_E_Ali_4.jpg_k89nrr.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741434/Nad_E_Ali_5.jpg_klul4l.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741435/Nad_E_Ali_6.jpg_lh6vpa.jpg"]},{"title":"The Moving Mountain","artist":"Elias Kepplinger","caption":"Once a strong living being filled with vitality and magic, now barely kept alive by the last remaining blue ice. She appears as a human in the last years of life, unable to survive on her own, needing to be fed, needing cover when it’s too hot, unable to clean herself. Humanity tries to prevent this disappearance through technology, but we must question whether this is even possible in the face of an untameable natural world. A work dedicated to the mountain, the glacier, the untamed, and the wild, to draw attention to their disappearance.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg","width":500,"height":500},{"title":"Spectra","artist":"Julien Lacroix","caption":"Spectra began with a dream of the Dent du Géant rising out of the Arctic Ocean. Julien uses photomontage to rearrange elements of his own mountain photographs, creating landscapes that feel familiar yet ambiguous. Somewhere between reality and imagination, he invites us to question how we perceive the natural world.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796666191/Spectra_xegrut.jpg","width":500,"height":750},{"title":"Ice Fishers","artist":"Aleksey Kondratyev","caption":"For generations, Kazakh fishers have set out on the frozen Ishim River. In Ice Fishers, Aleksey Kondratyev traces how this practice intersects with modern global capitalism, as fishers shelter beneath salvaged plastics and packaging from Chinese, Russian, and Western goods.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1790788504/Ice_Fishers_without_frame_lbvamm.jpg","width":500,"height":400,"artist_page":"/aleksey"},{"title":"Rhodanie","artist":"Bertrand Stofleth","caption":"Walking the Rhône river from source to sea, Stofleth finds the small and everyday along its grand course.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1765199621/Betrand_Stofleth_1_2_instli.jpg","width":500,"height":390},{"title":"Till Mines Do Us Part","artist":"Ece Gökalp","caption":"What a landscape remembers.\n\nThe Latmos region in western Turkey is home to some of the earliest Neolithic rock art and settlements. Today, this cultural landscape faces increasing threat from mining expansion.\n\nTill Mines Do Us Part explores what stands to be lost as mining threatens both the landscape and the collective memory held within it.\n\nInspired by these Neolithic artistic traditions, rocks and minerals gathered from the region are used to produce watercolours on bleached cyanotypes.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1792002067/Latmos_6w_m_b1elt6.jpg","width":500,"height":630,"series":["https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796740836/Ece_2_fkwf1f.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796740837/Ece_3_pz1ct9.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796740836/Ece_4_r4i03v.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796740836/Ece_5_yisttl.jpg","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796740835/Ece_6_wwjmxz.jpg"]},{"title":"The Lake","artist":"Alyssa Warren","caption":"Memory and imagination blur together.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1784198482/lakeside_copy_2_g4ecul.jpg","width":500,"height":390},{"title":"Italia on the road","artist":"Stefan Giftthaler","caption":"Travels through the Baroque.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1771252360/Stefan_G_Bike_Garage_io91sr.jpg","width":500,"height":400},{"title":"","artist":"Viktor Kostenko","caption":"Eternal time. A search for peace underpins Viktor's practice, inviting a moment of stillness.\n\nWorking exclusively with analog methods, process and result sit in balance.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1772204531/Viktor_Kostenko_iqtj9y.webp","width":500,"height":500},{"title":"Semi-Fiction","artist":"Larissa Araz","caption":"In Semi-Fiction, Larissa draws on her own life and on fiction to imagine the communities and places she belongs to. Some of the places have since disappeared, whilst others never existed.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1795177823/semi_fiction00.JPG_so1b11.jpg","width":500,"height":330,"series":["https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741586/Semi_Fiction2.JPG_n2dkor.webp","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741585/Semi_Fiction3.JPG_cvykah.webp","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741585/SemiFiction4.JPG_hdzbt2.webp","https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741584/SemiFiction5.JPG_t6scr7.webp"]},{"title":"Half Remembered, Half Imagined","artist":"Luca Ortis","caption":"Cloud Hidden. Working in cyanotype, landscapes are not precisely reproduced but shaped by chance and the act of making.","cloudinary_cropped_url":"https://res.cloudinary.com/dt8k6zzy8/image/upload/v1771871847/Luca_O_amlsk2.jpg","width":500,"height":380}]</script>
             </div>
         </div>
     </section>
@@ -2386,12 +2434,15 @@
 
     <div class="fullscreen-modal" id="fullscreenModal">
         <span class="close-modal" id="closeModal">&times;</span>
-        <button class="fullscreen-nav fullscreen-prev" id="prevBtn">‹</button>
-        <button class="fullscreen-nav fullscreen-next" id="nextBtn">›</button>
+        <button class="fullscreen-nav fullscreen-prev" id="prevBtn" aria-label="Previous image">‹</button>
+        <button class="fullscreen-nav fullscreen-next" id="nextBtn" aria-label="Next image">›</button>
         <div class="fullscreen-content">
             <img id="fullscreenImage" class="fullscreen-image" src="" alt="">
             <div class="fullscreen-caption">
-                <div class="caption-title" id="captionTitle"></div>
+                <div class="caption-head">
+                    <div class="caption-title" id="captionTitle"></div>
+                    <div class="caption-count" id="captionCount" hidden></div>
+                </div>
                 <div class="caption-artist" id="captionArtist"></div>
                 <div class="caption-text" id="captionText"></div>
                 <a class="caption-link" id="captionLink" href="#" hidden>Explore available works &rarr;</a>
@@ -2404,6 +2455,7 @@
     <script>
         let posts = [];
         let currentIndex = 0;
+        let currentImage = 0; // position within the current post's series
         // Touch devices have no meaningful "click the image to navigate" gesture (a
         // tap is naturally just "look at this", and swipe already handles nav) —
         // used to gate the image-click navigation added below.
@@ -2413,6 +2465,12 @@
         function optimizedUrl(url, width) {
             if (!url || !url.includes('res.cloudinary.com')) return url;
             return url.replace('/upload/', `/upload/w_${width},q_auto,f_auto/`);
+        }
+
+        // A post's images in viewing order: the hero, then any further images of
+        // the series. Mirrors seriesImages() in generate.js.
+        function seriesImages(post) {
+            return [post.cloudinary_cropped_url || post.image_url, ...(Array.isArray(post.series) ? post.series : [])].filter(Boolean);
         }
 
         function wireGridClicks(gridView) {
@@ -2443,6 +2501,7 @@
         function openFullscreen(index) {
             if (!posts[index]) return;
             currentIndex = index;
+            currentImage = 0;
             renderFullscreen();
             document.getElementById('fullscreenModal').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -2464,9 +2523,17 @@
             const syncCaptionWidth = () => {
                 content.style.setProperty('--fullscreen-image-width', img.clientWidth + 'px');
             };
+            const images = seriesImages(post);
             img.onload = syncCaptionWidth;
-            img.src = optimizedUrl(post.cloudinary_cropped_url, 1600) || post.image_url;
+            img.src = optimizedUrl(images[currentImage], 1600) || images[currentImage];
+            img.alt = post.title ? `${post.title}, by ${post.artist || ''}` : `Photograph by ${post.artist || ''}`;
             if (img.complete) syncCaptionWidth();
+            // Fetch the next image of the series ahead, so paging through it is instant
+            if (currentImage + 1 < images.length) new Image().src = optimizedUrl(images[currentImage + 1], 1600);
+
+            const count = document.getElementById('captionCount');
+            count.hidden = images.length < 2;
+            count.textContent = `${currentImage + 1} / ${images.length}`;
 
             document.getElementById('captionTitle').textContent = post.title || 'Untitled';
             document.getElementById('captionArtist').textContent = post.artist || '';
@@ -2478,13 +2545,25 @@
             link.href = post.artist_page || '#';
         }
 
+        // Paging steps through a series image by image, then on to the next post
+        // (or back to the previous one's last image). Never automatic.
         function showPrevious() {
-            currentIndex = (currentIndex - 1 + posts.length) % posts.length;
+            if (currentImage > 0) {
+                currentImage--;
+            } else {
+                currentIndex = (currentIndex - 1 + posts.length) % posts.length;
+                currentImage = seriesImages(posts[currentIndex]).length - 1;
+            }
             renderFullscreen();
         }
 
         function showNext() {
-            currentIndex = (currentIndex + 1) % posts.length;
+            if (currentImage < seriesImages(posts[currentIndex]).length - 1) {
+                currentImage++;
+            } else {
+                currentIndex = (currentIndex + 1) % posts.length;
+                currentImage = 0;
+            }
             renderFullscreen();
         }
 

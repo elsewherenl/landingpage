@@ -192,7 +192,8 @@ function renderGridHtml(posts, aspectRatios, dimensions, { imageWidth, mobileBre
                         <article class="grid-item" data-index="${dataIndex}" data-theme="${escapeHtml(post.theme || '')}">
                             <figure>
                                 <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, imageWidth) || post.image_url)}"${srcsetUrls(post.cloudinary_cropped_url, [250, 375, 500, 750]) ? ` srcset="${escapeHtml(srcsetUrls(post.cloudinary_cropped_url, [250, 375, 500, 750]))}" sizes="(max-width: ${mobileBreakpoint}px) 45vw, 22vw"` : ''} alt="${escapeHtml(altText(post))}" width="${dims ? dims.width : ''}" height="${dims ? dims.height : ''}" loading="${isEarly ? 'eager' : 'lazy'}"${isFirst ? ' fetchpriority="high"' : ''}>
-                                <figcaption class="grid-item-label">
+                                <figcaption class="grid-item-label">${seriesImages(post).length > 1 ? `
+                                    <span class="grid-item-count" aria-hidden="true">1 / ${seriesImages(post).length}</span>` : ''}
                                     <h3 class="t">${escapeHtml(post.title || 'Untitled')}</h3>
                                     <p class="a">${escapeHtml(post.artist || '')}</p>
                                 </figcaption>
@@ -228,18 +229,28 @@ function entryIds(posts) {
 
 // dimsOf(post) gives the 800px image's width/height, so the browser reserves
 // each image's space before it loads (keeps a /spotlight#<id> jump on target)
+// A post's images in viewing order: the hero, then any further images of the
+// series (optional "series" array of Cloudinary URLs in instagram-feed.json).
+// Mirrors seriesImages() in spotlight.html.
+function seriesImages(post) {
+    return [post.cloudinary_cropped_url || post.image_url, ...(Array.isArray(post.series) ? post.series : [])].filter(Boolean);
+}
+
 function renderRailHtml(posts, originalIndexOf, idByPost, dimsOf) {
     return posts.map((post, i) => {
         const dims = dimsOf(post);
+        const count = seriesImages(post).length;
         return `
                     <article class="entry ${i % 2 === 1 ? 'is-reversed' : ''}" id="${escapeHtml(idByPost.get(post))}" data-theme="${escapeHtml(post.theme || '')}">
                         <figure class="entry-figure" data-index="${originalIndexOf(post)}">
-                            <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}" alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="lazy">
+                            <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}" alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="lazy">${count > 1 ? `
+                            <span class="entry-count" aria-hidden="true">1 / ${count}</span>` : ''}
                         </figure>
                         <div class="entry-meta">
                             <h2 class="entry-title">${escapeHtml(post.title || 'Untitled')}</h2>
                             <p class="entry-artist">${escapeHtml(post.artist || '')}</p>
-                            <p class="entry-caption">${escapeHtml(post.caption || '')}</p>${post.artist_page ? `
+                            <p class="entry-caption">${escapeHtml(post.caption || '')}</p>${count > 1 ? `
+                            <button type="button" class="entry-series" data-index="${originalIndexOf(post)}">View series (${count} images) &rarr;</button>` : ''}${post.artist_page ? `
                             <a class="entry-link" href="${escapeHtml(post.artist_page)}">Explore available works &rarr;</a>` : ''}
                         </div>
                     </article>`;
@@ -275,7 +286,9 @@ function buildSpotlightJsonLd(posts) {
                                 "@type": "Person",
                                 "name": post.artist || "Unknown"
                             },
-                            "image": optimizedUrl(post.cloudinary_cropped_url, 1600) || post.image_url,
+                            "image": seriesImages(post).length > 1
+                                ? seriesImages(post).map(url => optimizedUrl(url, 1600) || url)
+                                : optimizedUrl(post.cloudinary_cropped_url, 1600) || post.image_url,
                             "description": post.caption || ""
                         }
                     }))
@@ -827,7 +840,9 @@ async function main() {
             width: dims.width,
             height: dims.height,
             // Represented artists: the lightbox links to their page, as on Spotlights
-            ...(post.artist_page ? { artist_page: post.artist_page } : {})
+            ...(post.artist_page ? { artist_page: post.artist_page } : {}),
+            // Further images of a series: the lightbox pages through them, as on Spotlights
+            ...(seriesImages(post).length > 1 ? { series: post.series } : {})
         };
     });
     indexHtml = replaceJsonScript(indexHtml, 'gridData', gridData);
