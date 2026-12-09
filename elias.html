@@ -1430,13 +1430,22 @@ document.addEventListener('DOMContentLoaded', function() {
        work" on the right (the same two columns as the works). On phones the
        collecting note is a "+" fold-out above the series text. */
     .works-header { margin-bottom: 0; }
+    /* Top row: the index on the left, "Collecting the work" on the right
+       (the same two columns as the works), over one hairline. */
+    .works-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 3.5rem;
+        align-items: baseline; /* "Collecting the work" on the line of "Available works" */
+        padding-bottom: 2.75rem;
+        border-bottom: 1px solid var(--hairline);
+    }
+    .works-top .works-header { margin-bottom: 1rem; }
     .works-subnav {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem 2.5rem;
-        margin-top: 1rem;
-        padding-bottom: 2.25rem;
-        border-bottom: 1px solid var(--hairline);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
         font-size: 0.95rem;
         font-weight: 400;
     }
@@ -1451,6 +1460,10 @@ document.addEventListener('DOMContentLoaded', function() {
     .subnav-arrow { font-size: 0.85em; margin-left: 0.15em; }
     .works-group#moving-mountain { padding-top: 2.75rem; }
     .works-group-intro.is-split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; align-items: start; }
+    /* The series text runs on past the left column (fewer, longer lines),
+       so the works start higher */
+    #moving-mountain .series-text { grid-column: 1 / -1; max-width: 56rem; }
+    #moving-mountain .series-text .works-note { max-width: none; }
     .collecting summary {
         list-style: none;
         display: flex;
@@ -1467,12 +1480,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     @media (max-width: 900px) {
         .works-group-intro.is-split { grid-template-columns: 1fr; }
-        .works-group-intro.is-split .collecting { order: -1; margin-bottom: 2.25rem; }
+        .works-top { grid-template-columns: 1fr; row-gap: 2.25rem; }
     }
     @media (max-width: 700px) {
-        .works-subnav { padding-bottom: 1.5rem; }
-        .works-group#moving-mountain { padding-top: 0; }
-        .collecting { border-bottom: 1px solid var(--hairline); }
+        .works-top { row-gap: 1.5rem; padding-bottom: 0; }
+        .works-group#moving-mountain { padding-top: 2.25rem; }
+        .collecting { border-top: 1px solid var(--hairline); }
         .collecting summary { cursor: pointer; padding: 1rem 0; }
         .collecting[open] { padding-bottom: 1.25rem; }
         .collecting summary + .works-note { margin-top: 0; }
@@ -1524,6 +1537,10 @@ document.addEventListener('DOMContentLoaded', function() {
        their row, just above the title. */
     @media (min-width: 701px) {
         .works-grid .work-card > .work-media { align-self: end; }
+        /* Dachstein, North: a panorama, given a row of its own at full width;
+           its caption keeps one column's width */
+        .works-grid .work-card.is-wide { grid-column: 1 / -1; }
+        .works-grid .work-card.is-wide .work-caption { max-width: calc(50% - 1.75rem); }
 
     }
     /* Placeholder until Elias's portrait arrives */
@@ -1811,11 +1828,22 @@ document.addEventListener('DOMContentLoaded', function() {
     </section>
 
     <section class="works-section" id="works">
-        <div class="works-header">
-            <h2>Available works</h2>
+        <div class="works-top">
+            <div class="works-index">
+            <div class="works-header">
+                <h2>Available works</h2>
+            </div>
             <nav class="works-subnav" aria-label="Available works">
                 <a href="#moving-mountain">The Moving Mountain <span class="subnav-arrow" aria-hidden="true">&#8599;</span></a><a href="#selected-works">Selected works <span class="subnav-arrow" aria-hidden="true">&#8599;</span></a>
             </nav>
+            </div>
+            <details class="collecting" open>
+                <summary><h3 class="series-title">Collecting the work</h3><span class="collecting-icon" aria-hidden="true"></span></summary>
+                <p class="works-note">Working in analogue, Elias produces hand-printed silver gelatin photographs in the darkroom, with a particular attention to tonal depth, texture, and the physical qualities of the print.</p>
+                <p class="works-note">His photographs are available in limited editions, including hand-printed silver gelatin and archival pigment prints, accompanied by a certificate of authenticity.</p>
+                <p class="works-note">Additional sizes are available for selected works, as indicated below.</p>
+                <p class="works-note">Professional framing is available on request.</p>
+            </details>
         </div>
 
         <!-- Sizes, editions and prices mostly TBC -->
@@ -1829,13 +1857,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p class="works-note">Humanity attempts to prevent its disappearance through technology, yet the work questions whether we can truly control the natural world.</p>
                     <p class="works-note"><em>The Moving Mountain</em> is dedicated to the mountain, the glacier, the untamed and the wild, drawing attention to their disappearance.</p>
                 </div>
-                <details class="collecting" open>
-                    <summary><h3 class="series-title">Collecting the work</h3><span class="collecting-icon" aria-hidden="true"></span></summary>
-                    <p class="works-note">Working in analogue, Elias produces hand-printed silver gelatin photographs in the darkroom, with a particular attention to tonal depth, texture, and the physical qualities of the print.</p>
-                    <p class="works-note">His photographs are available in limited editions, including hand-printed silver gelatin and archival pigment prints, accompanied by a certificate of authenticity.</p>
-                    <p class="works-note">Additional sizes are available for selected works, as indicated below.</p>
-                    <p class="works-note">Professional framing is available on request.</p>
-                </details>
             </div>
             <div class="works-grid">
             <article class="work-card">
@@ -1853,7 +1874,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </article>
             <article class="work-card">
                 <div class="work-media">
-                    <figure class="lightbox-trigger" data-full="images/elias/Elias_The_Moving_Mountain_web.jpg" data-wall="images/wall/elias-kepplinger-the-moving-mountain.webp" data-title="Hoher Dachstein, Northwest (Winter 2025)" tabindex="0" role="button" aria-label="View Hoher Dachstein, Northwest (Winter 2025) fullscreen">
+                    <figure class="lightbox-trigger" data-full="images/elias/Elias_The_Moving_Mountain_web.jpg" data-wall="images/wall/elias-kepplinger-hoher-dachstein.webp" data-title="Hoher Dachstein, Northwest (Winter 2025)" tabindex="0" role="button" aria-label="View Hoher Dachstein, Northwest (Winter 2025) fullscreen">
                         <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-the-moving-mountain-480.webp 480w, images/responsive/elias-kepplinger-the-moving-mountain-800.webp 800w, images/responsive/elias-kepplinger-the-moving-mountain-1200.webp 1200w, images/responsive/elias-kepplinger-the-moving-mountain-1600.webp 1600w, images/responsive/elias-kepplinger-the-moving-mountain-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_The_Moving_Mountain_web.jpg" alt="Hoher Dachstein, Northwest (Winter 2025), by Elias Kepplinger: a jagged, snow-dusted rock ridge rising from a white slope against a pale sky" width="1996" height="2000" loading="lazy" decoding="async"></picture>
                     </figure>
                     <button type="button" class="wall-btn" aria-label="View Hoher Dachstein, Northwest (Winter 2025) framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
@@ -1867,6 +1888,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </article>
             <!-- The Moving Mountain: pine on a rocky slope (from a screenshot; swap for the full-size scan when it arrives) -->
+            <article class="work-card is-wide">
+                <div class="work-media">
+                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Work_3_web.jpg" data-wall="images/wall/elias-kepplinger-dachstein-north.webp" data-title="Dachstein, North (Winter 2025)" tabindex="0" role="button" aria-label="View Dachstein, North (Winter 2025) fullscreen">
+                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-work-3-480.webp 480w, images/responsive/elias-kepplinger-work-3-800.webp 800w, images/responsive/elias-kepplinger-work-3-1200.webp 1200w, images/responsive/elias-kepplinger-work-3-1600.webp 1600w, images/responsive/elias-kepplinger-work-3-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 90vw, 1280px"><img src="images/elias/Elias_Work_3_web.jpg" alt="Dachstein, North (Winter 2025), by Elias Kepplinger: a long, snow-streaked rocky ridge rising from a white snowfield against a pale sky" width="2000" height="1118" loading="lazy" decoding="async"></picture>
+                    </figure>
+                    <button type="button" class="wall-btn" aria-label="View Dachstein, North (Winter 2025) framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
+                </div>
+                <div class="work-caption">
+                    <h3 class="work-title">Dachstein, North (Winter 2025)</h3>
+                    <p class="work-meta">Hand-printed silver gelatin print &middot; Fomabrom 112<br>Edition of 2 (+1 Artist Proof)</p>
+                    <p class="work-price">&euro;1,950</p>
+                    <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Dachstein%2C%20North%20%28Winter%202025%29&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Dachstein%2C%20North%20%28Winter%202025%29%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
+                </div>
+            </article>
             <article class="work-card">
                 <div class="work-media">
                     <figure class="lightbox-trigger" data-full="images/elias/Elias_Moving_Mountain_Pines_web.jpg" data-title="View of Gamsfeld (Summer Dusk, 2026)" tabindex="0" role="button" aria-label="View View of Gamsfeld (Summer Dusk, 2026) fullscreen">
@@ -1892,20 +1927,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p class="work-meta">Hand-printed silver gelatin print &middot; Fomabrom 112<br>Edition of 5 (+2 Artist Proofs)</p>
                     <p class="work-price">&euro;700</p>
                     <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Hohes%20Kreuz%20%28Spring%202026%29&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Hohes%20Kreuz%20%28Spring%202026%29%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
-                </div>
-            </article>
-            <article class="work-card">
-                <div class="work-media">
-                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Work_3_web.jpg" data-wall="images/wall/elias-kepplinger-untitled-peaks.webp" data-title="Dachstein, North (Winter 2025)" tabindex="0" role="button" aria-label="View Dachstein, North (Winter 2025) fullscreen">
-                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-work-3-480.webp 480w, images/responsive/elias-kepplinger-work-3-800.webp 800w, images/responsive/elias-kepplinger-work-3-1200.webp 1200w, images/responsive/elias-kepplinger-work-3-1600.webp 1600w, images/responsive/elias-kepplinger-work-3-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Work_3_web.jpg" alt="Dachstein, North (Winter 2025), by Elias Kepplinger: a long, snow-streaked rocky ridge rising from a white snowfield against a pale sky" width="2000" height="1118" loading="lazy" decoding="async"></picture>
-                    </figure>
-                    <button type="button" class="wall-btn" aria-label="View Dachstein, North (Winter 2025) framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
-                </div>
-                <div class="work-caption">
-                    <h3 class="work-title">Dachstein, North (Winter 2025)</h3>
-                    <p class="work-meta">Hand-printed silver gelatin print &middot; Fomabrom 112<br>Edition of 2 (+1 Artist Proof)</p>
-                    <p class="work-price">&euro;1,950</p>
-                    <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Dachstein%2C%20North%20%28Winter%202025%29&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Dachstein%2C%20North%20%28Winter%202025%29%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
                 </div>
             </article>
             <article class="work-card">
@@ -2047,8 +2068,30 @@ document.addEventListener('DOMContentLoaded', function() {
     // The caption's max-width tracks the image's own rendered width so it lines
     // up flush with the image's left edge instead of the wider centered stage.
     function syncCaptionWidth() {
+        fitLightboxImage();
         lightboxStage.style.setProperty('--lightbox-image-width', lightboxImage.clientWidth + 'px');
     }
+
+    // Size the image explicitly to the largest box that fits (its own shape,
+    // within the CSS max-height and the lightbox's width), so every image,
+    // print or wall view, fills the same space whatever the browser does with
+    // a shrink-to-fit stage
+    function fitLightboxImage() {
+        var nw = lightboxImage.naturalWidth, nh = lightboxImage.naturalHeight;
+        if (!nw || !nh) return;
+        lightboxImage.style.width = '';
+        lightboxImage.style.height = '';
+        var maxH = parseFloat(getComputedStyle(lightboxImage).maxHeight);
+        var ls = getComputedStyle(lightbox);
+        var maxW = lightbox.clientWidth - parseFloat(ls.paddingLeft) - parseFloat(ls.paddingRight);
+        if (!(maxH > 0) || !(maxW > 0)) return;
+        var scale = Math.min(maxW / nw, maxH / nh);
+        lightboxImage.style.width = Math.floor(nw * scale) + 'px';
+        lightboxImage.style.height = Math.floor(nh * scale) + 'px';
+    }
+    window.addEventListener('resize', function () {
+        if (lightbox.classList.contains('active') && zoom === 1) syncCaptionWidth();
+    });
 
     function renderLightbox() {
         var trigger = triggers[currentIndex];
