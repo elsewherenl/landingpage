@@ -51,7 +51,13 @@
       "artist_handle": "https://www.instagram.com/alvinnzh/",
       "caption": "Through the alchemy of hand-manipulated photographs, I breathe life into ancient verses, revealing their profound essence and forging a harmonious fusion of ancient wisdom and contemporary vision. Inspired by Ovid's Book of Days, Alvin's works suggest a hidden magic beneath the surface of our everyday world. Each image invites us to go beyond the surface, where ancient wisdom and myths speak through contemporary vision.",
       "permalink": "https://www.instagram.com/p/DNfazTyoznV/?img_index=1",
-      "timestamp": "18/08/2025"
+      "timestamp": "18/08/2025",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828757/Book_of_Days_2_ixdtvw.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828757/Book_of_Days_3_ngwx0x.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828757/Book_of_Days_4_gviein.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828756/Book_of_Days_5_pxuwfy.jpg"
+      ]
     },
     {
       "id": "6",
@@ -314,7 +320,11 @@
       "caption": "Cloud Hidden. Working in cyanotype, landscapes are not precisely reproduced but shaped by chance and the act of making.",
       "permalink": "https://www.instagram.com/p/DU3fj_dCAvC/?img_index=1",
       "timestamp": "23/02/2026",
-      "theme": "Inner Life"
+      "theme": "Inner Life",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796829035/Luca_Ortis_2_jkyxcm.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796829033/Luca_Ortis_3_rnjzon.jpg"
+      ]
     },
     {
       "id": "28",
@@ -560,7 +570,14 @@
       "caption": "For generations, Kazakh fishers have set out on the frozen Ishim River. In Ice Fishers, Aleksey Kondratyev traces how this practice intersects with modern global capitalism, as fishers shelter beneath salvaged plastics and packaging from Chinese, Russian, and Western goods.",
       "permalink": "https://www.instagram.com/p/Dd5s8lVDhXW/?img_index=1",
       "timestamp": "30/09/2026",
-      "theme": "Cultural Exchange"
+      "theme": "Cultural Exchange",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828875/Ice_Fishers_2_u63xeu.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828874/Ice_Fishers_3_po5ltj.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828874/Ice_Fishers_4_jfkci5.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828873/Ice_Fisher_5_rclvn1.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828872/Ice_Fishers_6_yar8ht.jpg"
+      ]
     },
     {
       "id": "44",
