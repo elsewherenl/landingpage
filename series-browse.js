@@ -31,14 +31,16 @@
         '.sb-frame{position:relative;display:block;touch-action:pan-y pinch-zoom}' +
         '.sb-frame.is-inline{display:inline-block;vertical-align:top}' +
         '.sb-frame img.sb-alt{object-fit:contain;background:transparent !important}' +
+        // Thin chevrons, no background: white with a soft shadow so they read on
+        // light and dark photographs alike. The hit area stays 32px.
         '.sb-arrow{position:absolute;top:50%;z-index:2;width:32px;height:32px;margin-top:-16px;' +
-            'display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;' +
-            'background:rgba(243,239,233,.82);color:#2C2C2C;font:300 1.1rem/1 "SuisseIntl",sans-serif;' +
-            'opacity:0;transition:opacity .2s ease,background .2s ease;cursor:pointer}' +
-        '.sb-arrow:hover{background:rgba(243,239,233,.98)}' +
-        '.sb-prev{left:.6rem}.sb-next{right:.6rem}' +
-        '.sb-frame:hover .sb-arrow,.sb-arrow:focus-visible{opacity:1}' +
-        '.sb-arrow:focus-visible{outline:2px solid #2C2C2C;outline-offset:2px}' +
+            'display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;' +
+            'color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.45));' +
+            'opacity:0;transition:opacity .25s ease;cursor:pointer}' +
+        '.sb-arrow svg{width:12px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}' +
+        '.sb-prev{left:.35rem}.sb-next{right:.35rem}' +
+        '.sb-frame:hover .sb-arrow{opacity:.85}.sb-frame .sb-arrow:hover,.sb-arrow:focus-visible{opacity:1}' +
+        '.sb-arrow:focus-visible{outline:1px solid #fff;outline-offset:-4px}' +
         '@media (hover:none),(pointer:coarse){.sb-arrow{display:none}}';
     document.head.appendChild(style);
 
@@ -121,11 +123,11 @@
 
         // Mouse: arrows on hover
         if (finePointer) {
-            [['sb-prev', '‹', -1, 'Previous image'], ['sb-next', '›', 1, 'Next image']].forEach(function (a) {
+            [['sb-prev', 'M9 2 2 10l7 8', -1, 'Previous image'], ['sb-next', 'M3 2l7 8-7 8', 1, 'Next image']].forEach(function (a) {
                 var b = document.createElement('button');
                 b.type = 'button';
                 b.className = 'sb-arrow ' + a[0];
-                b.textContent = a[1];
+                b.innerHTML = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="' + a[1] + '"/></svg>';
                 b.setAttribute('aria-label', a[3]);
                 b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); step(a[2]); });
                 b.addEventListener('keydown', function (e) { e.stopPropagation(); });
