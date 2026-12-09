@@ -45,7 +45,8 @@
       "artist_handle": "https://www.instagram.com/orestis.ilias/",
       "caption": "Raw marble from Pedeli's Quarry outside Athens - source of the Parthenon. Here it sits, ready to rebuild the city.",
       "permalink": "https://www.instagram.com/p/DNXwnr2IiPL/",
-      "timestamp": "15/08/2025"
+      "timestamp": "15/08/2025",
+      "theme": "Inner Life"
     },
     {
       "id": "5",
@@ -56,6 +57,7 @@
       "caption": "Through the alchemy of hand-manipulated photographs, I breathe life into ancient verses, revealing their profound essence and forging a harmonious fusion of ancient wisdom and contemporary vision. Inspired by Ovid's Book of Days, Alvin's works suggest a hidden magic beneath the surface of our everyday world. Each image invites us to go beyond the surface, where ancient wisdom and myths speak through contemporary vision.",
       "permalink": "https://www.instagram.com/p/DNfazTyoznV/?img_index=1",
       "timestamp": "18/08/2025",
+      "theme": "Inner Life",
       "series": [
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828757/Book_of_Days_2_ixdtvw.jpg",
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796828757/Book_of_Days_3_ngwx0x.jpg",
@@ -83,7 +85,11 @@
       "caption": "I wandered from place to place, from solitude to solitude, trying to grasp their hidden essence. Little by little, it seemed to me that it was not nature itself - eternal, wild, impenetrable - that I was drawing near, but the shifting reflection of my own drifting, and the void at the heart of my existence. Of All The Wild Paths speaks to our relationship with ourselves and the landscape. Even in the wilderness there is evidence of those who came before. Through painted silhouettes Claire traces that connection between us, the landscape, and our predecessors. Her figures appear - almost ghostly - hinting at the ethereal connection between past and present.",
       "permalink": "https://www.instagram.com/p/DOLb-EFiATN/?img_index=1",
       "timestamp": "04/09/2025",
-      "theme": "Inner Life"
+      "theme": "Inner Life",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796839190/Claire_A_2_zttoi8.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796839189/Claire_A_3_hc70xd.jpg"
+      ]
     },
     {
       "id": "8",
@@ -246,7 +252,8 @@
       "artist_handle": "https://www.instagram.com/nicola.cappellari//",
       "caption": "Before the sea.",
       "permalink": "https://www.instagram.com/p/DRCO7ihiNSS/?img_index=1",
-      "timestamp": "14/11/2025"
+      "timestamp": "14/11/2025",
+      "theme": "Natural Worlds"
     },
     {
       "id": "19",
@@ -310,7 +317,8 @@
       "artist_handle": "https://www.instagram.com/coudrast/",
       "caption": "",
       "permalink": "https://www.instagram.com/p/DTaLucOCDud/",
-      "timestamp": "12/01/2026"
+      "timestamp": "12/01/2026",
+      "theme": "Inner Life"
     },
     {
       "id": "24",
@@ -389,7 +397,8 @@
       "artist_page": "/andrea",
       "caption": "",
       "permalink": "https://www.instagram.com/p/DVY7tszCFCX/",
-      "timestamp": "02/03/2026"
+      "timestamp": "02/03/2026",
+      "theme": "Inner Life"
     },
     {
       "id": "30",
@@ -468,7 +477,12 @@
       "caption": "Life inside China’s planned metropolises.",
       "permalink": "https://www.instagram.com/p/DW4CthBiAFj/?img_index=3",
       "timestamp": "08/04/2026",
-      "theme": "Cultural Exchange"
+      "theme": "Cultural Exchange",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796839065/Ghos_Witness_2_hrxitk.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796839065/Ghost_Witness_3_ewnxvr.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796839065/Ghost_Witness_4_m3jul8.jpg"
+      ]
     },
     {
       "id": "34",
