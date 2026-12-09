@@ -679,7 +679,7 @@
         @media (max-width: 600px) {
             .home-columns {
                 display: block;
-                margin: 2rem 0 1.25rem;
+                margin: 2rem 0 0.6rem; /* + the signup's own 1.5rem top margin: the same ~32px between every section on phones */
             }
 
             .home-col {
@@ -2112,6 +2112,31 @@
                 '</div>' +
             '</article>';
         }).join('');
+    })();
+    </script>
+    <script>
+    // Phones: a swipe row is as tall as its tallest card, so a shorter first
+    // card would leave extra space under its caption. Moving the tallest card
+    // to the front keeps the same gap below every section. Desktop keeps the
+    // original order (the style is cleared above 600px).
+    (function () {
+        var mq = window.matchMedia('(max-width: 600px)');
+        function arrange() {
+            document.querySelectorAll('.home-col-track').forEach(function (track) {
+                var cards = [].slice.call(track.querySelectorAll('.home-card'));
+                cards.forEach(function (c) { c.style.order = ''; });
+                if (!mq.matches || !cards.length) return;
+                var tallest = cards[0];
+                cards.forEach(function (c) { if (c.offsetHeight > tallest.offsetHeight) tallest = c; });
+                if (tallest !== cards[0]) tallest.style.order = '-1';
+                track.scrollLeft = 0;
+            });
+        }
+        arrange();
+        window.addEventListener('load', arrange);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(arrange);
+        var t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(arrange, 150); });
     })();
     </script>
 
