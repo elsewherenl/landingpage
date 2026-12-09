@@ -248,7 +248,7 @@ body {
 
 .enquire-btn {
     display: inline-block;
-    padding: 0.75rem 1.15rem;
+    padding: 0.75rem 1.8rem 0.75rem 0.5rem; /* same box as before (1.15rem each side), text nudged left to line up with the title and price */
     border: 1px solid var(--deep-charcoal);
     background: transparent;
     color: var(--deep-charcoal);
