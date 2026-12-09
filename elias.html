@@ -677,6 +677,15 @@ document.addEventListener('DOMContentLoaded', function() {
         margin-bottom: 1rem;
     }
 
+    /* A short line between the price and the Enquire button */
+    .work-size-note {
+        margin-top: -0.4rem;
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: var(--text-muted);
+    }
+
     .enquire-btn {
         display: inline-block;
         padding: 0.75rem 1.15rem;
@@ -696,6 +705,110 @@ document.addEventListener('DOMContentLoaded', function() {
     .enquire-btn:hover {
         background: var(--deep-charcoal);
         color: var(--warm-off-white);
+    }
+
+    /* Sizes: one compact row per size with its own edition, price and
+       enquiry link. The list is the grid and each row a subgrid, so the
+       columns line up across all three rows. */
+    .size-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: max-content 1fr max-content max-content;
+        column-gap: 1.1rem;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .size-row {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        align-items: baseline;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid rgba(44, 44, 44, 0.09);
+    }
+
+    .size-row:first-child {
+        border-top: 1px solid rgba(44, 44, 44, 0.09);
+    }
+
+    .size-dim {
+        font-weight: 500;
+        color: var(--deep-charcoal);
+        white-space: nowrap;
+    }
+
+    .size-cm {
+        font-weight: 400;
+        margin-left: 0.35rem;
+    }
+
+    /* Warm grey, a step darker than --warm-gray so 13px text stays legible */
+    .size-edition {
+        font-weight: 300;
+        color: #736D67;
+    }
+
+    .size-price {
+        font-weight: 500;
+        color: var(--deep-charcoal);
+        white-space: nowrap;
+        text-align: right;
+    }
+
+    .size-enquire {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        color: var(--deep-charcoal);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+        white-space: nowrap;
+    }
+
+    .size-enquire::after {
+        content: '→';
+        transition: transform 0.25s ease;
+    }
+
+    .size-enquire:hover {
+        text-decoration-line: underline;
+    }
+
+    .size-enquire:hover::after {
+        transform: translateX(3px);
+    }
+
+    .size-enquire:focus-visible {
+        outline: 2px solid var(--deep-charcoal);
+        outline-offset: 2px;
+    }
+
+    /* The work-meta line now sits directly on the size list's top rule */
+    .work-caption .work-meta {
+        margin-bottom: 0.75rem;
+    }
+
+    /* Small phones, where a card is under ~430px wide : size + price on top, edition +
+       enquire below. A container query would be neater, but containment on
+       .work-card switches off its subgrid. */
+    @media (max-width: 480px) {
+        .size-list {
+            grid-template-columns: 1fr max-content;
+        }
+        .size-row {
+            row-gap: 0.2rem;
+        }
+        .size-dim { grid-column: 1; grid-row: 1; }
+        .size-price { grid-column: 2; grid-row: 1; }
+        .size-edition { grid-column: 1; grid-row: 2; }
+        .size-enquire { grid-column: 2; grid-row: 2; justify-self: end; }
     }
 
     /* Responsive */
@@ -1312,23 +1425,106 @@ document.addEventListener('DOMContentLoaded', function() {
         aspect-ratio: 1941 / 522;
         align-self: end;
     }
-    /* Series text and collecting notes: side by side on desktop, on the same
-       two columns as the works below; stacked on narrower screens. */
-    @media (min-width: 901px) {
-        .works-intro {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            column-gap: 3.5rem;
-        }
+    /* Available works: an index of the groups under the heading, a hairline,
+       then The Moving Mountain with its text on the left and "Collecting the
+       work" on the right (the same two columns as the works). On phones the
+       collecting note is a "+" fold-out above the series text. */
+    .works-header { margin-bottom: 0; }
+    .works-subnav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 2.5rem;
+        margin-top: 1rem;
+        padding-bottom: 2.25rem;
+        border-bottom: 1px solid var(--hairline);
+        font-size: 0.95rem;
+        font-weight: 400;
     }
-    /* Every work fills its column, exactly as on aleksey.html, so the outer
-       edges line up with the About images and the middle gap matches. Photos
-       sit at the bottom of their row, just above the title, when a square
-       and a wide work share a row. */
+    .works-subnav a {
+        color: var(--deep-charcoal);
+        text-decoration: none;
+        border-bottom: 1px solid var(--hairline);
+        padding-bottom: 0.1rem;
+        transition: border-color 0.2s ease;
+    }
+    .works-subnav a:hover, .works-subnav a:focus-visible { border-bottom-color: var(--deep-charcoal); }
+    .subnav-arrow { font-size: 0.85em; margin-left: 0.15em; }
+    .works-group#moving-mountain { padding-top: 2.75rem; }
+    .works-group-intro.is-split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; align-items: start; }
+    .collecting summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .collecting summary::-webkit-details-marker { display: none; }
+    .collecting .series-title { margin-top: 0; }
+    .collecting summary + .works-note { margin-top: 0.5rem; }
+    .collecting-icon { display: none; }
+    @media (min-width: 701px) {
+        .collecting summary { pointer-events: none; }
+    }
+    @media (max-width: 900px) {
+        .works-group-intro.is-split { grid-template-columns: 1fr; }
+        .works-group-intro.is-split .collecting { order: -1; margin-bottom: 2.25rem; }
+    }
+    @media (max-width: 700px) {
+        .works-subnav { padding-bottom: 1.5rem; }
+        .works-group#moving-mountain { padding-top: 0; }
+        .collecting { border-bottom: 1px solid var(--hairline); }
+        .collecting summary { cursor: pointer; padding: 1rem 0; }
+        .collecting[open] { padding-bottom: 1.25rem; }
+        .collecting summary + .works-note { margin-top: 0; }
+        .collecting-icon {
+            display: block;
+            position: relative;
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+        .collecting-icon::before, .collecting-icon::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 12px;
+            height: 1px;
+            background: var(--deep-charcoal);
+            transition: transform 0.2s ease;
+        }
+        .collecting-icon::after { transform: rotate(90deg); }
+        .collecting[open] .collecting-icon::after { transform: rotate(0deg); }
+    }
+    /* The whole of Available works (heading, text, hairlines and both grids)
+       sits in one narrower measure, so every work fills its column,
+       uncropped, at a calmer size. It starts on the page's left edge, in
+       line with the About forest photo; the spare width falls on the right. */
+    .works-section {
+        max-width: 1280px;
+        margin-left: 0;
+        margin-right: auto;
+    }
+    .works-group { scroll-margin-top: 6rem; }
+    .works-group + .works-group {
+        margin-top: 5rem;
+        padding-top: 3rem;
+        border-top: 1px solid var(--hairline);
+    }
+    .works-group-intro { margin-bottom: 2.5rem; }
+    .works-group-intro .series-title { margin-top: 0; }
+    .series-years {
+        margin-top: 0.25rem;
+        font-size: 0.95rem;
+        font-weight: 300;
+        color: var(--text-muted);
+    }
+    .series-years + .works-note { margin-top: 1.25rem; }
+    /* Two equal columns with the usual gap; photos sit at the bottom of
+       their row, just above the title. */
     @media (min-width: 701px) {
         .works-grid .work-card > .work-media { align-self: end; }
-        /* The wide work sits centred in its row, level with the middle of the square beside it */
-        .works-grid .work-card.is-third > .work-media { align-self: center; }
+
     }
     /* Placeholder until Elias's portrait arrives */
     .about-placeholder {
@@ -1617,25 +1813,43 @@ document.addEventListener('DOMContentLoaded', function() {
     <section class="works-section" id="works">
         <div class="works-header">
             <h2>Available works</h2>
-            <div class="works-intro">
-                <div class="works-intro-col">
-                    <h3 class="series-title">The Moving Mountain (2023&ndash;2026)</h3>
+            <nav class="works-subnav" aria-label="Available works">
+                <a href="#moving-mountain">The Moving Mountain <span class="subnav-arrow" aria-hidden="true">&#8599;</span></a><a href="#selected-works">Selected works <span class="subnav-arrow" aria-hidden="true">&#8599;</span></a>
+            </nav>
+        </div>
+
+        <!-- Sizes, editions and prices mostly TBC -->
+        <div class="works-group" id="moving-mountain">
+            <div class="works-group-intro is-split">
+                <div class="series-text">
+                    <h3 class="series-title">The Moving Mountain</h3>
+                    <p class="series-years">2023&ndash;2026</p>
                     <p class="works-note">The Hallst&auml;tter Glacier is the largest glacier in Austria&rsquo;s Dachstein massif.</p>
                     <p class="works-note">Once a strong living being filled with vitality and magic, the glacier is now barely kept alive by its last remaining blue ice. Like a human in the final years of life, it struggles to survive on its own, needing to be fed, sheltered from the heat and cared for.</p>
                     <p class="works-note">Humanity attempts to prevent its disappearance through technology, yet the work questions whether we can truly control an untameable natural world.</p>
                     <p class="works-note"><em>The Moving Mountain</em> is dedicated to the mountain, the glacier, the untamed and the wild, drawing attention to their disappearance.</p>
                 </div>
-                <div class="works-intro-col">
-                    <h3 class="series-title">Collecting the work</h3>
-                    <p class="works-note">Elias&rsquo;s photographs are hand-printed and offered in limited editions, accompanied by a certificate of authenticity. As each print is individually made, dimensions can be tailored to suit your space.</p>
-                    <p class="works-note">Professional framing is available on request. For purchasing, sizing and delivery enquiries, please use the buttons below.</p>
-                </div>
+                <details class="collecting" open>
+                    <summary><h3 class="series-title">Collecting the work</h3><span class="collecting-icon" aria-hidden="true"></span></summary>
+                    <p class="works-note">Elias&rsquo;s photographs are offered in limited editions, including hand-printed silver gelatin and digital fine-art prints, accompanied by a certificate of authenticity.</p>
+                    <p class="works-note">Custom sizing and professional framing are available on request.</p>
+                </details>
             </div>
-        </div>
-
-        <!-- All works Untitled for now; sizes, editions and prices TBC -->
-        <div class="works-grid">
-            <article class="work-card is-lead">
+            <div class="works-grid">
+            <article class="work-card">
+                <div class="work-media">
+                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Untitled_Plateau_web.jpg" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
+                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-untitled-plateau-480.webp 480w, images/responsive/elias-kepplinger-untitled-plateau-800.webp 800w, images/responsive/elias-kepplinger-untitled-plateau-1200.webp 1200w, images/responsive/elias-kepplinger-untitled-plateau-1600.webp 1600w, images/responsive/elias-kepplinger-untitled-plateau-1773.webp 1773w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Untitled_Plateau_web.jpg" alt="Untitled: a snow-patched rocky plateau below a steep limestone cliff, with mountain ridges fading into haze, by Elias Kepplinger" width="1773" height="2005" loading="lazy" decoding="async"></picture>
+                    </figure>
+                </div>
+                <div class="work-caption">
+                    <h3 class="work-title">Untitled</h3>
+                    <p class="work-meta">Hand-printed silver gelatin print &middot; Ilford Multigrade Art 300<br>57 &times; 48 cm<br>Edition of 5 (+2 Artist Proofs)</p>
+                    <p class="work-price">&euro;750</p>
+                    <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Untitled&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Untitled%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
+                </div>
+            </article>
+            <article class="work-card">
                 <div class="work-media">
                     <figure class="lightbox-trigger" data-full="images/elias/Elias_The_Moving_Mountain_web.jpg" data-wall="images/wall/elias-kepplinger-the-moving-mountain.webp" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
                         <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-the-moving-mountain-480.webp 480w, images/responsive/elias-kepplinger-the-moving-mountain-800.webp 800w, images/responsive/elias-kepplinger-the-moving-mountain-1200.webp 1200w, images/responsive/elias-kepplinger-the-moving-mountain-1600.webp 1600w, images/responsive/elias-kepplinger-the-moving-mountain-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_The_Moving_Mountain_web.jpg" alt="The Moving Mountain, by Elias Kepplinger" width="1996" height="2000" loading="lazy" decoding="async"></picture>
@@ -1644,50 +1858,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="work-caption">
                     <h3 class="work-title">Untitled</h3>
-                    <p class="work-meta">Fomabrom 112 &middot; Silver gelatin print<br>Custom sizes available<br>Edition TBC</p>
+                    <p class="work-meta">Hand-printed silver gelatin print &middot; Fomabrom 112<br>Custom sizes available<br>Edition TBC</p>
                     <p class="work-price">Price TBC</p>
+                    <p class="work-size-note">Other sizes available on request.</p>
                     <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Untitled&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Untitled%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
                 </div>
             </article>
-            <article class="work-card is-secondary">
+            <!-- The Moving Mountain: pine on a rocky slope (from a screenshot; swap for the full-size scan when it arrives) -->
+            <article class="work-card">
                 <div class="work-media">
-                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Untitled_Switzerland_web.jpg" data-wall="images/wall/elias-kepplinger-untitled-switzerland.webp" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
-                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-untitled-switzerland-480.webp 480w, images/responsive/elias-kepplinger-untitled-switzerland-800.webp 800w, images/responsive/elias-kepplinger-untitled-switzerland-1200.webp 1200w, images/responsive/elias-kepplinger-untitled-switzerland-1600.webp 1600w, images/responsive/elias-kepplinger-untitled-switzerland-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Untitled_Switzerland_web.jpg" alt="Untitled: electricity pylons and power lines crossing a snow-covered mountain slope in fog, by Elias Kepplinger" width="2000" height="2000" loading="lazy" decoding="async"></picture>
+                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Moving_Mountain_Pines_web.jpg" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
+                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-moving-mountain-pines-480.webp 480w, images/responsive/elias-kepplinger-moving-mountain-pines-800.webp 800w, images/responsive/elias-kepplinger-moving-mountain-pines-1200.webp 1200w, images/responsive/elias-kepplinger-moving-mountain-pines-1600.webp 1600w, images/responsive/elias-kepplinger-moving-mountain-pines-1864.webp 1864w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Moving_Mountain_Pines_web.jpg" alt="Untitled: a tall pine silhouetted against a hazy sky above a rocky slope, with mountain ridges beyond, by Elias Kepplinger" width="1864" height="1867" loading="lazy" decoding="async"></picture>
                     </figure>
-                    <button type="button" class="wall-btn" aria-label="View Untitled framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
                 </div>
                 <div class="work-caption">
                     <h3 class="work-title">Untitled</h3>
-                    <p class="work-meta">Ilford Multigrade Art 300 &middot; Silver gelatin print<br>Custom sizes available<br>Edition of 7</p>
-                    <p class="work-price">From &euro;500</p>
-                    <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Untitled&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Untitled%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
-                </div>
-            </article>
-            <article class="work-card is-third">
-                <div class="work-media">
-                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Work_3_web.jpg" data-wall="images/wall/elias-kepplinger-untitled-peaks.webp" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
-                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-work-3-480.webp 480w, images/responsive/elias-kepplinger-work-3-800.webp 800w, images/responsive/elias-kepplinger-work-3-1200.webp 1200w, images/responsive/elias-kepplinger-work-3-1600.webp 1600w, images/responsive/elias-kepplinger-work-3-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Work_3_web.jpg" alt="Snow-dusted rock peaks rising out of a white snowfield, by Elias Kepplinger" width="2000" height="1118" loading="lazy" decoding="async"></picture>
-                    </figure>
-                    <button type="button" class="wall-btn" aria-label="View Untitled framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
-                </div>
-                <div class="work-caption">
-                    <h3 class="work-title">Untitled</h3>
-                    <p class="work-meta">Fomabrom 112 &middot; Silver gelatin print<br>Custom sizes available<br>Edition TBC</p>
+                    <p class="work-meta">Hand-printed silver gelatin print &middot; Ilford Multigrade Art 300<br>49 &times; 52 cm<br>Edition TBC</p>
                     <p class="work-price">Price TBC</p>
+                    <p class="work-size-note">Other sizes available on request.</p>
                     <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Untitled&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Untitled%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
-                </div>
-            </article>
-            <article class="work-card is-fourth">
-                <div class="work-media">
-                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Styria_web.jpg" data-title="Styria" tabindex="0" role="button" aria-label="View Styria fullscreen">
-                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-styria-480.webp 480w, images/responsive/elias-kepplinger-styria-800.webp 800w, images/responsive/elias-kepplinger-styria-1200.webp 1200w, images/responsive/elias-kepplinger-styria-1600.webp 1600w, images/responsive/elias-kepplinger-styria-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Styria_web.jpg" alt="Styria, by Elias Kepplinger: a waterfall running down a forested mountainside" width="2000" height="2000" loading="lazy" decoding="async"></picture>
-                    </figure>
-                </div>
-                <div class="work-caption">
-                    <h3 class="work-title">Styria</h3>
-                    <p class="work-meta">Hahnem&uuml;hle FineArt Baryta<br>Custom sizes available<br>Edition TBC</p>
-                    <p class="work-price">Price TBC</p>
-                    <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Styria&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Styria%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
                 </div>
             </article>
             <article class="work-card">
@@ -1698,25 +1887,80 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="work-caption">
                     <h3 class="work-title">Untitled</h3>
-                    <p class="work-meta">Paper TBC<br>Custom sizes available<br>Edition TBC</p>
+                    <p class="work-meta">Hand-printed silver gelatin print &middot; Fomabrom 112<br>Custom sizes available<br>Edition TBC</p>
                     <p class="work-price">Price TBC</p>
                     <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Untitled&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Untitled%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
                 </div>
             </article>
-            <!-- Placeholder: studio photo of the print taped up; swap for a clean scan when it arrives -->
             <article class="work-card">
                 <div class="work-media">
-                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Untitled_Plateau_web.jpg" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
-                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-untitled-plateau-480.webp 480w, images/responsive/elias-kepplinger-untitled-plateau-800.webp 800w, images/responsive/elias-kepplinger-untitled-plateau-1200.webp 1200w, images/responsive/elias-kepplinger-untitled-plateau-1440.webp 1440w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Untitled_Plateau_web.jpg" alt="Untitled: a snow-patched rocky plateau below a steep limestone cliff, with mountain ridges fading into haze, by Elias Kepplinger" width="1440" height="1920" loading="lazy" decoding="async"></picture>
+                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Work_3_web.jpg" data-wall="images/wall/elias-kepplinger-untitled-peaks.webp" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
+                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-work-3-480.webp 480w, images/responsive/elias-kepplinger-work-3-800.webp 800w, images/responsive/elias-kepplinger-work-3-1200.webp 1200w, images/responsive/elias-kepplinger-work-3-1600.webp 1600w, images/responsive/elias-kepplinger-work-3-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Work_3_web.jpg" alt="Snow-dusted rock peaks rising out of a white snowfield, by Elias Kepplinger" width="2000" height="1118" loading="lazy" decoding="async"></picture>
                     </figure>
+                    <button type="button" class="wall-btn" aria-label="View Untitled framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
                 </div>
                 <div class="work-caption">
                     <h3 class="work-title">Untitled</h3>
-                    <p class="work-meta">Paper TBC<br>Custom sizes available<br>Edition TBC</p>
+                    <p class="work-meta">Hand-printed silver gelatin print &middot; Fomabrom 112<br>Custom sizes available<br>Edition TBC</p>
                     <p class="work-price">Price TBC</p>
                     <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Untitled&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Untitled%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
                 </div>
             </article>
+            </div>
+        </div>
+
+        <div class="works-group" id="selected-works">
+            <div class="works-group-intro">
+                <h3 class="series-title">Selected works</h3>
+            </div>
+            <div class="works-grid">
+            <article class="work-card">
+                <div class="work-media">
+                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Untitled_Switzerland_web.jpg" data-wall="images/wall/elias-kepplinger-untitled-switzerland.webp" data-title="Untitled" tabindex="0" role="button" aria-label="View Untitled fullscreen">
+                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-untitled-switzerland-480.webp 480w, images/responsive/elias-kepplinger-untitled-switzerland-800.webp 800w, images/responsive/elias-kepplinger-untitled-switzerland-1200.webp 1200w, images/responsive/elias-kepplinger-untitled-switzerland-1600.webp 1600w, images/responsive/elias-kepplinger-untitled-switzerland-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Untitled_Switzerland_web.jpg" alt="Untitled: electricity pylons and power lines crossing a snow-covered mountain slope in fog, by Elias Kepplinger" width="2000" height="2000" loading="lazy" decoding="async"></picture>
+                    </figure>
+                    <button type="button" class="wall-btn" aria-label="View Untitled framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
+                </div>
+                <div class="work-caption">
+                    <h3 class="work-title">Untitled</h3>
+                    <p class="work-meta">Hand-printed silver gelatin print &middot; Ilford Multigrade Art 300<br>Custom sizes available<br>Edition of 5 (+2 Artist Proofs)</p>
+                    <p class="work-price">&euro;550</p>
+                    <p class="work-size-note">Other sizes available on request.</p>
+                    <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Untitled&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Untitled%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="enquire-btn">Enquire</a>
+                </div>
+            </article>
+            <article class="work-card">
+                <div class="work-media">
+                    <figure class="lightbox-trigger" data-full="images/elias/Elias_Styria_web.jpg" data-title="Styria" tabindex="0" role="button" aria-label="View Styria fullscreen">
+                        <picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-styria-480.webp 480w, images/responsive/elias-kepplinger-styria-800.webp 800w, images/responsive/elias-kepplinger-styria-1200.webp 1200w, images/responsive/elias-kepplinger-styria-1600.webp 1600w, images/responsive/elias-kepplinger-styria-2000.webp 2000w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/elias/Elias_Styria_web.jpg" alt="Styria, by Elias Kepplinger: a waterfall running down a forested mountainside" width="2000" height="2000" loading="lazy" decoding="async"></picture>
+                    </figure>
+                </div>
+                <div class="work-caption">
+                    <h3 class="work-title">Styria</h3>
+                    <p class="work-meta">Hahnem&uuml;hle FineArt Baryta</p>
+                    <ul class="size-list" aria-label="Sizes and prices">
+                        <li class="size-row">
+                            <span class="size-dim">40 &times; 40 cm</span>
+                            <span class="size-edition">Edition of 15 (+2 Artist Proofs)</span>
+                            <span class="size-price">&euro;400</span>
+                            <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Styria%2C%2040%20%C3%97%2040%20cm&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Styria%20%2840%20%C3%97%2040%20cm%29%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="size-enquire" data-size="40 × 40 cm">Enquire</a>
+                        </li>
+                        <li class="size-row">
+                            <span class="size-dim">60 &times; 60 cm</span>
+                            <span class="size-edition">Edition of 10 (+2 Artist Proofs)</span>
+                            <span class="size-price">&euro;650</span>
+                            <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Styria%2C%2060%20%C3%97%2060%20cm&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Styria%20%2860%20%C3%97%2060%20cm%29%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="size-enquire" data-size="60 × 60 cm">Enquire</a>
+                        </li>
+                        <li class="size-row">
+                            <span class="size-dim">90 &times; 90 cm</span>
+                            <span class="size-edition">Edition of 5 (+2 Artist Proofs)</span>
+                            <span class="size-price">&euro;1,050</span>
+                            <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Styria%2C%2090%20%C3%97%2090%20cm&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Styria%20%2890%20%C3%97%2090%20cm%29%20by%20Elias%20Kepplinger.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="size-enquire" data-size="90 × 90 cm">Enquire</a>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+            </div>
         </div>
     </section>
 
@@ -2169,6 +2413,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 trackEvent('enquire_click', { artist_name: artist, artwork_title: title });
             });
         });
+        // One enquiry link per size; print_size says which
+        document.querySelectorAll('.size-enquire').forEach(function (link) {
+            link.addEventListener('click', function () {
+                var card = link.closest('.work-card');
+                var titleEl = card && card.querySelector('.work-title');
+                var title = titleEl ? titleEl.textContent.replace(/\s*\(\d{4}\)\s*$/, '').trim() : '';
+                trackEvent('enquire_click', { artist_name: artist, artwork_title: title, print_size: link.getAttribute('data-size') });
+            });
+        });
     })();
 </script>
 
@@ -2194,9 +2447,9 @@ document.addEventListener('DOMContentLoaded', function() {
             var title = text(card.querySelector('.work-title')).replace(/\s*\(\d{4}\)$/, '');
             var size, sizeLabel, price, edition;
             if (row) {
-                size = text(row.querySelector('.size-dim'));            // "Medium 50 × 70 cm"
-                var parts = size.match(/^(\S+)\s+(.*)$/);
-                sizeLabel = parts ? parts[1] + ', ' + parts[2] : size;  // "Medium, 50 × 70 cm"
+                size = text(row.querySelector('.size-dim'));            // "50 × 70 cm" (or "Medium 50 × 70 cm")
+                var parts = size.match(/^([A-Za-z]+)\s+(\d.*)$/);
+                sizeLabel = parts ? parts[1] + ', ' + parts[2] : size;  // "50 × 70 cm" (or "Medium, 50 × 70 cm")
                 price = text(row.querySelector('.size-price'));
                 edition = text(row.querySelector('.size-edition'));
             } else {
@@ -2293,6 +2546,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
         });
     })();
+</script>
+<script>
+/* "Collecting the work": folded away on phones, always open on desktop. */
+(function () {
+    var box = document.querySelector('.collecting');
+    if (!box) return;
+    var phone = window.matchMedia('(max-width: 700px)');
+    function sync() { box.open = !phone.matches; }
+    sync();
+    if (phone.addEventListener) phone.addEventListener('change', sync);
+    box.addEventListener('toggle', function () { if (!phone.matches && !box.open) box.open = true; });
+})();
 </script>
 </body>
 </html>
