@@ -341,7 +341,12 @@
       "caption": "",
       "permalink": "https://www.instagram.com/p/DV0naXFiKkO/?img_index=4",
       "timestamp": "13/03/2026",
-      "theme": "Cultural Exchange"
+      "theme": "Cultural Exchange",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814396/Geert_2.jpg_vnf9dw.webp",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814395/Geert_3.jpg_ca4at5.webp",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814394/Geert_4.jpg_vr82jx.webp"
+      ]
     },
     {
       "id": "31",
@@ -423,7 +428,12 @@
       "caption": "Natural forms softened into atmosphere.",
       "permalink": "https://www.instagram.com/p/DYCSKfHCJmz/?img_index=1",
       "timestamp": "07/05/2026",
-      "theme": "Natural Worlds"
+      "theme": "Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814565/Charline_2_jveb6f.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814565/Charline_3_ca1ged.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814564/Charline_4_gqkmcd.jpg"
+      ]
     },
     {
       "id": "46",
