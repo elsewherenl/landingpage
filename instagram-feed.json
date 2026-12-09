@@ -246,7 +246,11 @@
       "caption": "Microcosm and macrocosm. Inspired by the Buddhist phrase \"One Flower, One World\", Mario focuses on the inherent harmony and balance found in nature.",
       "permalink": "https://www.instagram.com/p/DSAwxHqCCXa/?img_index=1",
       "timestamp": "08/12/2025",
-      "theme": "Natural Worlds"
+      "theme": "Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814151/Mario_2_pffgas.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814151/Mario_3_gtosqi.jpg"
+      ]
     },
     {
       "id": "23",
@@ -289,7 +293,12 @@
       "caption": "Antonio explores the way detachment and alienation shape how we see. The familiar becomes altered and uncertain.",
       "permalink": "https://www.instagram.com/p/DU3fj_dCAvC/?img_index=1",
       "timestamp": "17/02/2026",
-      "theme": "Inner Life"
+      "theme": "Inner Life",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814244/Rosato_2.jpg_vo6dpe.webp",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814243/Rosato_3.jpg_gf98y0.webp",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796814243/Rosato_4.jpg_hszfxf.webp"
+      ]
     },
     {
       "id": "27",
