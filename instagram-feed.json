@@ -716,7 +716,14 @@
       "caption": "Spectra began with a dream of the Dent du Géant rising out of the Arctic Ocean. Julien uses photomontage to rearrange elements of his own mountain photographs, creating landscapes that feel familiar yet ambiguous. Somewhere between reality and imagination, he invites us to question how we perceive the natural world.",
       "permalink": "https://www.instagram.com/p/DgZiu7DiKD4/?img_index=1",
       "timestamp": "01/12/2026",
-      "theme": "Natural Worlds"
+      "theme": "Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833004/Spectra_2_ykbjrg.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833004/Spectra_3_tw8flt.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833004/Spectra_4_wd7p9b.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833004/Spectra_6_zjbtar.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833003/Specrtra_7_vdssvc.jpg"
+      ]
     }
   ]
 }
