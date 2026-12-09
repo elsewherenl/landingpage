@@ -475,7 +475,35 @@
             margin: 2rem 0 2.5rem;
         }
 
+        /* Phones only (shown in the 600px query): plain text links to the
+           two sections, equal weight, faint underline like in-text links */
+        .home-index {
+            display: none;
+        }
+
+        .home-index a {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--deep-charcoal);
+            text-decoration: underline;
+            text-decoration-color: rgba(44, 44, 44, 0.3);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.25em;
+            transition: text-decoration-color 0.25s ease;
+        }
+
+        .home-index a:hover {
+            text-decoration-color: currentColor;
+        }
+
+        .home-index a span {
+            display: inline-block;
+            margin-left: 0.2rem;
+        }
+
         .home-col {
+            /* Land below the fixed header when jumped to */
+            scroll-margin-top: 6rem;
             display: grid;
             grid-row: span 2;
             grid-template-rows: subgrid;
@@ -677,13 +705,20 @@
         }
 
         @media (max-width: 600px) {
+            .home-index {
+                display: flex;
+                gap: 1.75rem;
+                margin-top: 1rem;
+            }
+
             .home-columns {
                 display: block;
-                margin: 2rem 0 0.6rem; /* + the signup's own 1.5rem top margin: the same ~32px between every section on phones */
+                margin: 1.4rem 0 0.6rem; /* + the signup's own 1.5rem top margin: the same ~32px between every section on phones */
             }
 
             .home-col {
                 display: block;
+                scroll-margin-top: 5.5rem;
             }
 
             .home-col + .home-col {
@@ -1619,13 +1654,18 @@
                     A curated gallery for contemporary photography and limited-edition photographic prints, based in Amsterdam.
                 </p>
             </div>
+            <!-- Phones only: the sections stack, so this shows both from the first screen -->
+            <nav class="home-index" aria-label="On this page">
+                <a href="#available-works">Available works <span aria-hidden="true">&darr;</span></a>
+                <a href="#spotlights">Spotlights <span aria-hidden="true">&darr;</span></a>
+            </nav>
 
             <div class="home-columns">
-                <section class="home-col" aria-labelledby="homeWorksTitle">
+                <section class="home-col" id="available-works" aria-labelledby="homeWorksTitle">
                     <div class="home-col-head">
                         <h2 class="home-col-title" id="homeWorksTitle">Available works</h2>
                         <p class="home-col-note">A curated collection of contemporary photography by the artists we represent. Explore their work, discover their artistic practices and collect limited-edition prints.</p>
-                        <a href="/artists" class="home-col-link">Explore artists &amp; works</a>
+                        <a href="/artists" class="home-col-link">Explore all artists and available works</a>
                     </div>
                     <!-- Four works by four different artists, picked at random on each
                          load from #homeWorksData (below); these four are the no-JS
@@ -1665,7 +1705,7 @@
                     </article>
                     </div>
                 </section>
-                <section class="home-col" aria-labelledby="homeSpotlightsTitle">
+                <section class="home-col" id="spotlights" aria-labelledby="homeSpotlightsTitle">
                     <div class="home-col-head">
                         <h2 class="home-col-title" id="homeSpotlightsTitle">Spotlights</h2>
                         <p class="home-col-note">An ongoing exploration of different perspectives on the world. We share work with atmosphere, work that raises questions and invites contemplation rather than certainty.</p>
