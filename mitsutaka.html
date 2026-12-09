@@ -1694,8 +1694,30 @@ document.addEventListener('DOMContentLoaded', function() {
     // The caption's max-width tracks the image's own rendered width so it lines
     // up flush with the image's left edge instead of the wider centered stage.
     function syncCaptionWidth() {
+        fitLightboxImage();
         lightboxStage.style.setProperty('--lightbox-image-width', lightboxImage.clientWidth + 'px');
     }
+
+    // Size the image explicitly to the largest box that fits (its own shape,
+    // within the CSS max-height and the lightbox's width), so every image,
+    // print or wall view, fills the same space whatever the browser does with
+    // a shrink-to-fit stage
+    function fitLightboxImage() {
+        var nw = lightboxImage.naturalWidth, nh = lightboxImage.naturalHeight;
+        if (!nw || !nh) return;
+        lightboxImage.style.width = '';
+        lightboxImage.style.height = '';
+        var maxH = parseFloat(getComputedStyle(lightboxImage).maxHeight);
+        var ls = getComputedStyle(lightbox);
+        var maxW = lightbox.clientWidth - parseFloat(ls.paddingLeft) - parseFloat(ls.paddingRight);
+        if (!(maxH > 0) || !(maxW > 0)) return;
+        var scale = Math.min(maxW / nw, maxH / nh);
+        lightboxImage.style.width = Math.floor(nw * scale) + 'px';
+        lightboxImage.style.height = Math.floor(nh * scale) + 'px';
+    }
+    window.addEventListener('resize', function () {
+        if (lightbox.classList.contains('active') && zoom === 1) syncCaptionWidth();
+    });
 
     function renderLightbox() {
         var trigger = triggers[currentIndex];
