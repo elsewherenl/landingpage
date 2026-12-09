@@ -83,11 +83,14 @@
         }
 
         function apply(k, s) {
-            var r = img.getBoundingClientRect();
-            if (k !== 0 && !img.classList.contains('sb-alt') && r.width && r.height) {
+            // Layout size, not getBoundingClientRect(): that includes the hover
+            // zoom (transform: scale) on tiles, which would lock them 4% too big
+            // (computed size keeps the sub-pixel fraction; offsetWidth would round it)
+            var cs = getComputedStyle(img), w = parseFloat(cs.width), h = parseFloat(cs.height);
+            if (k !== 0 && !img.classList.contains('sb-alt') && w && h) {
                 // Hold the hero's rendered size so nothing around it moves
-                img.style.width = r.width + 'px';
-                img.style.height = r.height + 'px';
+                img.style.width = w + 'px';
+                img.style.height = h + 'px';
                 img.classList.add('sb-alt');
             }
             if (s.srcset) { img.setAttribute('srcset', s.srcset); if (s.sizes) img.setAttribute('sizes', s.sizes); }
