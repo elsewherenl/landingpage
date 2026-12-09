@@ -482,6 +482,11 @@
             display: none;
         }
 
+        /* Available works description: a shorter version on phones */
+        .note-phone {
+            display: none;
+        }
+
         .home-index a {
             color: inherit;
             text-decoration: underline;
@@ -701,6 +706,14 @@
         @media (max-width: 600px) {
             .home-index {
                 display: block;
+            }
+
+            .note-wide {
+                display: none;
+            }
+
+            .note-phone {
+                display: inline;
             }
 
             .home-columns {
@@ -1647,7 +1660,7 @@
                 </p>
                 <!-- Phones only: the sections stack, so this names both from the first screen -->
                 <p class="hero-tagline home-index">
-                    <a href="#available-works">Collect limited-edition prints by the artists we represent</a>, or explore our <a href="#spotlights">Spotlights</a>.
+                    Discover more photography through our <a href="#spotlights">Spotlights</a>.
                 </p>
             </div>
 
@@ -1655,7 +1668,7 @@
                 <section class="home-col" id="available-works" aria-labelledby="homeWorksTitle">
                     <div class="home-col-head">
                         <h2 class="home-col-title" id="homeWorksTitle">Available works</h2>
-                        <p class="home-col-note">A curated collection of contemporary photography by the artists we represent. Explore their work, discover their artistic practices and collect limited-edition prints.</p>
+                        <p class="home-col-note"><span class="note-wide">A curated collection of contemporary photography by the artists we represent. Explore their work, discover their artistic practices and collect limited-edition prints.</span><span class="note-phone">Discover our artists, explore their practices and collect limited-edition prints.</span></p>
                         <a href="/artists" class="home-col-link">Explore all artists and available works</a>
                     </div>
                     <!-- Four works by four different artists, picked at random on each
