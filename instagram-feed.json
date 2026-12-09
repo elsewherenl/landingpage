@@ -94,7 +94,11 @@
       "caption": "",
       "permalink": "https://www.instagram.com/p/DOViPItCL6R/?img_index=1",
       "timestamp": "08/09/2025",
-      "theme": "Natural Worlds"
+      "theme": "Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830791/Fabio_2_pt8ijj.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830779/Fabio_3_ylsmgg.jpg"
+      ]
     },
     {
       "id": "9",
@@ -307,7 +311,12 @@
       "caption": "Travels through the Baroque.",
       "permalink": "https://www.instagram.com/p/DUGxPHmEx3_/?img_index=1",
       "timestamp": "29/01/2026",
-      "theme": "Cultural Exchange"
+      "theme": "Cultural Exchange",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830883/Stefan_2_llgyf9.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830883/Stefan_3_tdepi6.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830882/Stefan_4_pxsusq.jpg"
+      ]
     },
     {
       "id": "26",
@@ -386,7 +395,13 @@
       "caption": "Memory and imagination blur together.",
       "permalink": "https://www.instagram.com/p/DWGrjqniIAY/?img_index=6",
       "timestamp": "20/03/2026",
-      "theme": "Inner Life"
+      "theme": "Inner Life",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796831160/The_lake_2_kdfkvp.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796831159/The_Lake_3_savdiy.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796831157/The_Lake_4_rgeobv.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796831156/The_Lake_5_yrhvlm.jpg"
+      ]
     },
     {
       "id": "32",
@@ -453,7 +468,12 @@
       "caption": "Seen, but never fully revealed.",
       "permalink": "https://www.instagram.com/p/DXXA18JCHDs/?img_index=1",
       "timestamp": "20/04/2026",
-      "theme": "Inner Life"
+      "theme": "Inner Life",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830957/Uxio_2_pmseni.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830957/Uxio_3_nb800n.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796830956/Uxio_4_thycj4.jpg"
+      ]
     },
     {
       "id": "36",
