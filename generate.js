@@ -175,6 +175,14 @@ function packIntoColumns(items, columnCount) {
 // layout that matches the viewport (.grid-layout--2 at <= mobileBreakpoint), so
 // the page never re-packs on load or resize and nothing shifts once painted.
 // Both copies use identical image URLs, so each image only downloads once.
+// data-series for series-browse.js: every image of a series (hero first), so a
+// tile can step through it in place. Empty for a single image. Mirrored by
+// seriesAttr() in spotlight.html (client-side re-render of the grid).
+function seriesAttr(post) {
+    const images = seriesImages(post);
+    return images.length > 1 ? ` data-series="${escapeHtml(images.join(' '))}"` : '';
+}
+
 function renderGridHtml(posts, aspectRatios, dimensions, { imageWidth, mobileBreakpoint }, originalIndexOf) {
     const indexOf = originalIndexOf || ((post, i) => i);
     const items = posts.map((post, i) => ({
@@ -189,7 +197,7 @@ function renderGridHtml(posts, aspectRatios, dimensions, { imageWidth, mobileBre
                 <div class="grid-layout grid-layout--${columnCount}">${packIntoColumns(items, columnCount).map(col => `
                 <div class="grid-col">
                     ${col.map(({ post, dataIndex, isEarly, isFirst, dims }) => `
-                        <article class="grid-item" data-index="${dataIndex}" data-theme="${escapeHtml(post.theme || '')}">
+                        <article class="grid-item" data-index="${dataIndex}" data-theme="${escapeHtml(post.theme || '')}"${seriesAttr(post)}>
                             <figure>
                                 <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, imageWidth) || post.image_url)}"${srcsetUrls(post.cloudinary_cropped_url, [250, 375, 500, 750]) ? ` srcset="${escapeHtml(srcsetUrls(post.cloudinary_cropped_url, [250, 375, 500, 750]))}" sizes="(max-width: ${mobileBreakpoint}px) 45vw, 22vw"` : ''} alt="${escapeHtml(altText(post))}" width="${dims ? dims.width : ''}" height="${dims ? dims.height : ''}" loading="${isEarly ? 'eager' : 'lazy'}"${isFirst ? ' fetchpriority="high"' : ''}>
                                 <figcaption class="grid-item-label">${seriesImages(post).length > 1 ? `
@@ -248,7 +256,7 @@ function renderHomeSpotlightsHtml(posts, dimensions) {
         const title = post.title || 'Untitled';
         const srcset = srcsetUrls(post.cloudinary_cropped_url, [400, 600, 800, 1000]);
         return `
-                <article class="home-card grid-item" data-index="${i}" tabindex="0" role="button" aria-label="${escapeHtml(`View ${title} by ${post.artist || ''}`)}">
+                <article class="home-card grid-item" data-index="${i}"${seriesAttr(post)} tabindex="0" role="button" aria-label="${escapeHtml(`View ${title} by ${post.artist || ''}`)}">
                     <div class="home-card-media">
                         <span class="home-card-frame">
                             <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}"${srcset ? ` srcset="${escapeHtml(srcset)}" sizes="(max-width: 600px) 78vw, (max-width: 960px) 45vw, (max-width: 1600px) 22vw, 360px"` : ''} alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">${count > 1 ? `
@@ -269,7 +277,7 @@ function renderRailHtml(posts, originalIndexOf, idByPost, dimsOf) {
         const count = seriesImages(post).length;
         return `
                     <article class="entry ${i % 2 === 1 ? 'is-reversed' : ''}" id="${escapeHtml(idByPost.get(post))}" data-theme="${escapeHtml(post.theme || '')}">
-                        <figure class="entry-figure" data-index="${originalIndexOf(post)}">
+                        <figure class="entry-figure" data-index="${originalIndexOf(post)}"${seriesAttr(post)}>
                             <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}" alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="lazy">${count > 1 ? `
                             <span class="entry-count" aria-hidden="true">1 / ${count}</span>` : ''}
                         </figure>

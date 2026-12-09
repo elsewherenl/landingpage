@@ -137,6 +137,7 @@
     <link rel="stylesheet" id="silktide-consent-manager-css" href="cookie-banner/silktide-consent-manager.css" media="print" onload="this.media='all'">
     <script src="cookie-banner/silktide-consent-manager.js" defer></script>
     <script src="newsletter-popup.js" defer></script>
+    <script src="series-browse.js" defer></script>
 
     <!-- Cookie Banner Configuration -->
     <script>
@@ -1729,7 +1730,7 @@
                         <p class="home-card-artist">Julien Lacroix</p>
                     </div>
                 </article>
-                <article class="home-card grid-item" data-index="1" tabindex="0" role="button" aria-label="View Semi-Fiction by Larissa Araz">
+                <article class="home-card grid-item" data-index="1" data-series="https://res.cloudinary.com/dt8k6zzy8/image/upload/v1795177823/semi_fiction00.JPG_so1b11.jpg https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741586/Semi_Fiction2.JPG_n2dkor.webp https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741585/Semi_Fiction3.JPG_cvykah.webp https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741585/SemiFiction4.JPG_hdzbt2.webp https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741584/SemiFiction5.JPG_t6scr7.webp" tabindex="0" role="button" aria-label="View Semi-Fiction by Larissa Araz">
                     <div class="home-card-media">
                         <span class="home-card-frame">
                             <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_800,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_400,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 400w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_600,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 600w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_800,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 800w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_1000,q_auto,f_auto/v1795177823/semi_fiction00.JPG_so1b11.jpg 1000w" sizes="(max-width: 600px) 78vw, (max-width: 960px) 45vw, (max-width: 1600px) 22vw, 360px" alt="Semi-Fiction, by Larissa Araz" width="800" height="528" loading="eager" decoding="async">
@@ -1752,7 +1753,7 @@
                         <p class="home-card-artist">Elias Kepplinger</p>
                     </div>
                 </article>
-                <article class="home-card grid-item" data-index="3" tabindex="0" role="button" aria-label="View Horse / Men by Nad E Ali">
+                <article class="home-card grid-item" data-index="3" data-series="https://res.cloudinary.com/dt8k6zzy8/image/upload/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741390/Nad_E_Ali_2.jpg_mtrayv.jpg https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741434/Nad_E_Ali_3.jpg_vlwnef.jpg https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741434/Nad_E_Ali_4.jpg_k89nrr.jpg https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741434/Nad_E_Ali_5.jpg_klul4l.jpg https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796741435/Nad_E_Ali_6.jpg_lh6vpa.jpg" tabindex="0" role="button" aria-label="View Horse / Men by Nad E Ali">
                     <div class="home-card-media">
                         <span class="home-card-frame">
                             <img src="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_800,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg" srcset="https://res.cloudinary.com/dt8k6zzy8/image/upload/w_400,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 400w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_600,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 600w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_800,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 800w, https://res.cloudinary.com/dt8k6zzy8/image/upload/w_1000,q_auto,f_auto/v1792770190/NadEAli_HorseMen_21.jpg_ogcrop.jpg 1000w" sizes="(max-width: 600px) 78vw, (max-width: 960px) 45vw, (max-width: 1600px) 22vw, 360px" alt="Horse / Men, by Nad E Ali" width="800" height="528" loading="lazy" decoding="async">
@@ -2257,12 +2258,12 @@
 
         function wireGridClicks(gridView) {
             gridView.querySelectorAll('.grid-item').forEach(el => {
-                el.addEventListener('click', () => openFullscreen(parseInt(el.dataset.index, 10)));
+                el.addEventListener('click', () => openFullscreen(parseInt(el.dataset.index, 10), parseInt(el.dataset.seriesPos || '0', 10)));
                 // The cards are focusable (role="button"): Enter or Space opens them too
                 el.addEventListener('keydown', (e) => {
                     if (e.key !== 'Enter' && e.key !== ' ') return;
                     e.preventDefault();
-                    openFullscreen(parseInt(el.dataset.index, 10));
+                    openFullscreen(parseInt(el.dataset.index, 10), parseInt(el.dataset.seriesPos || '0', 10));
                 });
             });
         }
@@ -2286,10 +2287,11 @@
             }
         }
 
-        function openFullscreen(index) {
+        // start: the series image the card was showing (series-browse.js)
+        function openFullscreen(index, start) {
             if (!posts[index]) return;
             currentIndex = index;
-            currentImage = 0;
+            currentImage = Math.min(start || 0, seriesImages(posts[index]).length - 1);
             renderFullscreen();
             document.getElementById('fullscreenModal').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -2359,7 +2361,18 @@
         document.getElementById('prevBtn').addEventListener('click', showPrevious);
         document.getElementById('nextBtn').addEventListener('click', showNext);
 
+        // Touch screens: a tap on the left or right third of the screen (beside the
+        // photo or on it) goes to the previous / next photo, so the arrows don't
+        // have to be aimed at. Taps on the caption, links and buttons are left alone;
+        // a tap on the backdrop in the middle still closes, as with a mouse.
+        let lastLightboxSwipe = 0;
         document.getElementById('fullscreenModal').addEventListener('click', (e) => {
+            if (isTouchDevice && !e.target.closest('a, button, .fullscreen-caption')) {
+                if (Date.now() - lastLightboxSwipe < 400) return;
+                const x = e.clientX / window.innerWidth;
+                if (x < 0.35) { showPrevious(); return; }
+                if (x > 0.65) { showNext(); return; }
+            }
             if (e.target === e.currentTarget) closeFullscreen();
         });
 
@@ -2391,6 +2404,7 @@
                 const deltaX = e.changedTouches[0].clientX - touchStartX;
                 const deltaY = e.changedTouches[0].clientY - touchStartY;
                 if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY) * 1.5) return;
+                lastLightboxSwipe = Date.now();
                 if (deltaX < 0) showNext(); else showPrevious();
             }, { passive: true });
         })();
