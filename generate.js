@@ -236,6 +236,33 @@ function seriesImages(post) {
     return [post.cloudinary_cropped_url || post.image_url, ...(Array.isArray(post.series) ? post.series : [])].filter(Boolean);
 }
 
+// Homepage Spotlights column: one card per post (image, then title and artist).
+// The card is a grid-item with data-index so index.html's lightbox opens it;
+// the image keeps its own shape (never cropped). The first two are the ones
+// visible on desktop, so they load eagerly. Keep in step with the works cards
+// index.html renders from #homeWorksData (same .home-card markup).
+function renderHomeSpotlightsHtml(posts, dimensions) {
+    return posts.map((post, i) => {
+        const dims = dimensions[i];
+        const count = seriesImages(post).length;
+        const title = post.title || 'Untitled';
+        const srcset = srcsetUrls(post.cloudinary_cropped_url, [400, 600, 800, 1000]);
+        return `
+                <article class="home-card grid-item" data-index="${i}" tabindex="0" role="button" aria-label="${escapeHtml(`View ${title} by ${post.artist || ''}`)}">
+                    <div class="home-card-media">
+                        <span class="home-card-frame">
+                            <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}"${srcset ? ` srcset="${escapeHtml(srcset)}" sizes="(max-width: 600px) 78vw, (max-width: 960px) 45vw, (max-width: 1600px) 22vw, 360px"` : ''} alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">${count > 1 ? `
+                            <span class="home-card-count" aria-hidden="true">1 / ${count}</span>` : ''}
+                        </span>
+                    </div>
+                    <div class="home-card-caption">
+                        <h3 class="home-card-title">${escapeHtml(title)}</h3>
+                        <p class="home-card-artist">${escapeHtml(post.artist || '')}</p>
+                    </div>
+                </article>`;
+    }).join('');
+}
+
 function renderRailHtml(posts, originalIndexOf, idByPost, dimsOf) {
     return posts.map((post, i) => {
         const dims = dimsOf(post);
@@ -800,34 +827,19 @@ async function main() {
     }));
     const ratioOf = post => aspectRatioByPostId[post.id] || 1;
 
-    // index.html: homepage preview grid — 12 posts with a non-empty caption: the
-    // HOME_NEWEST_COUNT newest (feed is oldest-first, so the last ones), plus a
-    // rotating pick of older ones, then shuffled into display order. Both the pick
-    // and the order are seeded by today's date (see homeSeedKey), so re-running on
-    // the same day is a no-op via writeIfChanged, and a new day rotates both.
-    // #gridData is derived from this same shuffled array, so the client's
-    // lightbox/resize-repack stays in sync with what's actually rendered.
-    const HOME_POST_COUNT = 12;
-    const HOME_NEWEST_COUNT = 4;
+    // index.html: the homepage Spotlights column — the HOME_SPOTLIGHT_COUNT newest
+    // posts with a non-empty caption (the feed is oldest-first, so the last ones),
+    // newest first. Desktop shows the first two; phones swipe through all four.
+    // #gridData is derived from this same array, so the client's lightbox stays in
+    // sync with what's rendered. No date seed: the page only changes when the feed does.
+    const HOME_SPOTLIGHT_COUNT = 4;
     const indexPath = path.join(ROOT, 'index.html');
     let indexHtml = fs.readFileSync(indexPath, 'utf8');
     const captionedPosts = allPosts.filter(p => p.caption && p.caption.trim() !== '');
-    const newestPosts = captionedPosts.slice(-HOME_NEWEST_COUNT);
-    const olderPosts = captionedPosts.slice(0, -HOME_NEWEST_COUNT);
-    const rotatingPosts = seededShuffle(olderPosts, 'home-pick:' + isoDate(new Date()))
-        .slice(0, HOME_POST_COUNT - newestPosts.length);
-    const homePostsSelected = newestPosts.concat(rotatingPosts);
-    // Seed includes today's date (not just post ids) so re-running generate.js on a
-    // different day gives a visibly different homepage order even when the post set
-    // hasn't changed — still deterministic for any given day (re-running today is a
-    // no-op via writeIfChanged), just not frozen indefinitely.
-    const homeSeedKey = 'home-grid:' + isoDate(new Date()) + ':' + homePostsSelected.map(p => p.id).join(',');
-    const homePosts = seededShuffle(homePostsSelected, homeSeedKey);
-    const homeAspectRatios = homePosts.map(ratioOf);
-    const homeDimensions = homeAspectRatios.map(ratio => dimensionsForRatio(ratio, 500));
+    const homePosts = captionedPosts.slice(-HOME_SPOTLIGHT_COUNT).reverse();
+    const homeDimensions = homePosts.map(post => dimensionsForRatio(ratioOf(post), 800));
 
-    const homeGridHtml = renderGridHtml(homePosts, homeAspectRatios, homeDimensions, { imageWidth: 500, mobileBreakpoint: 768 });
-    indexHtml = replaceBlock(indexHtml, 'GRID', homeGridHtml);
+    indexHtml = replaceBlock(indexHtml, 'GRID', renderHomeSpotlightsHtml(homePosts, homeDimensions));
 
     const gridData = homePosts.map((post, i) => {
         const dims = homeDimensions[i];
