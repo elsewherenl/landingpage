@@ -41,7 +41,10 @@
         '.sb-prev{left:.35rem}.sb-next{right:.35rem}' +
         '.sb-frame:hover .sb-arrow{opacity:.85}.sb-frame .sb-arrow:hover,.sb-arrow:focus-visible{opacity:1}' +
         '.sb-arrow:focus-visible{outline:1px solid #fff;outline-offset:-4px}' +
-        '@media (hover:none),(pointer:coarse){.sb-arrow{display:none}}';
+        '@media (hover:none),(pointer:coarse){.sb-arrow{display:none}}' +
+        // The homepage's phone carousels scroll sideways: leave horizontal
+        // swipes on their images to the carousel (series browsing is off there)
+        '@media (max-width:600px){.home-col-track .sb-frame{touch-action:auto}}';
     document.head.appendChild(style);
 
     // A horizontal scroller (the homepage's phone carousels) owns horizontal
