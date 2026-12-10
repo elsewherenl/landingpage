@@ -271,15 +271,23 @@ function renderHomeSpotlightsHtml(posts, dimensions) {
     }).join('');
 }
 
+// The image a post's Editorial entry shows: the hero, unless the feed gives
+// "editorial_index" (a later image of its series). Grid and homepage keep the hero.
+function editorialIndex(post) {
+    const k = Number(post.editorial_index) || 0;
+    return k > 0 && k < seriesImages(post).length ? k : 0;
+}
+
 function renderRailHtml(posts, originalIndexOf, idByPost, dimsOf) {
     return posts.map((post, i) => {
         const dims = dimsOf(post);
         const count = seriesImages(post).length;
+        const start = editorialIndex(post);
         return `
                     <article class="entry ${i % 2 === 1 ? 'is-reversed' : ''}" id="${escapeHtml(idByPost.get(post))}" data-theme="${escapeHtml(post.theme || '')}">
-                        <figure class="entry-figure" data-index="${originalIndexOf(post)}"${seriesAttr(post)}>
-                            <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}" alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="lazy">${count > 1 ? `
-                            <span class="entry-count" aria-hidden="true">1 / ${count}</span>` : ''}
+                        <figure class="entry-figure" data-index="${originalIndexOf(post)}"${seriesAttr(post)}${start ? ` data-series-pos="${start}"` : ''}>
+                            <img src="${escapeHtml(start ? optimizedUrl(seriesImages(post)[start], 800) : (optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url))}" alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="lazy">${count > 1 ? `
+                            <span class="entry-count" aria-hidden="true">${start + 1} / ${count}</span>` : ''}
                         </figure>
                         <div class="entry-meta">
                             <h2 class="entry-title">${escapeHtml(post.title || 'Untitled')}</h2>
@@ -837,6 +845,13 @@ async function main() {
         aspectRatioByPostId[post.id] = await fetchAspectRatio(post.cloudinary_cropped_url);
     }));
     const ratioOf = post => aspectRatioByPostId[post.id] || 1;
+    // Editorial can show a later image of the series in place of the hero
+    // (optional "editorial_index" in the feed: its position in seriesImages, 0 = hero)
+    const editorialRatioByPostId = {};
+    await Promise.all(allPosts.filter(p => editorialIndex(p) > 0).map(async post => {
+        editorialRatioByPostId[post.id] = await fetchAspectRatio(seriesImages(post)[editorialIndex(post)]);
+    }));
+    const editorialRatioOf = post => editorialRatioByPostId[post.id] || ratioOf(post);
 
     // index.html: the homepage Spotlights column — the HOME_SPOTLIGHT_COUNT newest
     // posts with a non-empty caption (the feed is oldest-first, so the last ones),
@@ -886,7 +901,7 @@ async function main() {
     const railSeedKey = 'rail:' + allPosts.map(p => p.id).join(',');
     const railPosts = seededShuffle(allPosts, railSeedKey);
     // Ids follow feed order (not the shuffle), so an artist's first post keeps its id
-    const railHtml = renderRailHtml(railPosts, originalIndexOf, entryIds(allPosts), post => dimensionsForRatio(ratioOf(post), 800));
+    const railHtml = renderRailHtml(railPosts, originalIndexOf, entryIds(allPosts), post => dimensionsForRatio(editorialRatioOf(post), 800));
 
     const gridSeedKey = 'grid:' + allPosts.map(p => p.id).join(',');
     const gridPosts = seededShuffle(allPosts, gridSeedKey);

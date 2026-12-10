@@ -73,11 +73,14 @@
             ? original.srcset.split(',').map(function (s) { return parseInt(s.trim().split(/\s+/)[1], 10); }).filter(Boolean)
             : [];
         var baseWidth = (original.src && (original.src.match(/\/w_(\d+)/) || [])[1]) || 800;
-        var pos = 0;
+        // The image shown at first: the hero, or a later one when the page says so
+        // (data-series-pos, e.g. a Spotlights Editorial entry with editorial_index)
+        var start = Math.min(Math.max(parseInt(el.getAttribute('data-series-pos') || '0', 10) || 0, 0), urls.length - 1);
+        var pos = start;
         var token = 0;
 
         function sourcesFor(k) {
-            if (k === 0) return original;
+            if (k === start) return original;
             return {
                 src: optimizedUrl(urls[k], baseWidth),
                 srcset: widths.length ? widths.map(function (w) { return optimizedUrl(urls[k], w) + ' ' + w + 'w'; }).join(', ') : null,
@@ -90,8 +93,8 @@
             // zoom (transform: scale) on tiles, which would lock them 4% too big
             // (computed size keeps the sub-pixel fraction; offsetWidth would round it)
             var cs = getComputedStyle(img), w = parseFloat(cs.width), h = parseFloat(cs.height);
-            if (k !== 0 && !img.classList.contains('sb-alt') && w && h) {
-                // Hold the hero's rendered size so nothing around it moves
+            if (k !== start && !img.classList.contains('sb-alt') && w && h) {
+                // Hold the first image's rendered size so nothing around it moves
                 img.style.width = w + 'px';
                 img.style.height = h + 'px';
                 img.classList.add('sb-alt');
@@ -99,7 +102,7 @@
             if (s.srcset) { img.setAttribute('srcset', s.srcset); if (s.sizes) img.setAttribute('sizes', s.sizes); }
             else img.removeAttribute('srcset');
             img.setAttribute('src', s.src);
-            if (k === 0) {
+            if (k === start) {
                 img.classList.remove('sb-alt');
                 img.style.width = '';
                 img.style.height = '';
@@ -125,7 +128,7 @@
 
         function step(d) { show(pos + d); }
 
-        el.__sb = { reset: function () { if (pos !== 0) { token++; pos = 0; el.setAttribute('data-series-pos', '0'); if (count) count.textContent = '1 / ' + urls.length; apply(0, original); } } };
+        el.__sb = { reset: function () { if (pos !== start) { token++; pos = start; el.setAttribute('data-series-pos', String(start)); if (count) count.textContent = (start + 1) + ' / ' + urls.length; apply(start, original); } } };
 
         // Mouse: arrows on hover
         if (finePointer) {
