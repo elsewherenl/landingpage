@@ -734,34 +734,34 @@
             "card_id": "lucent-shadows",
             "title": "Lucent Shadows",
             "year": "2023",
-            "medium": null,
-            "art_medium": null,
+            "medium": "Fabriano Artistico Watercolour 310 gsm",
+            "art_medium": "Fabriano Artistico Watercolour 310 gsm",
             "printed": null,
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": "30 × 20 cm",
-                    "height_cm": 30,
+                    "dimensions": "28 × 20 cm",
+                    "height_cm": 28,
                     "width_cm": 20,
                     "edition": "Edition of 15",
                     "edition_size": 15,
-                    "price": 850
+                    "price": 750
                 },
                 {
-                    "dimensions": "60 × 40 cm",
-                    "height_cm": 60,
+                    "dimensions": "56 × 40 cm",
+                    "height_cm": 56,
                     "width_cm": 40,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 1700
+                    "price": 1550
                 },
                 {
-                    "dimensions": "90 × 60 cm",
-                    "height_cm": 90,
+                    "dimensions": "84 × 60 cm",
+                    "height_cm": 84,
                     "width_cm": 60,
                     "edition": "Edition of 13",
                     "edition_size": 13,
-                    "price": 2595
+                    "price": 2350
                 }
             ],
             "image": {
@@ -789,8 +789,8 @@
             "card_id": "thought-bubble",
             "title": "Thought Bubble",
             "year": "2025",
-            "medium": null,
-            "art_medium": null,
+            "medium": "Fabriano Artistico Watercolour 310 gsm",
+            "art_medium": "Fabriano Artistico Watercolour 310 gsm",
             "printed": null,
             "availability": "InStock",
             "sizes": [
@@ -803,8 +803,8 @@
                     "price": 850
                 },
                 {
-                    "dimensions": "56 × 40 cm",
-                    "height_cm": 56,
+                    "dimensions": "60 × 40 cm",
+                    "height_cm": 60,
                     "width_cm": 40,
                     "edition": "Edition of 10",
                     "edition_size": 10,
