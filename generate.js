@@ -648,6 +648,7 @@ ${jsonLd}
 <link rel="stylesheet" href="/works/work.css">
 <link rel="stylesheet" href="/site-nav.css">
 <script src="/site-nav.js" defer></script>
+<script src="/image-protect.js" defer></script>
 <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css" media="print" onload="this.media='all'">
 <script src="/cookie-banner/silktide-consent-manager.js" defer></script>
 <!-- No newsletter pop-up on artwork pages: the page is about the work -->
