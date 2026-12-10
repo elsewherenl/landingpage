@@ -708,6 +708,22 @@
       ]
     },
     {
+      "id": "53",
+      "cloudinary_cropped_url": "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930614/A_Slow_Violence1_qewryu.jpg",
+      "title": "A Slow Violence",
+      "artist": "Alexandra Howland",
+      "artist_handle": "https://www.instagram.com/alexandrahowland/",
+      "caption": "A Slow Violence explores the struggles for survival amid environmental collapse.\n\nRather than documenting climate disasters as isolated events, the project combines experimental and documentary photography to highlight their interconnected consequences.\n\nMoving beyond geography and chronology, the work brings together experiences of environmental collapse through a shared emotional landscape.\n\nTracing how crises escalate from individual struggle to global upheaval, the project offers an urgent perspective on the consequences of climate change.",
+      "permalink": "https://www.instagram.com/p/De_XyS1jrIE/?img_index=1",
+      "timestamp": "27/10/2026",
+      "theme": "Cultural Exchange, Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930613/A_Slow_Violence_2_axl3j0.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930610/A_Slow_Violence_3_qz6j7a.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930610/A_Slow_Violence_5_lycqw2.jpg"
+      ]
+    },
+    {
       "id": "49",
       "cloudinary_cropped_url": "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1794221494/The_Moving_Mountain_1_1_hkq0jn.jpg",
       "title": "The Moving Mountain",
@@ -760,6 +776,24 @@
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833004/Spectra_4_wd7p9b.jpg",
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833004/Spectra_6_zjbtar.jpg",
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796833003/Specrtra_7_vdssvc.jpg"
+      ]
+    },
+    {
+      "id": "52",
+      "cloudinary_cropped_url": "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930392/Guilhem_1_rny312.jpg",
+      "title": "We stole the day from them",
+      "artist": "Guilhem Touya",
+      "artist_handle": "https://www.instagram.com/guitouya/",
+      "caption": "As we push the living world further to the margins, night becomes its refuge. In this visual fable, animals guide us through dreamlike landscapes, where we are but supporting characters. There is still wonder in this nocturnal world, and the series asks what it might mean to live alongside it more carefully.",
+      "permalink": "https://www.instagram.com/p/DgpoDpziMEd/?img_index=1",
+      "timestamp": "07/12/2026",
+      "theme": "Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930393/Guilhem_2_hmxars.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930392/Guilhem_3_lqjpch.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930389/Guilhem_4_egfx55.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930389/Guilhem_5_vtjekm.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930390/Guilhem_6_jnyynm.jpg"
       ]
     }
   ]
