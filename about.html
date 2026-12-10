@@ -541,23 +541,28 @@
         }
 
         /* As large as the column allows, but never taller than the space
-           under the header, so the whole image stays in view while pinned
-           beside the scrolling text. */
-        .image-placeholder {
-            width: min(100%, calc(100svh - var(--page-top-desktop) - 1.5rem));
-            margin-left: auto;
-            aspect-ratio: 1/1; /* the photograph is square (1080 × 1080) */
-            background-image: url('https://raw.githubusercontent.com/elsewherenl/website/refs/heads/main/58c03f97-c655-4a97-82fe-c306d1fbf376.jpeg');
-            background-size: cover;
-            background-position: center;
-            border: 1px solid rgba(44, 44, 44, 0.1);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+           under the header (less the credit line), so the whole image stays
+           in view. The photograph is 3:2 landscape (Andrea Rosselli). */
+        .about-photo {
+            width: min(100%, calc((100svh - var(--page-top-desktop) - 3.5rem) * 1.5));
+            margin: 0 0 0 auto;
         }
 
-        .image-placeholder:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        .about-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            border: 1px solid rgba(44, 44, 44, 0.1);
+        }
+
+        .photo-credit {
+            margin-top: 0.6rem;
+            text-align: right;
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            color: var(--text-muted);
         }
 
 
@@ -759,8 +764,9 @@
         height: auto;
     }
 
-    .image-placeholder {
-        max-width: 400px;
+    .about-photo {
+        width: 100%;
+        max-width: 600px;
         margin: 0;
     }
 
@@ -927,7 +933,10 @@
 
             <!-- Photograph (sticky beside the text) -->
             <div class="image-column">
-                <div class="image-placeholder"></div>
+                <figure class="about-photo">
+                    <picture><source type="image/webp" srcset="images/responsive/andrea-rosselli-birds-480.webp 480w, images/responsive/andrea-rosselli-birds-800.webp 800w, images/responsive/andrea-rosselli-birds-1344.webp 1344w" sizes="(max-width: 768px) calc(100vw - 48px), 40vw"><img src="images/andrea rosselli/Andrea_Rosselli_Birds_web.jpg" alt="Small black birds scattered across a pale white sky, by Andrea Rosselli" width="1344" height="894" fetchpriority="high" decoding="async"></picture>
+                    <figcaption class="photo-credit">Andrea Rosselli</figcaption>
+                </figure>
             </div>
         </div>
 
