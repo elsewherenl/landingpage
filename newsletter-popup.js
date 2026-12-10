@@ -154,7 +154,16 @@
         { title: 'Triggers', artist: 'Jésula Toussaint Visser', page: '/jesula', work_page: '/works/jesula-toussaint-visser-triggers', src: '/images/responsive/jesula-toussaint-visser-triggers-800.webp' },
         { title: 'Lucent Shadows', artist: 'Jésula Toussaint Visser', page: '/jesula', work_page: '/works/jesula-toussaint-visser-lucent-shadows', src: '/images/responsive/jesula-toussaint-visser-lucent-shadows-800.webp' },
         { title: 'Thought Bubble', artist: 'Jésula Toussaint Visser', page: '/jesula', work_page: '/works/jesula-toussaint-visser-thought-bubble', src: '/images/responsive/jesula-toussaint-visser-thought-bubble-full-800.webp' },
-        { title: 'Doll', artist: 'Jésula Toussaint Visser', page: '/jesula', work_page: '/works/jesula-toussaint-visser-doll', src: '/images/responsive/jesula-toussaint-visser-doll-800.webp' }
+        { title: 'Doll', artist: 'Jésula Toussaint Visser', page: '/jesula', work_page: '/works/jesula-toussaint-visser-doll', src: '/images/responsive/jesula-toussaint-visser-doll-800.webp' },
+        { title: 'View of Krippenstein', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-view-of-krippenstein', src: '/images/responsive/elias-kepplinger-untitled-plateau-800.webp' },
+        { title: 'Hoher Dachstein, Northwest', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-hoher-dachstein-northwest', src: '/images/responsive/elias-kepplinger-the-moving-mountain-800.webp' },
+        { title: 'Dachstein, North', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-dachstein-north', src: '/images/responsive/elias-kepplinger-work-3-800.webp' },
+        { title: 'View of Gamsfeld', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-view-of-gamsfeld', src: '/images/responsive/elias-kepplinger-moving-mountain-pines-800.webp' },
+        { title: 'Hohes Kreuz', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-hohes-kreuz', src: '/images/responsive/elias-kepplinger-untitled-glacier-800.webp' },
+        { title: 'Icefall with a View of Hoher Gjaidstein', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-icefall-hoher-gjaidstein', src: '/images/responsive/elias-kepplinger-moving-mountain-cave-800.webp' },
+        { title: 'Val Fex', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-val-fex', src: '/images/responsive/elias-kepplinger-moving-mountain-slope-800.webp' },
+        { title: 'Julier Pass', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-julier-pass', src: '/images/responsive/elias-kepplinger-untitled-switzerland-800.webp' },
+        { title: 'Kleines Sölktal', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-kleines-solktal', src: '/images/responsive/elias-kepplinger-styria-800.webp' }
     ];
 
     function escapeHtml(str) {

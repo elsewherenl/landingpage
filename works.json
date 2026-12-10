@@ -21,6 +21,11 @@
         "jesula": {
             "name": "Jésula Toussaint Visser",
             "page": "/jesula"
+        },
+        "elias": {
+            "name": "Elias Kepplinger",
+            "page": "/elias",
+            "collecting_note": "Elias’s photographs are offered in limited editions, as hand-printed silver gelatin or archival pigment prints, and accompanied by a certificate of authenticity. Professional framing is available on request."
         }
     },
     "works": [
@@ -885,6 +890,369 @@
                 "height": 2000
             },
             "alt": "Doll, by Jésula Toussaint Visser: a face lit softly against black, framed by braids",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-view-of-krippenstein",
+            "artist": "elias",
+            "card_id": "view-of-krippenstein",
+            "title": "View of Krippenstein",
+            "year": "Spring 2026",
+            "medium": "Hand-printed silver gelatin print · Ilford Multigrade Art 300",
+            "art_medium": "Silver gelatin print on Ilford Multigrade Art 300",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "57 × 48 cm",
+                    "height_cm": 57,
+                    "width_cm": 48,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 750
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-view-of-krippenstein.jpg",
+                "width": 1773,
+                "height": 2005,
+                "webp": "/images/responsive/elias-kepplinger-untitled-plateau",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    1773
+                ]
+            },
+            "alt": "View of Krippenstein (Spring 2026), by Elias Kepplinger: a snow-patched rocky plateau below a steep limestone cliff, with mountain ridges fading into haze",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-hoher-dachstein-northwest",
+            "artist": "elias",
+            "card_id": "hoher-dachstein-northwest",
+            "title": "Hoher Dachstein, Northwest",
+            "year": "Winter 2025",
+            "medium": "Hand-printed silver gelatin print · Fomabrom 112",
+            "art_medium": "Silver gelatin print on Fomabrom 112",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": null,
+                    "height_cm": null,
+                    "width_cm": null,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 700
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-hoher-dachstein-northwest.jpg",
+                "width": 1996,
+                "height": 2000,
+                "webp": "/images/responsive/elias-kepplinger-the-moving-mountain",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    2000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/elias-kepplinger-hoher-dachstein.webp",
+                "width": 1500,
+                "height": 1500
+            },
+            "alt": "Hoher Dachstein, Northwest (Winter 2025), by Elias Kepplinger: a jagged, snow-dusted rock ridge rising from a white slope against a pale sky",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-dachstein-north",
+            "artist": "elias",
+            "card_id": "dachstein-north",
+            "title": "Dachstein, North",
+            "year": "Winter 2025",
+            "medium": "Hand-printed silver gelatin print · Fomabrom 112",
+            "art_medium": "Silver gelatin print on Fomabrom 112",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": null,
+                    "height_cm": null,
+                    "width_cm": null,
+                    "edition": "Edition of 2 (+1 Artist Proof)",
+                    "edition_size": 2,
+                    "price": 1950
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-dachstein-north.jpg",
+                "width": 2000,
+                "height": 1118,
+                "webp": "/images/responsive/elias-kepplinger-work-3",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    2000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/elias-kepplinger-dachstein-north.webp",
+                "width": 2000,
+                "height": 1428
+            },
+            "alt": "Dachstein, North (Winter 2025), by Elias Kepplinger: a long, snow-streaked rocky ridge rising from a white snowfield against a pale sky",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-view-of-gamsfeld",
+            "artist": "elias",
+            "card_id": "view-of-gamsfeld",
+            "title": "View of Gamsfeld",
+            "year": "Summer Dusk 2026",
+            "medium": "Hand-printed silver gelatin print · Ilford Multigrade Art 300",
+            "art_medium": "Silver gelatin print on Ilford Multigrade Art 300",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "49 × 52 cm",
+                    "height_cm": 49,
+                    "width_cm": 52,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 700
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-view-of-gamsfeld.jpg",
+                "width": 1864,
+                "height": 1867,
+                "webp": "/images/responsive/elias-kepplinger-moving-mountain-pines",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    1864
+                ]
+            },
+            "alt": "View of Gamsfeld (Summer Dusk 2026), by Elias Kepplinger: a tall pine silhouetted against a pale sky, rocky ground and dark trees in front of distant mountain ridges",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-hohes-kreuz",
+            "artist": "elias",
+            "card_id": "hohes-kreuz",
+            "title": "Hohes Kreuz",
+            "year": "Spring 2026",
+            "medium": "Hand-printed silver gelatin print · Fomabrom 112",
+            "art_medium": "Silver gelatin print on Fomabrom 112",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": null,
+                    "height_cm": null,
+                    "width_cm": null,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 700
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-hohes-kreuz.jpg",
+                "width": 2000,
+                "height": 1910,
+                "webp": "/images/responsive/elias-kepplinger-untitled-glacier",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    2000
+                ]
+            },
+            "alt": "Hohes Kreuz (Spring 2026), by Elias Kepplinger: a sheer dark rock face rising above a glacier's crevassed, snow-covered slope",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-icefall-hoher-gjaidstein",
+            "artist": "elias",
+            "card_id": "icefall-hoher-gjaidstein",
+            "title": "Icefall with a View of Hoher Gjaidstein",
+            "year": "Summer 2026",
+            "medium": "Hand-printed silver gelatin print · Fomabrom 112",
+            "art_medium": "Silver gelatin print on Fomabrom 112",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": null,
+                    "height_cm": null,
+                    "width_cm": null,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 675
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-icefall-hoher-gjaidstein.jpg",
+                "width": 1716,
+                "height": 2000,
+                "webp": "/images/responsive/elias-kepplinger-moving-mountain-cave",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    1716
+                ]
+            },
+            "alt": "Icefall with a View of Hoher Gjaidstein (Summer 2026), by Elias Kepplinger: a dark opening beneath a sunlit, gravel-strewn overhang of glacier ice, with a layered limestone peak behind",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-val-fex",
+            "artist": "elias",
+            "card_id": "val-fex",
+            "title": "Val Fex",
+            "year": "Spring 2024",
+            "medium": "Hand-printed silver gelatin print · Fomabrom 112",
+            "art_medium": "Silver gelatin print on Fomabrom 112",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": null,
+                    "height_cm": null,
+                    "width_cm": null,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 675
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-val-fex.jpg",
+                "width": 1852,
+                "height": 2000,
+                "webp": "/images/responsive/elias-kepplinger-moving-mountain-slope",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    1852
+                ]
+            },
+            "alt": "Val Fex (Spring 2024), by Elias Kepplinger: a steep mountainside streaked diagonally with bands of snow and dark rock",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-julier-pass",
+            "artist": "elias",
+            "card_id": "julier-pass",
+            "title": "Julier Pass",
+            "year": "Spring 2024",
+            "medium": "Hand-printed silver gelatin print · Ilford Multigrade Art 300",
+            "art_medium": "Silver gelatin print on Ilford Multigrade Art 300",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": null,
+                    "height_cm": null,
+                    "width_cm": null,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 550
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-julier-pass.jpg",
+                "width": 2000,
+                "height": 2000,
+                "webp": "/images/responsive/elias-kepplinger-untitled-switzerland",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    2000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/elias-kepplinger-untitled-switzerland.webp",
+                "width": 1657,
+                "height": 2000
+            },
+            "alt": "Julier Pass (Spring 2024), by Elias Kepplinger: electricity pylons and power lines crossing a snow-covered mountain slope in fog",
+            "description": null
+        },
+        {
+            "slug": "elias-kepplinger-kleines-solktal",
+            "artist": "elias",
+            "card_id": "kleines-solktal",
+            "title": "Kleines Sölktal",
+            "year": "Summer 2025",
+            "medium": "Archival pigment print · Hahnemühle FineArt Baryta",
+            "art_medium": "Archival pigment print on Hahnemühle FineArt Baryta",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "25 × 25 cm",
+                    "height_cm": 25,
+                    "width_cm": 25,
+                    "edition": "Edition of 20 (+2 Artist Proofs)",
+                    "edition_size": 20,
+                    "price": 275
+                },
+                {
+                    "dimensions": "40 × 40 cm",
+                    "height_cm": 40,
+                    "width_cm": 40,
+                    "edition": "Edition of 15 (+2 Artist Proofs)",
+                    "edition_size": 15,
+                    "price": 400
+                },
+                {
+                    "dimensions": "60 × 60 cm",
+                    "height_cm": 60,
+                    "width_cm": 60,
+                    "edition": "Edition of 10 (+2 Artist Proofs)",
+                    "edition_size": 10,
+                    "price": 650
+                },
+                {
+                    "dimensions": "90 × 90 cm",
+                    "height_cm": 90,
+                    "width_cm": 90,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 1050
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-kleines-solktal.jpg",
+                "width": 2000,
+                "height": 2000,
+                "webp": "/images/responsive/elias-kepplinger-styria",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    2000
+                ]
+            },
+            "alt": "Kleines Sölktal (Summer 2025), by Elias Kepplinger: a waterfall running down a forested mountainside",
             "description": null
         }
     ]

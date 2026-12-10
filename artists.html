@@ -48,6 +48,26 @@
                         "position": 1,
                         "item": {
                             "@type": "Person",
+                            "@id": "https://elsewherecollective.nl/elias#person",
+                            "name": "Elias Kepplinger",
+                            "url": "https://elsewherecollective.nl/elias"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "item": {
+                            "@type": "Person",
+                            "@id": "https://elsewherecollective.nl/aleksey#person",
+                            "name": "Aleksey Kondratyev",
+                            "url": "https://elsewherecollective.nl/aleksey"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "item": {
+                            "@type": "Person",
                             "@id": "https://elsewherecollective.nl/nad#person",
                             "name": "Nad E Ali",
                             "url": "https://elsewherecollective.nl/nad"
@@ -55,7 +75,7 @@
                     },
                     {
                         "@type": "ListItem",
-                        "position": 2,
+                        "position": 4,
                         "item": {
                             "@type": "Person",
                             "@id": "https://elsewherecollective.nl/andrea#person",
@@ -65,7 +85,17 @@
                     },
                     {
                         "@type": "ListItem",
-                        "position": 3,
+                        "position": 5,
+                        "item": {
+                            "@type": "Person",
+                            "@id": "https://elsewherecollective.nl/jesula#person",
+                            "name": "Jésula Toussaint Visser",
+                            "url": "https://elsewherecollective.nl/jesula"
+                        }
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 6,
                         "item": {
                             "@type": "Person",
                             "@id": "https://elsewherecollective.nl/mitsutaka#person",
@@ -874,18 +904,20 @@ document.addEventListener('DOMContentLoaded', function() {
      Touch screens get each name with a small photo instead. Static HTML so crawlers see the links. -->
 <div class="artists-index">
     <ul class="index-list">
-        <li><a href="/aleksey" class="index-link is-active" data-index="0"><span class="index-num">01</span><span class="index-thumb"><img src="images/responsive/aleksey-kondratyev-ice-fishers-1-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">Aleksey Kondratyev</span></a></li>
-        <li><a href="/nad" class="index-link" data-index="1"><span class="index-num">02</span><span class="index-thumb"><img src="images/nad-e-ali/NadEAli_HorseMen_21.jpg" alt="" loading="lazy" decoding="async"></span><span class="index-name">Nad E Ali</span></a></li>
-        <li><a href="/andrea" class="index-link" data-index="2"><span class="index-num">03</span><span class="index-thumb"><img src="images/responsive/andrea-rosselli-12514-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">Andrea Rosselli</span></a></li>
-        <li><a href="/jesula" class="index-link" data-index="3"><span class="index-num">04</span><span class="index-thumb"><img src="images/responsive/jesula-toussaint-visser-imperceptible-crop-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">J&eacute;sula Toussaint Visser</span></a></li>
-        <li><a href="/mitsutaka" class="index-link" data-index="4"><span class="index-num">05</span><span class="index-thumb"><img src="images/responsive/mitsutaka-tsuryu-unoccupied-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">Mitsutaka Tsuryu</span></a></li>
+        <li><a href="/elias" class="index-link is-active" data-index="0"><span class="index-num">01</span><span class="index-thumb"><img src="images/responsive/elias-kepplinger-the-moving-mountain-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">Elias Kepplinger</span></a></li>
+        <li><a href="/aleksey" class="index-link" data-index="1"><span class="index-num">02</span><span class="index-thumb"><img src="images/responsive/aleksey-kondratyev-ice-fishers-1-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">Aleksey Kondratyev</span></a></li>
+        <li><a href="/nad" class="index-link" data-index="2"><span class="index-num">03</span><span class="index-thumb"><img src="images/nad-e-ali/NadEAli_HorseMen_21.jpg" alt="" loading="lazy" decoding="async"></span><span class="index-name">Nad E Ali</span></a></li>
+        <li><a href="/andrea" class="index-link" data-index="3"><span class="index-num">04</span><span class="index-thumb"><img src="images/responsive/andrea-rosselli-12514-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">Andrea Rosselli</span></a></li>
+        <li><a href="/jesula" class="index-link" data-index="4"><span class="index-num">05</span><span class="index-thumb"><img src="images/responsive/jesula-toussaint-visser-imperceptible-crop-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">J&eacute;sula Toussaint Visser</span></a></li>
+        <li><a href="/mitsutaka" class="index-link" data-index="5"><span class="index-num">06</span><span class="index-thumb"><img src="images/responsive/mitsutaka-tsuryu-unoccupied-480.webp" alt="" loading="lazy" decoding="async"></span><span class="index-name">Mitsutaka Tsuryu</span></a></li>
     </ul>
     <div class="index-stage" aria-hidden="true">
-        <a href="/aleksey" class="index-photo is-active" data-index="0" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/aleksey-kondratyev-ice-fishers-1-480.webp 480w, images/responsive/aleksey-kondratyev-ice-fishers-1-800.webp 800w, images/responsive/aleksey-kondratyev-ice-fishers-1-1200.webp 1200w, images/responsive/aleksey-kondratyev-ice-fishers-1-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/aleksey/Aleksey_Ice_Fishers_1_web.jpg" alt="Untitled 20, by Aleksey Kondratyev: an ice fisher sheltering under clear plastic sheeting on a snow-covered river, from Ice Fishers" fetchpriority="high" decoding="async" width="2000" height="1600"></picture></a>
-        <a href="/nad" class="index-photo" data-index="1" tabindex="-1"><img src="images/nad-e-ali/NadEAli_HorseMen_21.jpg" alt="The Unveiling of Sardar Badshah, by Nad E Ali: a crowd of mourners blurred in motion beneath strung lights, from Horse / Men" decoding="async" width="2000" height="1333"></a>
-        <a href="/andrea" class="index-photo" data-index="2" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/andrea-rosselli-12514-480.webp 480w, images/responsive/andrea-rosselli-12514-800.webp 800w, images/responsive/andrea-rosselli-12514-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/andrea rosselli/Andrea_Rosselli_12514_web.jpg" alt="Untitled, by Andrea Rosselli: a figure hidden behind a large tied cushion, only bare feet showing" decoding="async" width="1200" height="1800"></picture></a>
-        <a href="/jesula" class="index-photo" data-index="3" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/jesula-toussaint-visser-imperceptible-crop-480.webp 480w, images/responsive/jesula-toussaint-visser-imperceptible-crop-800.webp 800w, images/responsive/jesula-toussaint-visser-imperceptible-crop-1000.webp 1000w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/jesula/Jesula_Imperceptible_Crop_web.jpg" alt="Imperceptible (detail), by Jésula Toussaint Visser: a face veiled behind a curved, finely ribbed translucent sheet, in blue-violet" decoding="async" width="1000" height="1250"></picture></a>
-        <a href="/mitsutaka" class="index-photo" data-index="4" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/mitsutaka-tsuryu-unoccupied-480.webp 480w, images/responsive/mitsutaka-tsuryu-unoccupied-800.webp 800w, images/responsive/mitsutaka-tsuryu-unoccupied-1200.webp 1200w, images/responsive/mitsutaka-tsuryu-unoccupied-1600.webp 1600w, images/responsive/mitsutaka-tsuryu-unoccupied-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/mitsutaka-tsuryu/Mitsutaka Unoccupied Card.jpg" alt="Unoccupied, by Mitsutaka Tsuryu: an empty car park at night, lit in pools of light" decoding="async" width="1800" height="1021"></picture></a>
+        <a href="/elias" class="index-photo is-active" data-index="0" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/elias-kepplinger-the-moving-mountain-480.webp 480w, images/responsive/elias-kepplinger-the-moving-mountain-800.webp 800w, images/responsive/elias-kepplinger-the-moving-mountain-1200.webp 1200w, images/responsive/elias-kepplinger-the-moving-mountain-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/elias/Elias_The_Moving_Mountain_web.jpg" alt="Hoher Dachstein, Northwest (Winter 2025), by Elias Kepplinger: a jagged, snow-dusted rock ridge rising from a white slope against a pale sky, from The Moving Mountain" fetchpriority="high" decoding="async" width="1996" height="2000"></picture></a>
+        <a href="/aleksey" class="index-photo" data-index="1" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/aleksey-kondratyev-ice-fishers-1-480.webp 480w, images/responsive/aleksey-kondratyev-ice-fishers-1-800.webp 800w, images/responsive/aleksey-kondratyev-ice-fishers-1-1200.webp 1200w, images/responsive/aleksey-kondratyev-ice-fishers-1-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/aleksey/Aleksey_Ice_Fishers_1_web.jpg" alt="Untitled 20, by Aleksey Kondratyev: an ice fisher sheltering under clear plastic sheeting on a snow-covered river, from Ice Fishers" decoding="async" width="2000" height="1600"></picture></a>
+        <a href="/nad" class="index-photo" data-index="2" tabindex="-1"><img src="images/nad-e-ali/NadEAli_HorseMen_21.jpg" alt="The Unveiling of Sardar Badshah, by Nad E Ali: a crowd of mourners blurred in motion beneath strung lights, from Horse / Men" decoding="async" width="2000" height="1333"></a>
+        <a href="/andrea" class="index-photo" data-index="3" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/andrea-rosselli-12514-480.webp 480w, images/responsive/andrea-rosselli-12514-800.webp 800w, images/responsive/andrea-rosselli-12514-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/andrea rosselli/Andrea_Rosselli_12514_web.jpg" alt="Untitled, by Andrea Rosselli: a figure hidden behind a large tied cushion, only bare feet showing" decoding="async" width="1200" height="1800"></picture></a>
+        <a href="/jesula" class="index-photo" data-index="4" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/jesula-toussaint-visser-imperceptible-crop-480.webp 480w, images/responsive/jesula-toussaint-visser-imperceptible-crop-800.webp 800w, images/responsive/jesula-toussaint-visser-imperceptible-crop-1000.webp 1000w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/jesula/Jesula_Imperceptible_Crop_web.jpg" alt="Imperceptible (detail), by Jésula Toussaint Visser: a face veiled behind a curved, finely ribbed translucent sheet, in blue-violet" decoding="async" width="1000" height="1250"></picture></a>
+        <a href="/mitsutaka" class="index-photo" data-index="5" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/mitsutaka-tsuryu-unoccupied-480.webp 480w, images/responsive/mitsutaka-tsuryu-unoccupied-800.webp 800w, images/responsive/mitsutaka-tsuryu-unoccupied-1200.webp 1200w, images/responsive/mitsutaka-tsuryu-unoccupied-1600.webp 1600w, images/responsive/mitsutaka-tsuryu-unoccupied-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/mitsutaka-tsuryu/Mitsutaka Unoccupied Card.jpg" alt="Unoccupied, by Mitsutaka Tsuryu: an empty car park at night, lit in pools of light" decoding="async" width="1800" height="1021"></picture></a>
     </div>
 </div>
     <script>

@@ -450,7 +450,8 @@ function workMetaDescription(work, artist) {
     let facts;
     if (sizes.length === 1) {
         const s = sizes[0];
-        facts = `${lead}, ${s.dimensions}, ${s.edition.toLowerCase()}, ${formatPrice(s.price)}.`;
+        // A work without a fixed size ("Enquire regarding sizing" on the card) leaves the dimensions out
+        facts = `${lead}, ${s.dimensions ? `${s.dimensions}, ` : ''}${s.edition.charAt(0).toLowerCase()}${s.edition.slice(1)}, ${formatPrice(s.price)}.`;
     } else {
         facts = `${lead} in ${sizes.length} sizes, from ${formatPrice(Math.min(...sizes.map(s => s.price)))}.`;
     }
@@ -500,7 +501,8 @@ function buildWorkJsonLd(work, artist, artistKey, pageTitle, description) {
         brand: { '@type': 'Brand', name: artist.name },
         artform: 'Photograph',
         ...(work.art_medium || work.medium ? { artMedium: work.art_medium || work.medium } : {}),
-        ...(work.year ? { dateCreated: work.year } : {}),
+        // Seasonal years ("Spring 2024") give just the year
+        ...(work.year && /\d{4}/.test(work.year) ? { dateCreated: work.year.match(/\d{4}/)[0] } : {}),
         ...(single && single.edition_size ? { artEdition: String(single.edition_size) } : {}),
         ...(single && single.width_cm ? { width: { '@type': 'Distance', name: `${single.width_cm} cm` } } : {}),
         ...(single && single.height_cm ? { height: { '@type': 'Distance', name: `${single.height_cm} cm` } } : {}),
@@ -557,7 +559,7 @@ function renderWorkPage(work, artist, artistKey) {
     const single = sizes.length === 1 ? sizes[0] : null;
 
     // Same format as the artist page cards: medium, then printed year and size, then edition
-    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? e(single.dimensions) : '']
+    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? (single.dimensions ? e(single.dimensions) : 'Enquire regarding sizing') : '']
         .filter(Boolean).join(' &middot; ');
     const metaLines = [work.medium ? e(work.medium) : '', printedLine, single ? e(single.edition) : ''].filter(Boolean).join('<br>');
 
@@ -795,7 +797,8 @@ function updateSitemap(workPageFileByUrl = {}) {
         'https://elsewherecollective.nl/andrea': 'andrea.html',
         'https://elsewherecollective.nl/nad': 'nad.html',
         'https://elsewherecollective.nl/aleksey': 'aleksey.html',
-        'https://elsewherecollective.nl/jesula': 'jesula.html'
+        'https://elsewherecollective.nl/jesula': 'jesula.html',
+        'https://elsewherecollective.nl/elias': 'elias.html'
     };
 
     for (const [url, fileName] of Object.entries(pageFileByUrl)) {
