@@ -178,9 +178,17 @@ function packIntoColumns(items, columnCount) {
 // data-series for series-browse.js: every image of a series (hero first), so a
 // tile can step through it in place. Empty for a single image. Mirrored by
 // seriesAttr() in spotlight.html (client-side re-render of the grid).
+// Posts with "rotate": true open on a different image of their series each visit
+// (series-rotate.js): every image's aspect ratio goes in data-series-ratios so the
+// tile can take the chosen image's shape. Filled in main() before rendering.
+const rotateRatiosByPost = new Map();
+
 function seriesAttr(post) {
     const images = seriesImages(post);
-    return images.length > 1 ? ` data-series="${escapeHtml(images.join(' '))}"` : '';
+    if (images.length < 2) return '';
+    const ratios = rotateRatiosByPost.get(post);
+    return ` data-series="${escapeHtml(images.join(' '))}"` +
+        (post.rotate && ratios ? ` data-rotate data-series-ratios="${ratios.map(r => r.toFixed(4)).join(' ')}"` : '');
 }
 
 function renderGridHtml(posts, aspectRatios, dimensions, { imageWidth, mobileBreakpoint }, originalIndexOf) {
@@ -853,6 +861,9 @@ async function main() {
         editorialRatioByPostId[post.id] = await fetchAspectRatio(seriesImages(post)[editorialIndex(post)]);
     }));
     const editorialRatioOf = post => editorialRatioByPostId[post.id] || ratioOf(post);
+    await Promise.all(allPosts.filter(p => p.rotate && seriesImages(p).length > 1).map(async post => {
+        rotateRatiosByPost.set(post, await Promise.all(seriesImages(post).map(fetchAspectRatio)));
+    }));
 
     // index.html: the homepage Spotlights column — the HOME_SPOTLIGHT_COUNT newest
     // posts with a non-empty caption (the feed is oldest-first, so the last ones),

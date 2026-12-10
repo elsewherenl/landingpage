@@ -321,6 +321,24 @@
       ]
     },
     {
+      "id": "56",
+      "cloudinary_cropped_url": "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796931901/Alexander_Krack_1_gxtzxr.jpg",
+      "title": "The Treatment",
+      "artist": "Alexander Krack",
+      "artist_handle": "",
+      "caption": "The quiet and separate worlds of Germany’s spa towns.",
+      "permalink": "https://www.instagram.com/p/DScWT3PiD2k/?img_index=1",
+      "timestamp": "19/12/2025",
+      "theme": "Cultural Exchange",
+      "rotate": true,
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796931899/Alexander_Krack_2_dazuc0.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796931897/Alexander_Krack_3_ifjbuf.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796931895/Alexander_Krack_4_sfpq2d.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796931894/Alexander_Krack_5_hojscr.jpg"
+      ]
+    },
+    {
       "id": "23",
       "cloudinary_cropped_url": "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1768231596/605076172_902499548774008_2595803509451508759_n-3_d25l92.jpg",
       "title": "Untitled",
@@ -397,7 +415,11 @@
       "caption": "Eternal time. A search for peace underpins Viktor's practice, inviting a moment of stillness.\n\nWorking exclusively with analog methods, process and result sit in balance.",
       "permalink": "https://www.instagram.com/p/DVOo6-siETR/?img_index=1",
       "timestamp": "26/02/2026",
-      "theme": "Inner Life"
+      "theme": "Inner Life",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796932173/Kostenko_2_tmrchl.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796932171/Kostenko_3_m6nw0t.jpg"
+      ]
     },
     {
       "id": "29",
@@ -503,7 +525,10 @@
       "artist_handle": "https://www.instagram.com/henrybourne/",
       "caption": "",
       "permalink": "https://www.instagram.com/p/DXE8x5giHaR/?img_index=2",
-      "timestamp": "13/04/2026"
+      "timestamp": "13/04/2026",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796931706/Morocco_2_r9ugz0.jpg"
+      ]
     },
     {
       "id": "35",
