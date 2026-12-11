@@ -124,7 +124,7 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-NZVK7P7J3D');
+        gtag('config', 'G-NZVK7P7J3D'); if (window.ecAnalyticsReady) window.ecAnalyticsReady();
 
         const script = document.createElement('script');
         script.async = true;
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-NZVK7P7J3D');
+            gtag('config', 'G-NZVK7P7J3D'); if (window.ecAnalyticsReady) window.ecAnalyticsReady();
 
             const script = document.createElement('script');
             script.async = true;
@@ -877,6 +877,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <link rel="stylesheet" href="site-nav.css">
     <script src="site-nav.js" defer></script>
     <script src="image-protect.js" defer></script>
+    <script src="ai-referral.js" defer></script>
 </head>
 <body>
     <div class="cursor-dot" id="cursorDot"></div>
@@ -895,6 +896,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 </header>
 
+<main>
 <div class="artists-hero">
     <h1>Limited-edition photography</h1>
     <p>Discover our artists, their photographic practices and a selection of limited-edition prints available to purchase.</p>
@@ -920,6 +922,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <a href="/mitsutaka" class="index-photo" data-index="5" tabindex="-1"><picture><source type="image/webp" srcset="images/responsive/mitsutaka-tsuryu-unoccupied-480.webp 480w, images/responsive/mitsutaka-tsuryu-unoccupied-800.webp 800w, images/responsive/mitsutaka-tsuryu-unoccupied-1200.webp 1200w, images/responsive/mitsutaka-tsuryu-unoccupied-1600.webp 1600w, images/responsive/mitsutaka-tsuryu-unoccupied-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 55vw"><img src="images/mitsutaka-tsuryu/Mitsutaka Unoccupied Card.jpg" alt="Unoccupied, by Mitsutaka Tsuryu: an empty car park at night, lit in pools of light" decoding="async" width="1800" height="1021"></picture></a>
     </div>
 </div>
+</main>
     <script>
         // Custom cursor dot: follows the pointer and grows smoothly over
         // interactive elements. Skipped entirely on touch/coarse-pointer

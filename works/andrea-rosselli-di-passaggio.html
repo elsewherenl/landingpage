@@ -80,6 +80,23 @@
                 "name": "Andrea Rosselli",
                 "url": "https://elsewherecollective.nl/andrea"
             },
+            "additionalProperty": [
+                {
+                    "@type": "PropertyValue",
+                    "name": "Edition",
+                    "value": "Edition of 15"
+                },
+                {
+                    "@type": "PropertyValue",
+                    "name": "Certificate of authenticity",
+                    "value": "Included"
+                },
+                {
+                    "@type": "PropertyValue",
+                    "name": "Framing",
+                    "value": "Available on request"
+                }
+            ],
             "offers": {
                 "@type": "Offer",
                 "price": "450",
@@ -128,6 +145,31 @@
             "name": "elsewhere",
             "alternateName": "elsewhere collective",
             "url": "https://elsewherecollective.nl",
+            "logo": "https://elsewherecollective.nl/favicon.png",
+            "description": "elsewhere collective is a nomadic gallery for contemporary photography, presenting emerging photographers alongside selected established voices, based in Amsterdam.",
+            "email": "hello@elsewherecollective.nl",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Amsterdam",
+                "addressCountry": "NL"
+            },
+            "founder": {
+                "@type": "Person",
+                "name": "Alex Martin",
+                "url": "https://elsewherecollective.nl/about"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "sales",
+                "email": "hello@elsewherecollective.nl",
+                "url": "https://elsewherecollective.nl/about"
+            },
+            "knowsAbout": [
+                "Contemporary photography",
+                "Fine art photography",
+                "Limited-edition photographic prints",
+                "Art sourcing and advisory"
+            ],
             "sameAs": [
                 "https://www.instagram.com/elsewhere___collective"
             ]
@@ -147,7 +189,7 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-NZVK7P7J3D');
+        gtag('config', 'G-NZVK7P7J3D'); if (window.ecAnalyticsReady) window.ecAnalyticsReady();
         const script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-NZVK7P7J3D';
@@ -159,57 +201,13 @@
 <link rel="stylesheet" href="/site-nav.css">
 <script src="/site-nav.js" defer></script>
 <script src="/image-protect.js" defer></script>
+<script src="/ai-referral.js" defer></script>
 <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css" media="print" onload="this.media='all'">
 <script src="/cookie-banner/silktide-consent-manager.js" defer></script>
 <!-- No newsletter pop-up on artwork pages: the page is about the work -->
 <script src="/works/work.js" defer></script>
 </head>
 <body>
-
-<div class="enquiry" id="enquiry" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle" aria-hidden="true">
-    <div class="enquiry-panel">
-        <button type="button" class="enquiry-close" aria-label="Close">&times;</button>
-        <p class="enquiry-kicker">Enquire</p>
-        <div class="enquiry-work">
-            <img id="enquiryImg" src="" alt="">
-            <div>
-                <h2 class="enquiry-title" id="enquiryTitle"></h2>
-                <p class="enquiry-spec" id="enquirySpec"></p>
-            </div>
-        </div>
-
-        <form id="enquiryForm" novalidate>
-            <!-- Web3Forms emails each enquiry to hello@elsewherecollective.nl; the key
-                 only allows sending to that inbox, so it's safe to publish -->
-            <input type="hidden" name="access_key" value="3397200b-dd79-4a9e-808e-6523df8bfe49">
-            <input type="hidden" name="from_name" value="elsewhere collective website">
-            <input type="hidden" name="subject" id="enquirySubject">
-            <input type="hidden" name="artist" id="enquiryArtist">
-            <input type="hidden" name="artwork" id="enquiryArtwork">
-            <input type="hidden" name="size" id="enquirySize">
-            <input type="hidden" name="price" id="enquiryPrice">
-            <input type="checkbox" name="botcheck" class="enquiry-bot" tabindex="-1" autocomplete="off">
-
-            <label class="enquiry-field"><span>Name</span>
-                <input type="text" name="name" autocomplete="name" required></label>
-            <label class="enquiry-field"><span>Email</span>
-                <input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-            <label class="enquiry-field"><span>Message</span>
-                <span class="enquiry-hint">Interested in more than one work? Let us know below.</span>
-                <textarea name="message" rows="6"></textarea></label>
-
-            <p class="enquiry-error" id="enquiryError" role="alert" hidden></p>
-            <button type="submit" class="enquiry-submit">Send enquiry</button>
-            <p class="enquiry-small">We&rsquo;ll reply by email, usually within two working days. Your details are only used to answer this enquiry. Prefer email? <a href="mailto:hello@elsewherecollective.nl">hello@elsewherecollective.nl</a></p>
-        </form>
-
-        <div class="enquiry-done" aria-live="polite">
-            <h2>Thank you.</h2>
-            <p id="enquiryDoneText"></p>
-            <button type="button" class="enquiry-back">Back to the work</button>
-        </div>
-    </div>
-</div>
 
 <div class="cursor-dot" id="cursorDot"></div>
 <header class="header">
@@ -267,6 +265,51 @@
                 <button type="button" data-view="print" aria-pressed="true">Print</button>
                 <button type="button" data-view="wall" aria-pressed="false">On wall</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="enquiry" id="enquiry" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle" aria-hidden="true">
+    <div class="enquiry-panel">
+        <button type="button" class="enquiry-close" aria-label="Close">&times;</button>
+        <p class="enquiry-kicker">Enquire</p>
+        <div class="enquiry-work">
+            <img id="enquiryImg" src="" alt="">
+            <div>
+                <h2 class="enquiry-title" id="enquiryTitle"></h2>
+                <p class="enquiry-spec" id="enquirySpec"></p>
+            </div>
+        </div>
+
+        <form id="enquiryForm" novalidate>
+            <!-- Web3Forms emails each enquiry to hello@elsewherecollective.nl; the key
+                 only allows sending to that inbox, so it's safe to publish -->
+            <input type="hidden" name="access_key" value="3397200b-dd79-4a9e-808e-6523df8bfe49">
+            <input type="hidden" name="from_name" value="elsewhere collective website">
+            <input type="hidden" name="subject" id="enquirySubject">
+            <input type="hidden" name="artist" id="enquiryArtist">
+            <input type="hidden" name="artwork" id="enquiryArtwork">
+            <input type="hidden" name="size" id="enquirySize">
+            <input type="hidden" name="price" id="enquiryPrice">
+            <input type="checkbox" name="botcheck" class="enquiry-bot" tabindex="-1" autocomplete="off">
+
+            <label class="enquiry-field"><span>Name</span>
+                <input type="text" name="name" autocomplete="name" required></label>
+            <label class="enquiry-field"><span>Email</span>
+                <input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+            <label class="enquiry-field"><span>Message</span>
+                <span class="enquiry-hint">Interested in more than one work? Let us know below.</span>
+                <textarea name="message" rows="6"></textarea></label>
+
+            <p class="enquiry-error" id="enquiryError" role="alert" hidden></p>
+            <button type="submit" class="enquiry-submit">Send enquiry</button>
+            <p class="enquiry-small">We&rsquo;ll reply by email, usually within two working days. Your details are only used to answer this enquiry. Prefer email? <a href="mailto:hello@elsewherecollective.nl">hello@elsewherecollective.nl</a></p>
+        </form>
+
+        <div class="enquiry-done" aria-live="polite">
+            <h2>Thank you.</h2>
+            <p id="enquiryDoneText"></p>
+            <button type="button" class="enquiry-back">Back to the work</button>
         </div>
     </div>
 </div>

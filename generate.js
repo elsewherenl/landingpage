@@ -318,6 +318,16 @@ function renderRailHtml(posts, originalIndexOf, idByPost, dimsOf) {
 // same fixed order as the pre-rendered rail/grid HTML, so the structured data never
 // drifts from what's actually visible on the page.
 function buildSpotlightJsonLd(posts) {
+    // Each post's Editorial anchor (/spotlight#<id>), as rendered by renderRailHtml
+    const idByPost = entryIds(posts);
+    const creatorOf = post => post.artist_page
+        // Represented artists: the same Person as on their own page
+        ? { "@type": "Person", "@id": `${SITE}${post.artist_page}#person`, "name": post.artist, "url": SITE + post.artist_page }
+        : {
+            "@type": "Person",
+            "name": post.artist || "Unknown",
+            ...(post.artist_handle ? { "sameAs": post.artist_handle } : {})
+        };
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -338,10 +348,8 @@ function buildSpotlightJsonLd(posts) {
                         "item": {
                             "@type": "Photograph",
                             "name": post.title || "Untitled",
-                            "creator": {
-                                "@type": "Person",
-                                "name": post.artist || "Unknown"
-                            },
+                            "url": `${SITE}/spotlight#${idByPost.get(post)}`,
+                            "creator": creatorOf(post),
                             "image": seriesImages(post).length > 1
                                 ? seriesImages(post).map(url => optimizedUrl(url, 1600) || url)
                                 : optimizedUrl(post.cloudinary_cropped_url, 1600) || post.image_url,
@@ -350,23 +358,7 @@ function buildSpotlightJsonLd(posts) {
                     }))
                 }
             },
-            {
-                "@type": "Organization",
-                "@id": "https://elsewherecollective.nl/#organization",
-                "name": "elsewhere",
-                "alternateName": "elsewhere collective",
-                "url": "https://elsewherecollective.nl",
-                "logo": "https://elsewherecollective.nl/favicon.png",
-                "description": "elsewhere collective is a curated gallery championing emerging photographers alongside selected established voices, based in Amsterdam.",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Amsterdam",
-                    "addressCountry": "NL"
-                },
-                "sameAs": [
-                    "https://www.instagram.com/elsewhere___collective"
-                ]
-            }
+            ORGANIZATION
         ]
     };
 }
@@ -530,6 +522,8 @@ function buildWorkJsonLd(work, artist, artistKey, pageTitle, description) {
         ...(single && single.width_cm ? { width: { '@type': 'Distance', name: `${single.width_cm} cm` } } : {}),
         ...(single && single.height_cm ? { height: { '@type': 'Distance', name: `${single.height_cm} cm` } } : {}),
         creator: { '@type': 'Person', '@id': personId, name: artist.name, url: SITE + artist.page },
+        // Edition with artist proofs, certificate and framing: the page's note states the last two
+        additionalProperty: artworkProperties(work, work.collecting_note || artist.collecting_note || DEFAULT_COLLECTING_NOTE),
         offers: single ? offerFor(single) : sizes.map(offerFor)
     };
     return {
@@ -557,14 +551,7 @@ function buildWorkJsonLd(work, artist, artistKey, pageTitle, description) {
                     { '@type': 'ListItem', position: 4, name: work.title, item: url }
                 ]
             },
-            {
-                '@type': 'Organization',
-                '@id': `${SITE}/#organization`,
-                name: 'elsewhere',
-                alternateName: 'elsewhere collective',
-                url: SITE,
-                sameAs: ['https://www.instagram.com/elsewhere___collective']
-            }
+            ORGANIZATION
         ]
     };
 }
@@ -652,7 +639,7 @@ ${jsonLd}
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-NZVK7P7J3D');
+        gtag('config', 'G-NZVK7P7J3D'); if (window.ecAnalyticsReady) window.ecAnalyticsReady();
         const script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-NZVK7P7J3D';
@@ -664,57 +651,13 @@ ${jsonLd}
 <link rel="stylesheet" href="/site-nav.css">
 <script src="/site-nav.js" defer></script>
 <script src="/image-protect.js" defer></script>
+<script src="/ai-referral.js" defer></script>
 <link rel="stylesheet" id="silktide-consent-manager-css" href="/cookie-banner/silktide-consent-manager.css" media="print" onload="this.media='all'">
 <script src="/cookie-banner/silktide-consent-manager.js" defer></script>
 <!-- No newsletter pop-up on artwork pages: the page is about the work -->
 <script src="/works/work.js" defer></script>
 </head>
 <body>
-
-<div class="enquiry" id="enquiry" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle" aria-hidden="true">
-    <div class="enquiry-panel">
-        <button type="button" class="enquiry-close" aria-label="Close">&times;</button>
-        <p class="enquiry-kicker">Enquire</p>
-        <div class="enquiry-work">
-            <img id="enquiryImg" src="" alt="">
-            <div>
-                <h2 class="enquiry-title" id="enquiryTitle"></h2>
-                <p class="enquiry-spec" id="enquirySpec"></p>
-            </div>
-        </div>
-
-        <form id="enquiryForm" novalidate>
-            <!-- Web3Forms emails each enquiry to hello@elsewherecollective.nl; the key
-                 only allows sending to that inbox, so it's safe to publish -->
-            <input type="hidden" name="access_key" value="3397200b-dd79-4a9e-808e-6523df8bfe49">
-            <input type="hidden" name="from_name" value="elsewhere collective website">
-            <input type="hidden" name="subject" id="enquirySubject">
-            <input type="hidden" name="artist" id="enquiryArtist">
-            <input type="hidden" name="artwork" id="enquiryArtwork">
-            <input type="hidden" name="size" id="enquirySize">
-            <input type="hidden" name="price" id="enquiryPrice">
-            <input type="checkbox" name="botcheck" class="enquiry-bot" tabindex="-1" autocomplete="off">
-
-            <label class="enquiry-field"><span>Name</span>
-                <input type="text" name="name" autocomplete="name" required></label>
-            <label class="enquiry-field"><span>Email</span>
-                <input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-            <label class="enquiry-field"><span>Message</span>
-                <span class="enquiry-hint">Interested in more than one work? Let us know below.</span>
-                <textarea name="message" rows="6"></textarea></label>
-
-            <p class="enquiry-error" id="enquiryError" role="alert" hidden></p>
-            <button type="submit" class="enquiry-submit">Send enquiry</button>
-            <p class="enquiry-small">We&rsquo;ll reply by email, usually within two working days. Your details are only used to answer this enquiry. Prefer email? <a href="mailto:hello@elsewherecollective.nl">hello@elsewherecollective.nl</a></p>
-        </form>
-
-        <div class="enquiry-done" aria-live="polite">
-            <h2>Thank you.</h2>
-            <p id="enquiryDoneText"></p>
-            <button type="button" class="enquiry-back">Back to the work</button>
-        </div>
-    </div>
-</div>
 
 <div class="cursor-dot" id="cursorDot"></div>
 <header class="header">
@@ -769,6 +712,51 @@ ${work.description ? `            <p class="work-description">${e(work.descripti
     </div>
 </div>
 
+<div class="enquiry" id="enquiry" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle" aria-hidden="true">
+    <div class="enquiry-panel">
+        <button type="button" class="enquiry-close" aria-label="Close">&times;</button>
+        <p class="enquiry-kicker">Enquire</p>
+        <div class="enquiry-work">
+            <img id="enquiryImg" src="" alt="">
+            <div>
+                <h2 class="enquiry-title" id="enquiryTitle"></h2>
+                <p class="enquiry-spec" id="enquirySpec"></p>
+            </div>
+        </div>
+
+        <form id="enquiryForm" novalidate>
+            <!-- Web3Forms emails each enquiry to hello@elsewherecollective.nl; the key
+                 only allows sending to that inbox, so it's safe to publish -->
+            <input type="hidden" name="access_key" value="3397200b-dd79-4a9e-808e-6523df8bfe49">
+            <input type="hidden" name="from_name" value="elsewhere collective website">
+            <input type="hidden" name="subject" id="enquirySubject">
+            <input type="hidden" name="artist" id="enquiryArtist">
+            <input type="hidden" name="artwork" id="enquiryArtwork">
+            <input type="hidden" name="size" id="enquirySize">
+            <input type="hidden" name="price" id="enquiryPrice">
+            <input type="checkbox" name="botcheck" class="enquiry-bot" tabindex="-1" autocomplete="off">
+
+            <label class="enquiry-field"><span>Name</span>
+                <input type="text" name="name" autocomplete="name" required></label>
+            <label class="enquiry-field"><span>Email</span>
+                <input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+            <label class="enquiry-field"><span>Message</span>
+                <span class="enquiry-hint">Interested in more than one work? Let us know below.</span>
+                <textarea name="message" rows="6"></textarea></label>
+
+            <p class="enquiry-error" id="enquiryError" role="alert" hidden></p>
+            <button type="submit" class="enquiry-submit">Send enquiry</button>
+            <p class="enquiry-small">We&rsquo;ll reply by email, usually within two working days. Your details are only used to answer this enquiry. Prefer email? <a href="mailto:hello@elsewherecollective.nl">hello@elsewherecollective.nl</a></p>
+        </form>
+
+        <div class="enquiry-done" aria-live="polite">
+            <h2>Thank you.</h2>
+            <p id="enquiryDoneText"></p>
+            <button type="button" class="enquiry-back">Back to the work</button>
+        </div>
+    </div>
+</div>
+
 </body>
 </html>
 `;
@@ -809,21 +797,9 @@ function updateSitemap(workPageFileByUrl = {}) {
     const sitemapPath = path.join(ROOT, 'sitemap.xml');
     let sitemapXml = ensureSitemapEntries(fs.readFileSync(sitemapPath, 'utf8'), Object.keys(workPageFileByUrl));
 
-    const pageFileByUrl = {
-        ...workPageFileByUrl,
-        'https://elsewherecollective.nl/': 'index.html',
-        'https://elsewherecollective.nl/about': 'about.html',
-        'https://elsewherecollective.nl/art-sourcing': 'art-sourcing.html',
-        'https://elsewherecollective.nl/spotlight': 'spotlight.html',
-        'https://elsewherecollective.nl/cookie-policy': 'cookie-policy.html',
-        'https://elsewherecollective.nl/mitsutaka': 'mitsutaka.html',
-        'https://elsewherecollective.nl/artists': 'artists.html',
-        'https://elsewherecollective.nl/andrea': 'andrea.html',
-        'https://elsewherecollective.nl/nad': 'nad.html',
-        'https://elsewherecollective.nl/aleksey': 'aleksey.html',
-        'https://elsewherecollective.nl/jesula': 'jesula.html',
-        'https://elsewherecollective.nl/elias': 'elias.html'
-    };
+    // PAGE_FILE_BY_URL is defined further down (with the structured data
+    // code); it's read here at run time, after the whole file has loaded
+    const pageFileByUrl = { ...workPageFileByUrl, ...PAGE_FILE_BY_URL };
 
     for (const [url, fileName] of Object.entries(pageFileByUrl)) {
         const filePath = path.join(ROOT, fileName);
@@ -840,12 +816,277 @@ function updateSitemap(workPageFileByUrl = {}) {
     writeIfChanged(sitemapPath, sitemapXml);
 }
 
+// ---------------------------------------------------------------------------
+// Site-wide structured data, llms.txt, page checks and IndexNow
+// ---------------------------------------------------------------------------
+
+// The one Organization record. syncStructuredData() writes it over every
+// page's #organization node (hand-authored pages included), and the work-page
+// template and Spotlights use it directly, so a change here reaches every page
+// on the next run. Only facts the site already states: About ("Established by
+// Alex Martin", the contact email), the Instagram profile, Amsterdam.
+const ORG_ID = `${SITE}/#organization`;
+const ORGANIZATION = {
+    '@type': 'Organization',
+    '@id': ORG_ID,
+    name: 'elsewhere',
+    alternateName: 'elsewhere collective',
+    url: SITE,
+    logo: `${SITE}/favicon.png`,
+    description: 'elsewhere collective is a nomadic gallery for contemporary photography, presenting emerging photographers alongside selected established voices, based in Amsterdam.',
+    email: 'hello@elsewherecollective.nl',
+    address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
+    founder: { '@type': 'Person', name: 'Alex Martin', url: `${SITE}/about` },
+    contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'hello@elsewherecollective.nl',
+        url: `${SITE}/about`
+    },
+    knowsAbout: [
+        'Contemporary photography',
+        'Fine art photography',
+        'Limited-edition photographic prints',
+        'Art sourcing and advisory'
+    ],
+    sameAs: ['https://www.instagram.com/elsewhere___collective']
+};
+
+// Every public page: the canonical URL and its file (also the sitemap's list)
+const PAGE_FILE_BY_URL = {
+    [`${SITE}/`]: 'index.html',
+    [`${SITE}/about`]: 'about.html',
+    [`${SITE}/art-sourcing`]: 'art-sourcing.html',
+    [`${SITE}/spotlight`]: 'spotlight.html',
+    [`${SITE}/cookie-policy`]: 'cookie-policy.html',
+    [`${SITE}/mitsutaka`]: 'mitsutaka.html',
+    [`${SITE}/artists`]: 'artists.html',
+    [`${SITE}/andrea`]: 'andrea.html',
+    [`${SITE}/nad`]: 'nad.html',
+    [`${SITE}/aleksey`]: 'aleksey.html',
+    [`${SITE}/jesula`]: 'jesula.html',
+    [`${SITE}/elias`]: 'elias.html'
+};
+
+// A page's visible text (no scripts, styles or tags), for checking what it says
+function visibleText(html) {
+    const body = html.slice(Math.max(0, html.indexOf('<body')));
+    return body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&rsquo;|&#8217;/g, '’').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
+        .replace(/\s+/g, ' ');
+}
+
+// Extra facts about a work for its structured data, each only if the page
+// shows it: the edition with artist proofs (from works.json, as on the card),
+// and the certificate and framing when the page's own text states them.
+function artworkProperties(work, pageText) {
+    const props = work.sizes.map(s => ({
+        '@type': 'PropertyValue',
+        name: work.sizes.length > 1 && s.dimensions ? `Edition, ${s.dimensions}` : 'Edition',
+        value: s.edition
+    }));
+    if (/certificate of authenticity/i.test(pageText)) {
+        props.push({ '@type': 'PropertyValue', name: 'Certificate of authenticity', value: 'Included' });
+    }
+    if (/framing is available on request/i.test(pageText)) {
+        props.push({ '@type': 'PropertyValue', name: 'Framing', value: 'Available on request' });
+    }
+    return props;
+}
+
+// Facts an artist page states about the artist (works.json "artists":
+// optional "nationality" country and "awards"), for their Person node
+function personProperties(artist) {
+    return {
+        ...(artist.nationality ? { nationality: { '@type': 'Country', name: artist.nationality } } : {}),
+        ...(artist.awards && artist.awards.length ? { award: artist.awards } : {})
+    };
+}
+
+const LD_SCRIPT = /(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g;
+
+// Rewrites a page's JSON-LD blocks through fn(data) and returns the new
+// HTML. A block is re-serialised only if its content actually changed, so
+// hand-authored formatting is left alone otherwise.
+function mapJsonLd(html, fn) {
+    return html.replace(LD_SCRIPT, (m, open, body, close) => {
+        const data = JSON.parse(body);
+        const before = JSON.stringify(data);
+        const next = fn(data);
+        if (JSON.stringify(next) === before) return m;
+        return `${open}\n${JSON.stringify(next, null, 4).replace(/</g, '\\u003c')}\n${close}`;
+    });
+}
+
+function walkJson(node, fn) {
+    if (Array.isArray(node)) return node.map(n => walkJson(n, fn));
+    if (node && typeof node === 'object') {
+        const out = {};
+        for (const [k, v] of Object.entries(node)) out[k] = walkJson(v, fn);
+        return fn(out);
+    }
+    return node;
+}
+
+// Brings every public page's structured data in step: the Organization record,
+// and on artist pages each work's extra facts and the artist's Person facts.
+function syncStructuredData() {
+    const data = readWorks();
+    const workById = new Map(data.works.map(w => [`${workUrl(w)}#artwork`, w]));
+    const artistByPersonId = new Map(Object.values(data.artists).map(a => [`${SITE}${a.page}#person`, a]));
+    for (const file of Object.values(PAGE_FILE_BY_URL)) {
+        const filePath = path.join(ROOT, file);
+        const html = fs.readFileSync(filePath, 'utf8');
+        const text = visibleText(html);
+        // Work and artist facts only on that artist's own page, which shows them
+        const ownPage = a => a && a.page === '/' + file.replace(/\.html$/, '');
+        const out = mapJsonLd(html, json => walkJson(json, node => {
+            const types = [].concat(node['@type'] || []);
+            if (node['@id'] === ORG_ID && types.includes('Organization')) return { ...ORGANIZATION };
+            const work = workById.get(node['@id']);
+            if (work && types.includes('VisualArtwork') && ownPage(data.artists[work.artist])) {
+                return { ...node, additionalProperty: artworkProperties(work, text) };
+            }
+            const artist = artistByPersonId.get(node['@id']);
+            if (types.includes('Person') && ownPage(artist)) return { ...node, ...personProperties(artist) };
+            return node;
+        }));
+        if (writeIfChanged(filePath, out)) console.log(`  structured data updated in ${file}`);
+    }
+}
+
+// llms.txt: the "Available works" section is written from works.json (every
+// work, with its page, medium, sizes, editions and prices); the rest of the
+// file is hand-written.
+function formatSizeLine(s) {
+    return [s.dimensions, s.edition, formatPrice(s.price)].filter(Boolean).join(', ');
+}
+
+function writeLlmsTxt() {
+    const llmsPath = path.join(ROOT, 'llms.txt');
+    const data = readWorks();
+    const lines = ['## Available works', '',
+        'Every work below has its own page with images, full details and an enquiry form. Prices are in euros. Enquiries: mailto:hello@elsewherecollective.nl', ''];
+    for (const [key, artist] of Object.entries(data.artists)) {
+        const works = data.works.filter(w => w.artist === key);
+        if (!works.length) continue;
+        lines.push(`### ${artist.name}`, '');
+        for (const w of works) {
+            const title = `${w.title}${w.year ? ` (${w.year})` : ''}`;
+            const sold = w.availability && w.availability !== 'InStock' ? ' Sold out.' : '';
+            const sizes = w.sizes.map(formatSizeLine).join('; ');
+            lines.push(`- [${title}](${workUrl(w)}): ${w.medium}. ${sizes}.${sold}`);
+        }
+        lines.push('', artist.collecting_note || DEFAULT_COLLECTING_NOTE, '');
+    }
+    const section = lines.join('\n');
+    let txt = fs.readFileSync(llmsPath, 'utf8');
+    const start = txt.indexOf('## Available works');
+    if (start !== -1) {
+        const next = txt.indexOf('\n## ', start + 1);
+        txt = txt.slice(0, start) + section + (next === -1 ? '\n' : txt.slice(next + 1));
+    } else {
+        const at = txt.indexOf('## Location');
+        txt = at === -1 ? `${txt.trimEnd()}\n\n${section}` : txt.slice(0, at) + section + '\n' + txt.slice(at);
+    }
+    if (writeIfChanged(llmsPath, txt)) console.log('  updated llms.txt');
+}
+
+// Warns (doesn't stop the run) when a public page misses something search
+// engines rely on, so a new artist page is caught before it goes out.
+function checkPages() {
+    const data = readWorks();
+    const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    const artistPages = new Set(Object.values(data.artists).map(a => `${SITE}${a.page}`));
+    const warnings = [];
+    for (const [url, file] of Object.entries(PAGE_FILE_BY_URL)) {
+        const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+        const warn = msg => warnings.push(`${file}: ${msg}`);
+        const canonical = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
+        if (canonical !== url && !(url === `${SITE}/` && canonical === SITE)) warn(`canonical is ${canonical || 'missing'}, expected ${url}`);
+        if (file !== 'cookie-policy.html' && !/<meta name="robots" content="index, follow"/.test(html)) warn('no robots "index, follow"');
+        if (!/<meta name="description" content="[^"]+"/.test(html)) warn('no meta description');
+        const body = html.slice(html.indexOf('<body'));
+        const headings = [...body.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<h([1-6])\b/g)].map(m => m[1]);
+        if (headings.filter(h => h === '1').length !== 1) warn(`${headings.filter(h => h === '1').length} <h1> elements`);
+        else if (headings[0] !== '1') warn('a heading comes before the <h1>');
+        if (!/<main\b/.test(html)) warn('no <main> element');
+        for (const script of ['site-nav.js', 'image-protect.js', 'ai-referral.js']) {
+            if (!html.includes(`src="${script}"`) && !html.includes(`src="/${script}"`)) warn(`no ${script}`);
+        }
+        let ld = [];
+        try {
+            ld = [...html.matchAll(LD_SCRIPT)].map(m => JSON.parse(m[2]));
+        } catch (err) {
+            warn(`JSON-LD does not parse (${err.message})`);
+        }
+        const ldText = JSON.stringify(ld);
+        if (!sitemap.includes(`<loc>${url}</loc>`)) warn('not in sitemap.xml');
+        if (artistPages.has(url)) {
+            if (!ldText.includes('"ProfilePage"')) warn('no ProfilePage JSON-LD');
+            if (!ldText.includes(`"${ORG_ID}"`)) warn('no Organization in JSON-LD');
+            const key = Object.keys(data.artists).find(k => `${SITE}${data.artists[k].page}` === url);
+            for (const w of data.works.filter(w => w.artist === key)) {
+                if (!html.includes(`href="/works/${w.slug}"`)) warn(`no link to /works/${w.slug}`);
+                if (!ldText.includes(`"${workUrl(w)}#artwork"`)) warn(`no JSON-LD @id for ${w.slug}`);
+            }
+        }
+    }
+    for (const w of warnings) console.warn(`  ! ${w}`);
+    if (!warnings.length) console.log('  page checks: all public pages OK');
+}
+
+// IndexNow (Bing, and the engines that share its submissions): `node
+// generate.js --indexnow` sends the pages whose sitemap lastmod is today, i.e.
+// changed by this day's work; `--indexnow --all` sends every page. Run it
+// after the change is live (GitHub Pages takes a minute or two to deploy).
+const INDEXNOW_KEY = '7c4e9a1f3b8d4e6a9f2c5b7d1e3a8f64';
+
+async function submitIndexNow(all) {
+    const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    const today = isoDate(new Date());
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]*)<\/lastmod>/g)]
+        .filter(m => all || m[2] === today).map(m => m[1]);
+    if (!urls.length) {
+        console.log('IndexNow: no pages changed today (use --indexnow --all to send every page)');
+        return;
+    }
+    const res = await fetch('https://api.indexnow.org/indexnow', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({
+            host: 'elsewherecollective.nl',
+            key: INDEXNOW_KEY,
+            keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
+            urlList: urls
+        })
+    });
+    console.log(`IndexNow: sent ${urls.length} URL${urls.length === 1 ? '' : 's'}, response ${res.status} ${res.statusText}`);
+    urls.forEach(u => console.log(`  ${u}`));
+    if (res.status >= 300) process.exitCode = 1;
+}
+
+// Runs after the pages are written, in both modes: structured data, llms.txt,
+// then the sitemap (whose lastmod reads the files' new times), then checks
+function finishSite(workPageFileByUrl) {
+    syncStructuredData();
+    writeLlmsTxt();
+    updateSitemap(workPageFileByUrl);
+    checkPages();
+}
+
 async function main() {
+    if (process.argv.includes('--indexnow')) {
+        await submitIndexNow(process.argv.includes('--all'));
+        return;
+    }
+
     // `node generate.js --works`: only the artwork pages and the sitemap (no
     // Cloudinary requests, no homepage reshuffle)
     if (process.argv.includes('--works')) {
         console.log('generate.js --works: artwork pages from works.json');
-        updateSitemap(writeWorkPages());
+        finishSite(writeWorkPages());
         console.log('  updated sitemap.xml');
         console.log('done');
         return;
@@ -935,7 +1176,7 @@ async function main() {
     const spotlightChanged = writeIfChanged(spotlightPath, spotlightHtml);
 
     const workPageFileByUrl = writeWorkPages();
-    updateSitemap(workPageFileByUrl);
+    finishSite(workPageFileByUrl);
 
     console.log(`  updated index.html (${homePosts.length} posts)${indexChanged ? '' : ' — unchanged'}`);
     console.log(`  updated spotlight.html (${allPosts.length} posts, including JSON-LD ItemList)${spotlightChanged ? '' : ' — unchanged'}`);

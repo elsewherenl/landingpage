@@ -4,15 +4,25 @@
         "andrea": {
             "name": "Andrea Rosselli",
             "page": "/andrea",
-            "collecting_note": "Andrea’s photographs are hand-printed, offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request."
+            "collecting_note": "Andrea’s photographs are hand-printed, offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request.",
+            "nationality": "Italy"
         },
         "mitsutaka": {
             "name": "Mitsutaka Tsuryu",
-            "page": "/mitsutaka"
+            "page": "/mitsutaka",
+            "nationality": "Japan",
+            "awards": [
+                "Gold Award, European Photography Awards",
+                "Honourable mention, Prix de la Photographie Paris"
+            ]
         },
         "nad": {
             "name": "Nad E Ali",
-            "page": "/nad"
+            "page": "/nad",
+            "awards": [
+                "Prince Claus Seed Award",
+                "Foam Talent 2026"
+            ]
         },
         "aleksey": {
             "name": "Aleksey Kondratyev",
@@ -25,7 +35,8 @@
         "elias": {
             "name": "Elias Kepplinger",
             "page": "/elias",
-            "collecting_note": "Elias’s photographs are offered in limited editions, as hand-printed silver gelatin or archival pigment prints, and accompanied by a certificate of authenticity. Professional framing is available on request."
+            "collecting_note": "Elias’s photographs are offered in limited editions, as hand-printed silver gelatin or archival pigment prints, and accompanied by a certificate of authenticity. Professional framing is available on request.",
+            "nationality": "Austria"
         }
     },
     "works": [
@@ -1255,5 +1266,6 @@
             "alt": "Kleines Sölktal (Summer 2025), by Elias Kepplinger: a waterfall running down a forested mountainside",
             "description": null
         }
-    ]
+    ],
+    "_about_artists": "artists: optional nationality (country) and awards are added to the artist's Person JSON-LD on their own page by generate.js; use only what the page's text states."
 }

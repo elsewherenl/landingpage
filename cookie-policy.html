@@ -71,14 +71,12 @@
 
     <!-- CONDITIONAL GOOGLE ANALYTICS - Only loads with user consent -->
     <script>
-        console.log('Checking cookie consent for GA...');
         if (localStorage.getItem('analyticsConsent') === 'true') {
-            console.log('✅ Loading Google Analytics with user consent');
             
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-NZVK7P7J3D');
+            gtag('config', 'G-NZVK7P7J3D'); if (window.ecAnalyticsReady) window.ecAnalyticsReady();
             
             const script = document.createElement('script');
             script.async = true;
@@ -86,7 +84,6 @@
             document.head.appendChild(script);
             
         } else {
-            console.log('❌ Google Analytics blocked - no consent given');
         }
     </script>
 
@@ -114,7 +111,6 @@
                         description: "<p>These cookies are necessary for the website to function properly and cannot be switched off. They help with things like logging in and setting your privacy preferences.</p>",
                         required: true,
                         onAccept: function() {
-                            console.log('Necessary cookies accepted');
                         }
                     },
                     {
@@ -167,7 +163,6 @@
             });
         } else {
             // Fallback: Custom cookie banner if Silktide fails to load
-            console.log('Silktide not available, using custom cookie banner');
             initCustomCookieBanner();
         }
 
@@ -176,14 +171,13 @@
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', 'G-NZVK7P7J3D');
+                gtag('config', 'G-NZVK7P7J3D'); if (window.ecAnalyticsReady) window.ecAnalyticsReady();
 
                 const script = document.createElement('script');
                 script.async = true;
                 script.src = 'https://www.googletagmanager.com/gtag/js?id=G-NZVK7P7J3D';
                 document.head.appendChild(script);
 
-                console.log('✅ Analytics loaded via cookie banner');
             }
         }
 
@@ -689,6 +683,7 @@
     <link rel="stylesheet" href="site-nav.css">
     <script src="site-nav.js" defer></script>
     <script src="image-protect.js" defer></script>
+    <script src="ai-referral.js" defer></script>
 </head>
 <body>
     <div class="cursor-dot" id="cursorDot"></div>

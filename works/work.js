@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());
-            gtag('config', 'G-NZVK7P7J3D');
+            gtag('config', 'G-NZVK7P7J3D'); if (window.ecAnalyticsReady) window.ecAnalyticsReady();
             var script = document.createElement('script');
             script.async = true;
             script.src = 'https://www.googletagmanager.com/gtag/js?id=G-NZVK7P7J3D';
@@ -199,7 +199,10 @@ document.addEventListener('DOMContentLoaded', function () {
             price = text(row.querySelector('.size-price'));
             edition = text(row.querySelector('.size-edition'));
         } else {
-            var meta = text(article.querySelector('.work-meta'));
+            // <br> between the meta lines counts as a space, so a paper name ending in a
+            // number ("Art 300") doesn't run into the size ("57 × 48 cm")
+            var metaEl = article.querySelector('.work-meta');
+            var meta = metaEl ? metaEl.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : '';
             size = (meta.match(/\d+(?:[.,]\d+)?\s*×\s*\d+(?:[.,]\d+)?\s*cm/) || [''])[0];
             price = text(article.querySelector('.work-price'));
             edition = (meta.match(/Edition of.*$/) || [''])[0];
