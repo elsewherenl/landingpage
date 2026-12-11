@@ -2298,6 +2298,22 @@ document.addEventListener('DOMContentLoaded', function() {
         letter-spacing: 0.08em;
         text-transform: uppercase;
     }
+
+    /* In-text links: the surrounding text's colour and type, with a subtle
+       underline that darkens on hover (no blue, no buttons) */
+    .text-link {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+        text-decoration-color: rgba(44, 44, 44, 0.35);
+        transition: color 0.3s ease, text-decoration-color 0.3s ease;
+    }
+
+    .text-link:hover {
+        color: var(--deep-charcoal, #2C2C2C);
+        text-decoration-color: currentColor;
+    }
 </style>
     <link rel="stylesheet" href="site-nav.css">
     <script src="site-nav.js" defer></script>
