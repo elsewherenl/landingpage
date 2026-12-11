@@ -949,6 +949,7 @@
             "art_medium": "Silver gelatin print on Fomabrom 112",
             "printed": null,
             "availability": "InStock",
+            "other_sizes_on_request": true,
             "sizes": [
                 {
                     "dimensions": null,
@@ -1031,6 +1032,7 @@
             "art_medium": "Silver gelatin print on Ilford Multigrade Art 300",
             "printed": null,
             "availability": "InStock",
+            "other_sizes_on_request": true,
             "sizes": [
                 {
                     "dimensions": "52 × 49 cm",
@@ -1212,6 +1214,7 @@
             "art_medium": "Silver gelatin print on Ilford Multigrade Art 300",
             "printed": null,
             "availability": "InStock",
+            "other_sizes_on_request": true,
             "sizes": [
                 {
                     "dimensions": "28.5 × 26.5 cm",

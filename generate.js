@@ -569,7 +569,7 @@ function renderWorkPage(work, artist, artistKey) {
     const single = sizes.length === 1 ? sizes[0] : null;
 
     // Same format as the artist page cards: medium, then printed year and size, then edition
-    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? (single.dimensions ? e(single.dimensions) + (work.other_sizes_on_request ? ' (other sizes on request)' : '') : 'Sizing available on request') : '']
+    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? (single.dimensions ? e(single.dimensions) : 'Sizing available on request') : '']
         .filter(Boolean).join(' &middot; ');
     const metaLines = [work.medium ? e(work.medium) : '', printedLine, single ? e(single.edition) : ''].filter(Boolean).join('<br>');
 
@@ -585,7 +585,7 @@ ${sizes.map(s => `                    <li class="size-row">
 
     const priceAndEnquire = single ? `
                 <p class="work-price">${e(formatPrice(single.price))}</p>
-                <a href="${e(mailtoHref(`Enquiry - ${work.title}`, enquiryBody(work.title, artist.name)))}" class="enquire-btn">Enquire</a>` : '';
+${work.other_sizes_on_request ? '                <p class="work-size-note">Other sizes available on request.</p>\n' : ''}                <a href="${e(mailtoHref(`Enquiry - ${work.title}`, enquiryBody(work.title, artist.name)))}" class="enquire-btn">Enquire</a>` : '';
 
     const wallHtml = work.wall ? `
                     <img id="wallImage" data-src="${e(work.wall.src)}" alt="${e(work.title)}, by ${e(artist.name)}, shown framed on a wall" width="${work.wall.width}" height="${work.wall.height}" decoding="async" hidden>` : '';

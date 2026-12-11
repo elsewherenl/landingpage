@@ -239,6 +239,14 @@ body {
     font-weight: 500;
     margin-bottom: 1rem;
 }
+/* A short line between the price and the Enquire button, as on the artist pages */
+.work-size-note {
+    margin-top: -0.4rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-muted);
+}
 .work-description {
     font-size: 0.95rem;
     font-weight: 300;
