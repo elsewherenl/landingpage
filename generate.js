@@ -465,7 +465,7 @@ function workMetaDescription(work, artist) {
     let facts;
     if (sizes.length === 1) {
         const s = sizes[0];
-        // A work without a fixed size ("Enquire regarding sizing" on the card) leaves the dimensions out
+        // A work without a fixed size ("Sizing available on request" on the card) leaves the dimensions out
         facts = `${lead}, ${s.dimensions ? `${s.dimensions}, ` : ''}${s.edition.charAt(0).toLowerCase()}${s.edition.slice(1)}, ${formatPrice(s.price)}.`;
     } else {
         facts = `${lead} in ${sizes.length} sizes, from ${formatPrice(Math.min(...sizes.map(s => s.price)))}.`;
@@ -569,7 +569,7 @@ function renderWorkPage(work, artist, artistKey) {
     const single = sizes.length === 1 ? sizes[0] : null;
 
     // Same format as the artist page cards: medium, then printed year and size, then edition
-    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? (single.dimensions ? e(single.dimensions) + (work.other_sizes_on_request ? ' (other sizes on request)' : '') : 'Enquire regarding sizing') : '']
+    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? (single.dimensions ? e(single.dimensions) + (work.other_sizes_on_request ? ' (other sizes on request)' : '') : 'Sizing available on request') : '']
         .filter(Boolean).join(' &middot; ');
     const metaLines = [work.medium ? e(work.medium) : '', printedLine, single ? e(single.edition) : ''].filter(Boolean).join('<br>');
 
