@@ -814,8 +814,16 @@ class SilktideCookieBanner {
       callback();
       return;
     }
-    link.addEventListener('load', callback, {once: true});
-    link.addEventListener('error', callback, {once: true});
+    // The load or error may already have fired before this deferred script
+    // ran (a failed or blocked request leaves media at "print"), so don't
+    // rely on the events alone: check for a loaded sheet, and give up
+    // waiting after 3s so the banner always appears.
+    let done = false;
+    const run = () => { if (!done) { done = true; callback(); } };
+    if (link.sheet) { run(); return; }
+    link.addEventListener('load', run, {once: true});
+    link.addEventListener('error', run, {once: true});
+    setTimeout(run, 3000);
   }
 
   function initCookieBanner() {

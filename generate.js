@@ -80,22 +80,27 @@ function readDimensions(buf) {
 // Fetches a small (w_50) transform of each image — a few hundred bytes to ~1KB — just
 // to read its aspect ratio, mirroring what probeAspectRatio() used to do client-side
 // with a full <img> load. f_auto is intentionally omitted here (kept only in the real
-// <img> src) so the probe always gets JPEG/PNG bytes our tiny parser understands.
+// <img> src) and f_jpg forced, so the probe always gets JPEG bytes our tiny parser
+// understands, even for a .webp source (Cloudinary otherwise keeps the extension's format).
 // Returns the aspect ratio (width/height) as a float — the probe's own 50px-wide
 // pixel dimensions aren't meaningful on their own, only their ratio is; callers that
 // need <img width/height> attributes scale this ratio up to the real serving size.
 async function fetchAspectRatio(cloudinaryUrl) {
     if (!cloudinaryUrl || !cloudinaryUrl.includes('res.cloudinary.com')) return 1;
-    const probeUrl = cloudinaryUrl.replace('/upload/', '/upload/w_50,q_auto/');
+    const probeUrl = cloudinaryUrl.replace('/upload/', '/upload/w_50,q_auto,f_jpg/');
+    const fallback = (why) => {
+        console.warn(`  ! aspect ratio unknown (${why}), using square: ${cloudinaryUrl}`);
+        return 1;
+    };
     try {
         const res = await fetch(probeUrl);
-        if (!res.ok) return 1;
+        if (!res.ok) return fallback(`HTTP ${res.status}`);
         const buf = Buffer.from(await res.arrayBuffer());
         const dims = readDimensions(buf);
-        if (!dims || !dims.width || !dims.height) return 1;
+        if (!dims || !dims.width || !dims.height) return fallback('unreadable image');
         return dims.width / dims.height;
     } catch (err) {
-        return 1;
+        return fallback(err.message);
     }
 }
 
@@ -371,8 +376,10 @@ function replaceJsonLdScript(html, scriptId, data) {
     if (!openTagPattern.test(html)) {
         throw new Error(`Could not find <script id="${scriptId}"> for JSON-LD injection`);
     }
-    const json = JSON.stringify(data, null, 4);
-    return html.replace(openTagPattern, `$1\n    ${json}\n    $3`);
+    // Escape "<" so text like "</script>" can't end the element; a replacer
+    // function so "$" in captions isn't read as a substitution pattern.
+    const json = JSON.stringify(data, null, 4).replace(/</g, '\\u003c');
+    return html.replace(openTagPattern, (m, open, body, close) => `${open}\n    ${json}\n    ${close}`);
 }
 
 // Injects data into a static <script type="application/json" id="..."> anchor already
@@ -383,8 +390,8 @@ function replaceJsonScript(html, scriptId, data) {
     if (!openTagPattern.test(html)) {
         throw new Error(`Could not find <script id="${scriptId}"> for JSON injection`);
     }
-    const json = JSON.stringify(data);
-    return html.replace(openTagPattern, `$1${json}$3`);
+    const json = JSON.stringify(data).replace(/</g, '\\u003c');
+    return html.replace(openTagPattern, (m, open, body, close) => `${open}${json}${close}`);
 }
 
 function replaceBlock(html, markerName, innerHtml) {
