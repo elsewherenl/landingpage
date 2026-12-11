@@ -569,7 +569,7 @@ function renderWorkPage(work, artist, artistKey) {
     const single = sizes.length === 1 ? sizes[0] : null;
 
     // Same format as the artist page cards: medium, then printed year and size, then edition
-    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? (single.dimensions ? e(single.dimensions) : 'Enquire regarding sizing') : '']
+    const printedLine = [work.printed ? `Printed ${e(work.printed)}` : '', single ? (single.dimensions ? e(single.dimensions) + (work.other_sizes_on_request ? ' (other sizes on request)' : '') : 'Enquire regarding sizing') : '']
         .filter(Boolean).join(' &middot; ');
     const metaLines = [work.medium ? e(work.medium) : '', printedLine, single ? e(single.edition) : ''].filter(Boolean).join('<br>');
 

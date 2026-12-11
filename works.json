@@ -1139,11 +1139,12 @@
             "art_medium": "Silver gelatin print on Fomabrom 112",
             "printed": null,
             "availability": "InStock",
+            "other_sizes_on_request": true,
             "sizes": [
                 {
-                    "dimensions": "47 × 43.5 cm",
+                    "dimensions": "47 × 44 cm",
                     "height_cm": 47,
-                    "width_cm": 43.5,
+                    "width_cm": 44,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
                     "price": 675
@@ -1166,6 +1167,42 @@
             "description": null
         },
         {
+            "slug": "elias-kepplinger-upper-gosau-lake",
+            "artist": "elias",
+            "card_id": "upper-gosau-lake",
+            "title": "Upper Gosau Lake",
+            "year": "Autumn 2025",
+            "medium": "Hand-printed silver gelatin print · Fomabrom 112",
+            "art_medium": "Silver gelatin print on Fomabrom 112",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "44 × 43 cm",
+                    "height_cm": 44,
+                    "width_cm": 43,
+                    "edition": "Edition of 5 (+2 Artist Proofs)",
+                    "edition_size": 5,
+                    "price": 650
+                }
+            ],
+            "image": {
+                "src": "/images/works/elias-kepplinger-upper-gosau-lake.jpg",
+                "width": 1708,
+                "height": 1729,
+                "webp": "/images/responsive/elias-kepplinger-upper-gosau-lake",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    1708
+                ]
+            },
+            "alt": "Upper Gosau Lake (Autumn 2025), by Elias Kepplinger: fresh snow on jagged limestone peaks rising into cloud above a dark, forested valley",
+            "description": null
+        },
+        {
             "slug": "elias-kepplinger-julier-pass",
             "artist": "elias",
             "card_id": "julier-pass",
@@ -1177,9 +1214,9 @@
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": null,
-                    "height_cm": null,
-                    "width_cm": null,
+                    "dimensions": "28.5 × 26.5 cm",
+                    "height_cm": 28.5,
+                    "width_cm": 26.5,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
                     "price": 550

@@ -162,6 +162,7 @@
         { title: 'Hohes Kreuz', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-hohes-kreuz', src: '/images/responsive/elias-kepplinger-untitled-glacier-800.webp' },
         { title: 'Icefall with a View of Hoher Gjaidstein', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-icefall-hoher-gjaidstein', src: '/images/responsive/elias-kepplinger-moving-mountain-cave-800.webp' },
         { title: 'Val Fex', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-val-fex', src: '/images/responsive/elias-kepplinger-moving-mountain-slope-800.webp' },
+        { title: 'Upper Gosau Lake', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-upper-gosau-lake', src: '/images/responsive/elias-kepplinger-upper-gosau-lake-800.webp' },
         { title: 'Julier Pass', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-julier-pass', src: '/images/responsive/elias-kepplinger-untitled-switzerland-800.webp' },
         { title: 'Kleines Sölktal', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-kleines-solktal', src: '/images/responsive/elias-kepplinger-styria-800.webp' }
     ];
