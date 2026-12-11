@@ -1218,32 +1218,32 @@
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": "25 × 25 cm",
-                    "height_cm": 25,
+                    "dimensions": "28 × 25 cm",
+                    "height_cm": 28,
                     "width_cm": 25,
                     "edition": "Edition of 20 (+2 Artist Proofs)",
                     "edition_size": 20,
                     "price": 275
                 },
                 {
-                    "dimensions": "40 × 40 cm",
-                    "height_cm": 40,
+                    "dimensions": "44 × 40 cm",
+                    "height_cm": 44,
                     "width_cm": 40,
                     "edition": "Edition of 15 (+2 Artist Proofs)",
                     "edition_size": 15,
                     "price": 400
                 },
                 {
-                    "dimensions": "60 × 60 cm",
-                    "height_cm": 60,
+                    "dimensions": "67 × 60 cm",
+                    "height_cm": 67,
                     "width_cm": 60,
                     "edition": "Edition of 10 (+2 Artist Proofs)",
                     "edition_size": 10,
                     "price": 650
                 },
                 {
-                    "dimensions": "90 × 90 cm",
-                    "height_cm": 90,
+                    "dimensions": "100 × 90 cm",
+                    "height_cm": 100,
                     "width_cm": 90,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
