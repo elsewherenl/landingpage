@@ -915,8 +915,8 @@
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": "57 × 48 cm",
-                    "height_cm": 57,
+                    "dimensions": "58 × 48 cm",
+                    "height_cm": 58,
                     "width_cm": 48,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
@@ -1033,9 +1033,9 @@
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": "49 × 52 cm",
-                    "height_cm": 49,
-                    "width_cm": 52,
+                    "dimensions": "52 × 49 cm",
+                    "height_cm": 52,
+                    "width_cm": 49,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
                     "price": 700
@@ -1069,9 +1069,9 @@
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": null,
-                    "height_cm": null,
-                    "width_cm": null,
+                    "dimensions": "48 × 50 cm",
+                    "height_cm": 48,
+                    "width_cm": 50,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
                     "price": 700
@@ -1105,9 +1105,9 @@
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": null,
-                    "height_cm": null,
-                    "width_cm": null,
+                    "dimensions": "47.5 × 40.5 cm",
+                    "height_cm": 47.5,
+                    "width_cm": 40.5,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
                     "price": 675
@@ -1141,9 +1141,9 @@
             "availability": "InStock",
             "sizes": [
                 {
-                    "dimensions": null,
-                    "height_cm": null,
-                    "width_cm": null,
+                    "dimensions": "47 × 43.5 cm",
+                    "height_cm": 47,
+                    "width_cm": 43.5,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
                     "price": 675
