@@ -1870,6 +1870,15 @@ document.addEventListener('DOMContentLoaded', function() {
         height: auto;
         aspect-ratio: 1941 / 522;
         align-self: start;
+        /* No grey fill: the photo covers the box, and a sub-pixel row of
+           the fill showed as a dark line under it. */
+        background: none;
+    }
+    /* Side by side, the photo's top sits on the name's capital letters,
+       not on its line box (Suisse Light: cap top is 0.109em down at
+       line-height 1.05), so the two read as one line. */
+    @media (min-width: 901px) {
+        .intro .hero-frame { margin-top: calc(3.6rem * 0.109); }
     }
     /* Available works: an index of the groups under the heading, a hairline,
        then The Moving Mountain with its text on the left and "Collecting the
