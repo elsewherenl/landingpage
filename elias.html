@@ -1862,13 +1862,14 @@ document.addEventListener('DOMContentLoaded', function() {
     .works-grid .work-card.is-third, .works-grid .work-card.is-fourth { grid-column: auto; }
     @media (max-width: 700px) { .works-grid { grid-template-columns: 1fr; } }
     /* Hero: a wide panorama, shown whole at its own shape (no crop),
-       across the full column and level with the bottom of the name block. */
+       across the full column, its top level with the name (as on the other
+       artist pages, whose taller heroes start at the top of the row). */
     .intro .hero-frame {
         width: 100%;
         min-height: 0;
         height: auto;
         aspect-ratio: 1941 / 522;
-        align-self: end;
+        align-self: start;
     }
     /* Available works: an index of the groups under the heading, a hairline,
        then The Moving Mountain with its text on the left and "Collecting the
