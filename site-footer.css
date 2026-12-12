@@ -67,6 +67,11 @@
     padding-right: 3rem;
 }
 
+/* Pages style paragraphs differently; the footer sets its own spacing */
+.footer p {
+    margin: 0;
+}
+
 .footer-bottom p {
     font-size: 0.9rem;
     font-weight: 300;
