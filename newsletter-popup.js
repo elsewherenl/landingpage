@@ -1,18 +1,19 @@
 /*
  * Newsletter pop-up: a second chance to subscribe, alongside the homepage form.
  *
- * Shows after 4 seconds of active browsing (tab visible and window focused),
- * summed across pages and tabs in this visit, on whatever page the visitor is on.
- * On the homepage it waits until the sign-up form there is scrolled out of view.
- * A visit ends after 30 minutes with no activity on the site (like Google
- * Analytics sessions); localStorage, so it holds across tabs.
- * Never shows:
- *   - more than once per visit, however it was left (closed, Esc, link, back
- *     button); it can come back on the next visit
- *   - ever again after subscribing, here or via the homepage form (localStorage
- *     ec_subscribed, the key the homepage form already sets)
- *   - while the cookie settings panel, a lightbox, enquiry
- *     form or other overlay is open, or while someone is typing in a field
+ * Shows after 4 seconds of active browsing (tab visible and window focused) on
+ * the current page, counted in memory only. On the homepage it waits until the
+ * sign-up form there is scrolled out of view.
+ *
+ * Stores nothing until the visitor does something with it:
+ *   - closing it (close button, Esc, a click outside, one of its links, or
+ *     leaving the page while it's open), or pressing Join on the homepage form,
+ *     keeps it away for the rest of the visit: sessionStorage ec_nlp_closed,
+ *     which the browser clears when the tab's session ends
+ *   - a successful sign-up, here or on the homepage, keeps it away for good on
+ *     this browser: localStorage ec_subscribed (the homepage form sets it too)
+ * Waits while the cookie settings panel, a lightbox, an enquiry form or another
+ * overlay is open, or while someone is typing in a field.
  *
  * Posts to the same MailerLite form as the homepage, with ec_source = popup,
  * using fetch and reading MailerLite's JSON reply (it allows cross-origin
@@ -26,14 +27,11 @@
     'use strict';
 
     var ACTIVE_MS_NEEDED = 4000;
-    var VISIT_GAP_MS = 30 * 60 * 1000;    // inactivity that ends a visit
     var TICK_MS = 1000;
 
-    // All localStorage, so a visit spans tabs
-    var K_LAST = 'ec_nlp_last_active';    // last time the visitor was active on the site
-    var K_TIME = 'ec_nlp_visit_active_ms'; // active time so far this visit
-    var K_SHOWN = 'ec_nlp_visit_shown';   // '1' once shown (or Join pressed) this visit
-    var K_SUBSCRIBED = 'ec_subscribed';   // shared with homepage form
+    // Written only in response to the visitor (see above)
+    var K_CLOSED = 'ec_nlp_closed';       // sessionStorage: '1' once closed this visit
+    var K_SUBSCRIBED = 'ec_subscribed';   // localStorage: shared with homepage form
 
     var MAILERLITE_ACTION = 'https://assets.mailerlite.com/jsonp/2556020/forms/194893785895798150/subscribe';
 
@@ -44,58 +42,44 @@
         try { window[store].setItem(key, value); return true; } catch (e) { return false; }
     }
 
-    // Already subscribed, or already shown this visit
-    function suppressed() {
-        if (get('localStorage', K_SUBSCRIBED) === '1') return true;
-        if (get('localStorage', K_SHOWN) === '1') return true;
-        return false;
-    }
-
-    // Starts a new visit if the visitor has been away for 30 minutes or more,
-    // then records them as active now
-    function touchVisit() {
-        var now = Date.now();
-        var last = parseInt(get('localStorage', K_LAST), 10);
-        if (!last || now - last >= VISIT_GAP_MS) {
-            try {
-                localStorage.removeItem(K_SHOWN);
-                localStorage.removeItem(K_TIME);
-            } catch (e) {}
-        }
-        set('localStorage', K_LAST, String(now));
-    }
-
     // #nlp-preview shows a random work; #nlp-preview-3 shows the third, and so on
     var previewMatch = location.hash.match(/^#nlp-preview(?:-(\d+))?$/);
     var PREVIEW = !!previewMatch;
 
-    var activeMs = 0;
+    var activeMs = 0;          // this page only, never stored
+    var standDown = false;     // closed or Join pressed during this page view
     var timer = null;
 
-    // Normal start-up: bail out if suppressed, then start counting
+    // Already subscribed, or closed earlier this visit
+    function suppressed() {
+        return standDown ||
+            get('localStorage', K_SUBSCRIBED) === '1' ||
+            get('sessionStorage', K_CLOSED) === '1';
+    }
+
+    // The visitor closed it or left it: remembered for the rest of the visit
+    function rememberClosed() {
+        standDown = true;
+        if (!PREVIEW) set('sessionStorage', K_CLOSED, '1');
+    }
+
+    // Normal start-up: tidy up, then start counting
     function init() {
         // Pressing Join on the homepage form stands the pop-up down for the rest
-        // of the visit straight away; a successful sign-up then sets
-        // ec_subscribed, which stops it for good
+        // of the visit; a successful sign-up there then sets ec_subscribed
         document.addEventListener('submit', function (e) {
-            if (e.target.closest && e.target.closest('.js-nl-form')) {
-                set('localStorage', K_SHOWN, '1');
-            }
+            if (e.target.closest && e.target.closest('.js-nl-form')) rememberClosed();
         }, true);
 
-        // Without storage we can't track the visit or cap it to once per visit
-        if (!set('localStorage', K_LAST, get('localStorage', K_LAST) || String(Date.now()))) return;
-
-        // Tidy up the keys from the earlier 7-day / per-tab version
+        // Remove what earlier versions stored (activity timing across the visit)
         try {
-            localStorage.removeItem('ec_nlp_dismissed_at');
-            sessionStorage.removeItem('ec_nlp_shown');
-            sessionStorage.removeItem('ec_nlp_active_ms');
+            ['ec_nlp_last_active', 'ec_nlp_visit_active_ms', 'ec_nlp_visit_shown', 'ec_nlp_dismissed_at']
+                .forEach(function (k) { localStorage.removeItem(k); });
+            ['ec_nlp_shown', 'ec_nlp_active_ms']
+                .forEach(function (k) { sessionStorage.removeItem(k); });
         } catch (e) {}
 
-        touchVisit();
-        // Runs even once suppressed, so a visitor reading one page for a long
-        // time still counts as the same visit
+        if (suppressed()) return;
         timer = setInterval(tick, TICK_MS);
     }
 
@@ -109,10 +93,10 @@
         // which is still there once it closes), but the settings panel does
         var modal = document.getElementById('silktide-modal');
         if (modal && getComputedStyle(modal).display !== 'none') return true;
-        // Lightbox, fullscreen viewer, enquiry form, or anything else locking scroll
-        if (document.querySelector('.fullscreen-modal.active, .lightbox.active, .enquiry.is-open')) return true;
-        if (document.body.style.overflow === 'hidden') return true;
-        // Someone typing (e.g. the homepage form or the theme filter)
+        // Lightbox, fullscreen viewer, artwork enquiry form, or anything else locking scroll
+        if (document.querySelector('.fullscreen-modal.active, .lightbox.active, .enquiry.is-open, body.enquiry-open')) return true;
+        if (document.body.style.overflow === 'hidden' || document.documentElement.style.overflow === 'hidden') return true;
+        // Someone typing (e.g. the homepage form, an enquiry or the theme filter)
         var el = document.activeElement;
         if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return true;
         // Homepage form already on screen: no need for a second one
@@ -125,12 +109,12 @@
     }
 
     function tick() {
+        if (popup || suppressed()) {
+            if (!popup) { clearInterval(timer); timer = null; }
+            return;
+        }
         if (!isActive()) return;
-        touchVisit();
-        if (popup || suppressed()) return;
-        // Read back each time: other tabs in the same visit add to it too
-        activeMs = (parseInt(get('localStorage', K_TIME), 10) || 0) + TICK_MS;
-        set('localStorage', K_TIME, String(activeMs));
+        activeMs += TICK_MS;
         if (activeMs >= ACTIVE_MS_NEEDED && !blocked()) show();
     }
 
@@ -251,12 +235,6 @@
     function show() {
         // Not counted for #nlp-preview, which isn't a real showing
         if (!PREVIEW) track('newsletter_popup_shown', {});
-        if (!PREVIEW) {
-            // Being shown at all counts for this visit, however it's left
-            // (close, Esc, the artist link, back button, closing the tab).
-            // Subscribing then makes it permanent via ec_subscribed.
-            set('localStorage', K_SHOWN, '1');
-        }
 
         var style = document.createElement('style');
         style.textContent = STYLES +
@@ -341,6 +319,12 @@
         }
 
         popup.querySelector('.nlp-close').addEventListener('click', function () { dismiss('close_button'); });
+        // Following the work or artist link, or leaving the page while it's
+        // open, counts as closing it
+        Array.prototype.forEach.call(popup.querySelectorAll('.nlp-caption a'), function (a) {
+            a.addEventListener('click', rememberClosed);
+        });
+        window.addEventListener('pagehide', rememberClosed);
         // A click on the dimmed area outside the panel closes it
         popup.addEventListener('click', function (e) {
             if (e.target === popup) dismiss('outside_click');
@@ -438,6 +422,7 @@
     // after signing up isn't counted as a dismissal.
     function dismiss(method) {
         if (popup && !PREVIEW && !signedUp) track('newsletter_popup_close', { method: method });
+        rememberClosed();
         close();
     }
 
@@ -445,6 +430,7 @@
         if (!popup) return;
         document.removeEventListener('keydown', onKeydown);
         window.removeEventListener('resize', onResize);
+        window.removeEventListener('pagehide', rememberClosed);
         var el = popup;
         popup = null;
         document.documentElement.style.overflow = previousOverflow;
