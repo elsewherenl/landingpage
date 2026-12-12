@@ -730,7 +730,6 @@ ${work.description ? `            <p class="work-description">${e(work.descripti
             </nav>
             <div class="footer-bottom-row">
                 <p>© 2026</p>
-                <button type="button" class="cookie-preferences-link" id="cookiePreferencesLink">Cookie Preferences</button>
             </div>
             <p class="footer-registration">KvK: 42175784 · VAT: NL005557594B68</p>
         </div>
