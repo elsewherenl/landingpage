@@ -723,7 +723,6 @@ ${work.description ? `            <p class="work-description">${e(work.descripti
             <nav class="footer-nav" aria-label="Information">
                 <ul>
                     <li><a href="/collecting">Collecting</a></li>
-                    <li><a href="/about#contact">Contact</a></li>
                     <li><a href="/terms">Terms of Sale</a></li>
                     <li><a href="/privacy">Privacy &amp; Cookies</a></li>
                 </ul>
