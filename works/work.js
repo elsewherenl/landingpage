@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ],
             text: {
                 banner: {
-                    description: '<p>We use cookies to analyse site usage and improve your experience. <a href="https://elsewherecollective.nl/cookie-policy" target="_blank">Cookie Policy.</a></p>',
+                    description: '<p>We use cookies to analyse site usage and improve your experience. <a href="https://elsewherecollective.nl/privacy#cookies" target="_blank">Cookie Policy.</a></p>',
                     acceptAllButtonText: 'OK',
                     acceptAllButtonAccessibleLabel: 'OK, accept all cookies',
                     rejectNonEssentialButtonText: 'Essential Only',
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
             banner.innerHTML =
                 '<div class="cookie-content">' +
                     '<div class="cookie-text">We use cookies to analyse site usage and improve your experience.' +
-                        '<a href="https://elsewherecollective.nl/cookie-policy" target="_blank" class="cookie-link">Cookie Policy</a></div>' +
+                        '<a href="https://elsewherecollective.nl/privacy#cookies" target="_blank" class="cookie-link">Cookie Policy</a></div>' +
                     '<div class="cookie-actions">' +
                         '<button class="cookie-button" id="acceptCookies">Accept All</button>' +
                         '<span class="essential-link" id="essentialOnly">Essential Only</span>' +

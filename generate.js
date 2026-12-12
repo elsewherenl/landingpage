@@ -692,6 +692,7 @@ ${jsonLd}
             <h1 class="work-title">${e(work.title)}${work.year ? ` <span class="work-year">(${e(work.year)})</span>` : ''}</h1>
 ${work.description ? `            <p class="work-description">${e(work.description)}</p>\n` : ''}${metaLines ? `            <p class="work-meta">${metaLines}</p>` : ''}${sizeListHtml}${priceAndEnquire}
             <p class="work-note">${e(artist.collecting_note || DEFAULT_COLLECTING_NOTE)}</p>
+            <p class="work-collecting-link"><a href="/collecting">Information on editions, purchasing and delivery</a></p>
         </div>
     </article>
 </main>
@@ -824,7 +825,8 @@ function updateSitemap(workPageFileByUrl = {}) {
 // page's #organization node (hand-authored pages included), and the work-page
 // template and Spotlights use it directly, so a change here reaches every page
 // on the next run. Only facts the site already states: About ("Established by
-// Alex Martin", the contact email), the Instagram profile, Amsterdam.
+// Alex Martin", the contact email), the Instagram profile, Amsterdam, and the
+// registration the footer states (legal name elsewhere art, KvK, VAT).
 const ORG_ID = `${SITE}/#organization`;
 const ORGANIZATION = {
     '@type': 'Organization',
@@ -834,6 +836,9 @@ const ORGANIZATION = {
     url: SITE,
     logo: `${SITE}/favicon.png`,
     description: 'elsewhere collective is a nomadic gallery for contemporary photography, presenting emerging photographers alongside selected established voices, based in Amsterdam.',
+    legalName: 'elsewhere art',
+    vatID: 'NL005557594B68',
+    identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '42175784' },
     email: 'hello@elsewherecollective.nl',
     address: { '@type': 'PostalAddress', addressLocality: 'Amsterdam', addressCountry: 'NL' },
     founder: { '@type': 'Person', name: 'Alex Martin', url: `${SITE}/about` },
@@ -858,7 +863,9 @@ const PAGE_FILE_BY_URL = {
     [`${SITE}/about`]: 'about.html',
     [`${SITE}/art-sourcing`]: 'art-sourcing.html',
     [`${SITE}/spotlight`]: 'spotlight.html',
-    [`${SITE}/cookie-policy`]: 'cookie-policy.html',
+    [`${SITE}/collecting`]: 'collecting.html',
+    [`${SITE}/terms`]: 'terms.html',
+    [`${SITE}/privacy`]: 'privacy.html',
     [`${SITE}/mitsutaka`]: 'mitsutaka.html',
     [`${SITE}/artists`]: 'artists.html',
     [`${SITE}/andrea`]: 'andrea.html',
@@ -1005,7 +1012,7 @@ function checkPages() {
         const warn = msg => warnings.push(`${file}: ${msg}`);
         const canonical = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
         if (canonical !== url && !(url === `${SITE}/` && canonical === SITE)) warn(`canonical is ${canonical || 'missing'}, expected ${url}`);
-        if (file !== 'cookie-policy.html' && !/<meta name="robots" content="index, follow"/.test(html)) warn('no robots "index, follow"');
+        if (!/<meta name="robots" content="index, follow"/.test(html)) warn('no robots "index, follow"');
         if (!/<meta name="description" content="[^"]+"/.test(html)) warn('no meta description');
         const body = html.slice(html.indexOf('<body'));
         const headings = [...body.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<h([1-6])\b/g)].map(m => m[1]);

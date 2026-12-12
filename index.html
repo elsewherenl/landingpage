@@ -63,6 +63,13 @@
             "url": "https://elsewherecollective.nl",
             "logo": "https://elsewherecollective.nl/favicon.png",
             "description": "elsewhere collective is a nomadic gallery for contemporary photography, presenting emerging photographers alongside selected established voices, based in Amsterdam.",
+            "legalName": "elsewhere art",
+            "vatID": "NL005557594B68",
+            "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "KvK",
+                "value": "42175784"
+            },
             "email": "hello@elsewherecollective.nl",
             "address": {
                 "@type": "PostalAddress",
@@ -209,7 +216,7 @@
                 ],
                 text: {
                     banner: {
-                        description: "<p>We use cookies to analyse site usage and improve your experience. <a href=\"https://elsewherecollective.nl/cookie-policy\" target=\"_blank\">Cookie Policy.</a></p>",
+                        description: "<p>We use cookies to analyse site usage and improve your experience. <a href=\"https://elsewherecollective.nl/privacy#cookies\" target=\"_blank\">Cookie Policy.</a></p>",
                         acceptAllButtonText: "OK",
                         acceptAllButtonAccessibleLabel: "OK, accept all cookies",
                         rejectNonEssentialButtonText: "Essential Only",
@@ -258,7 +265,7 @@
                     <div class="cookie-content">
                         <div class="cookie-text">
                             We use cookies to analyse site usage and improve your experience.
-                            <a href="https://elsewherecollective.nl/cookie-policy" target="_blank" class="cookie-link">Cookie Policy</a>
+                            <a href="https://elsewherecollective.nl/privacy#cookies" target="_blank" class="cookie-link">Cookie Policy</a>
                         </div>
                         <div class="cookie-actions">
                             <button class="cookie-button" id="acceptCookies">Accept All</button>
@@ -975,104 +982,6 @@
             display: block;
         }
 
-        /* ─── Footer ─────────────────────────────────────────────── */
-        .footer {
-            padding: 1rem 0 2rem;
-            background: var(--cream-bg);
-            border-top: 1px solid transparent;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: flex-start;
-            max-width: 1600px;
-            margin: 0 auto 1.5rem auto;
-            padding: 0 3rem;
-        }
-
-        .footer-link {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-size: 1rem;
-            font-weight: 300;
-            color: var(--text-muted);
-            text-decoration: none;
-            line-height: 1.8;
-            margin-bottom: 0.6rem;
-            letter-spacing: 0.02em;
-            transition: color 0.3s ease, opacity 0.3s ease;
-        }
-
-        .footer-link:visited {
-            color: var(--text-muted);
-        }
-
-        .footer-link:hover {
-            color: var(--deep-charcoal);
-            opacity: 0.85;
-        }
-
-        .footer-link svg {
-            flex-shrink: 0;
-            opacity: 0.7;
-        }
-
-        /* Tightens the handle's triple underscore into one continuous mark,
-           pulled in close to "elsewhere" and "collective" on both sides */
-        .ig-handle-dash {
-            letter-spacing: -0.22em;
-            margin: 0 -0.12em;
-        }
-
-        .footer-section {
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .footer-bottom {
-            text-align: left;
-            padding-top: 1.5rem;
-            max-width: 1600px;
-            margin: 0 auto;
-            padding-left: 3rem;
-            padding-right: 3rem;
-        }
-
-        .footer-bottom p {
-            font-size: 0.9rem;
-            font-weight: 300;
-            color: rgba(44, 44, 44, 0.67);
-            letter-spacing: 0.02em;
-        }
-
-        .footer-bottom-row {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .cookie-preferences-link {
-            font-size: 0.9rem;
-            font-weight: 300;
-            color: rgba(44, 44, 44, 0.67);
-            letter-spacing: 0.02em;
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            text-decoration: underline;
-            text-decoration-color: rgba(44, 44, 44, 0.25);
-            font-family: 'SuisseIntl', sans-serif;
-            transition: color 0.3s ease;
-        }
-
-        .cookie-preferences-link:hover {
-            color: var(--deep-charcoal);
-        }
-
         /* Fullscreen lightbox, same pattern as spotlight-editorial-dummy */
         .fullscreen-modal {
             display: none;
@@ -1433,17 +1342,6 @@
                 text-align: left;
             }
 
-            .footer-content {
-                text-align: left;
-                padding: 0 1.5rem;
-            }
-
-            .footer-bottom {
-                text-align: left;
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-
             .newsletter-content {
                 max-width: 100%;
             }
@@ -1647,7 +1545,9 @@
         }
     </style>
     <link rel="stylesheet" href="site-nav.css">
+    <link rel="stylesheet" href="site-footer.css">
     <script src="site-nav.js" defer></script>
+    <script src="site-footer.js" defer></script>
     <script src="image-protect.js" defer></script>
     <script src="ai-referral.js" defer></script>
 </head>
@@ -2391,16 +2291,25 @@
                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/>
                         <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
                     </svg>
-                    @elsewhere<span class="ig-handle-dash">___</span>collective
+                    <span>@elsewhere<span class="ig-handle-dash">___</span>collective</span>
                 </a>
             </div>
         </div>
 
         <div class="footer-bottom">
+            <nav class="footer-nav" aria-label="Information">
+                <ul>
+                    <li><a href="/collecting">Collecting</a></li>
+                    <li><a href="/about#contact">Contact</a></li>
+                    <li><a href="/terms">Terms of Sale</a></li>
+                    <li><a href="/privacy">Privacy &amp; Cookies</a></li>
+                </ul>
+            </nav>
             <div class="footer-bottom-row">
                 <p>© 2026</p>
                 <button type="button" class="cookie-preferences-link" id="cookiePreferencesLink">Cookie Preferences</button>
             </div>
+            <p class="footer-registration">KvK: 42175784 · VAT: NL005557594B68</p>
         </div>
     </footer>
 
@@ -2707,17 +2616,6 @@
                 });
             });
 
-            const cookiePreferencesLink = document.getElementById('cookiePreferencesLink');
-            if (cookiePreferencesLink) {
-                cookiePreferencesLink.addEventListener('click', function() {
-                    if (typeof silktideCookieBannerManager !== 'undefined' && silktideCookieBannerManager.showPreferences) {
-                        silktideCookieBannerManager.showPreferences();
-                    } else {
-                        const banner = document.querySelector('.cookie-banner');
-                        if (banner) banner.classList.add('show');
-                    }
-                });
-            }
         });
     </script>
 

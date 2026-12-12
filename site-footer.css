@@ -1,0 +1,176 @@
+/* Shared footer: contact links, information links (Collecting, Contact,
+   Terms of Sale, Privacy & Cookies), copyright with Cookie Preferences,
+   and the business registration line, quietest of all. Loaded on every
+   page that has the footer; the markup is the same on each. */
+
+.footer {
+    padding: 1rem 0 2rem;
+    background: var(--cream-bg, #F3EFE9);
+    border-top: 1px solid transparent;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: flex-start;
+    max-width: 1600px;
+    margin: 0 auto 1.5rem auto;
+    padding: 0 3rem;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-muted, #6F6B67);
+    text-decoration: none;
+    line-height: 1.8;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-link:visited {
+    color: var(--text-muted, #6F6B67);
+}
+
+.footer-link:hover {
+    color: var(--deep-charcoal, #2C2C2C);
+    opacity: 0.85;
+}
+
+.footer-link svg {
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+/* Tightens the handle's triple underscore into one continuous mark,
+   pulled in close to "elsewhere" and "collective" on both sides */
+.footer .ig-handle-dash {
+    letter-spacing: -0.22em;
+    margin: 0 -0.12em;
+}
+
+.footer-bottom {
+    text-align: left;
+    padding-top: 1.5rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+.footer-bottom p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(44, 44, 44, 0.67);
+    letter-spacing: 0.02em;
+}
+
+/* Collecting · Contact · Terms of Sale · Privacy & Cookies: one line that
+   wraps naturally, dots between */
+.footer-nav ul {
+    list-style: none;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.25rem;
+}
+
+.footer-nav li {
+    display: flex;
+    align-items: center;
+}
+
+.footer-nav li + li::before {
+    content: "·";
+    margin: 0 0.6rem;
+    color: rgba(44, 44, 44, 0.45);
+}
+
+.footer-nav a {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(44, 44, 44, 0.67);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a[aria-current="page"] {
+    color: var(--deep-charcoal, #2C2C2C);
+}
+
+.footer-bottom-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.cookie-preferences-link {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(44, 44, 44, 0.67);
+    letter-spacing: 0.02em;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(44, 44, 44, 0.25);
+    font-family: 'SuisseIntl', sans-serif;
+    transition: color 0.3s ease;
+}
+
+.cookie-preferences-link:hover {
+    color: var(--deep-charcoal, #2C2C2C);
+}
+
+/* Business registration: smallest and quietest line on the page, still
+   at a readable contrast */
+.footer-bottom .footer-registration {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        text-align: left;
+        padding: 0 1.5rem;
+    }
+
+    .footer-bottom {
+        text-align: left;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    /* Comfortable touch targets when the links wrap */
+    .footer-nav a {
+        display: inline-block;
+        padding: 0.55rem 0;
+    }
+
+    /* Spaces instead of dots, so a wrapped line never starts with one */
+    .footer-nav ul {
+        row-gap: 0;
+        column-gap: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-nav li + li::before {
+        content: none;
+    }
+}

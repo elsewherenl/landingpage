@@ -61,6 +61,13 @@
             "url": "https://elsewherecollective.nl",
             "logo": "https://elsewherecollective.nl/favicon.png",
             "description": "elsewhere collective is a nomadic gallery for contemporary photography, presenting emerging photographers alongside selected established voices, based in Amsterdam.",
+            "legalName": "elsewhere art",
+            "vatID": "NL005557594B68",
+            "identifier": {
+                "@type": "PropertyValue",
+                "propertyID": "KvK",
+                "value": "42175784"
+            },
             "email": "hello@elsewherecollective.nl",
             "address": {
                 "@type": "PostalAddress",
@@ -203,7 +210,7 @@
                 ],
                 text: {
                     banner: {
-                        description: "<p>We use cookies to analyse site usage and improve your experience. <a href=\"https://elsewherecollective.nl/cookie-policy\" target=\"_blank\">Cookie Policy.</a></p>",
+                        description: "<p>We use cookies to analyse site usage and improve your experience. <a href=\"https://elsewherecollective.nl/privacy#cookies\" target=\"_blank\">Cookie Policy.</a></p>",
                         acceptAllButtonText: "OK",
                         acceptAllButtonAccessibleLabel: "OK, accept all cookies",
                         rejectNonEssentialButtonText: "Essential Only",
@@ -252,7 +259,7 @@
                     <div class="cookie-content">
                         <div class="cookie-text">
                             We use cookies to analyse site usage and improve your experience.
-                            <a href="https://elsewherecollective.nl/cookie-policy" target="_blank" class="cookie-link">Cookie Policy</a>
+                            <a href="https://elsewherecollective.nl/privacy#cookies" target="_blank" class="cookie-link">Cookie Policy</a>
                         </div>
                         <div class="cookie-actions">
                             <button class="cookie-button" id="acceptCookies">Accept All</button>
@@ -534,6 +541,27 @@
         .contact-links a:hover {
             color: var(--deep-charcoal);
             opacity: 0.85;
+        }
+
+        /* Business information: under Contact, smaller and quieter */
+        .business-block {
+            margin-top: 2rem;
+        }
+
+        .business-block h2 {
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .business-details {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
         }
 
         /* Tightens the handle's triple underscore into one continuous mark,
@@ -977,6 +1005,17 @@
                 <a href="mailto:hello@elsewherecollective.nl">hello@elsewherecollective.nl</a>
                 <a href="https://www.instagram.com/elsewhere___collective" target="_blank" rel="noopener">@elsewhere<span class="ig-handle-dash">___</span>collective</a>
             </div>
+        </section>
+
+        <!-- Registered business address to be added once confirmed -->
+        <section class="text-block business-block" id="business">
+            <h2>Business information</h2>
+            <ul class="business-details">
+                <li>elsewhere</li>
+                <li>Amsterdam, Netherlands</li>
+                <li>KvK: 42175784</li>
+                <li>VAT: NL005557594B68</li>
+            </ul>
         </section>
     </main>
 

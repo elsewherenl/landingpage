@@ -281,6 +281,26 @@ body {
     line-height: 1.6;
     color: var(--text-muted);
 }
+/* Under the collecting note: a small text link to /collecting, in the
+   note's colour with a faint underline (never a second button) */
+.work-collecting-link {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.6;
+}
+.work-collecting-link a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: rgba(44, 44, 44, 0.35);
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+.work-collecting-link a:hover {
+    color: var(--deep-charcoal);
+    text-decoration-color: currentColor;
+}
 
 .more-link {
     display: inline-block;
