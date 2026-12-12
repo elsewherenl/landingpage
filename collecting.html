@@ -1054,6 +1054,69 @@
             overflow-x: auto;
         }
 
+        /* Collecting: the text column on the left, two framed works stacked
+           on the right; on narrower screens they follow the intro */
+        .collecting-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 44rem) minmax(0, 1fr);
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .collecting-images {
+            display: flex;
+            flex-direction: column;
+            gap: 7rem;
+            max-width: 30rem;
+            /* first photo's top level with the first line of the intro
+               ("We believe ..."): the H1's line box plus its bottom margin,
+               plus the paragraph's half-leading */
+            margin-top: calc(2.1rem * 1.2 + var(--title-body-gap) + 0.3rem);
+        }
+
+        @media (min-width: 1280px) {
+            .collecting-images {
+                margin-top: calc(2.2rem * 1.25 + var(--title-body-gap) + 0.3rem);
+            }
+        }
+
+        .collecting-figure {
+            margin: 0;
+        }
+
+        .collecting-figure picture { display: contents; }
+
+        .collecting-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 960px) {
+            .collecting-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+            }
+            .collecting-layout .info-page {
+                display: contents;
+            }
+            /* the photos join the text: the print after Prints & materials,
+               the framed work after Framing */
+            .collecting-images {
+                display: contents;
+            }
+            .collecting-intro { order: 0; }
+            .collecting-layout .info-section { order: 5; }
+            #purchasing, #editions, #materials { order: 1; }
+            .collecting-figure--print { order: 2; }
+            #framing { order: 3; }
+            .collecting-figure--wall { order: 4; }
+            .collecting-figure {
+                margin: 2.5rem 0 0.5rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .info-page {
                 max-width: none;
@@ -1088,8 +1151,9 @@
     </header>
 
     <main class="about-container collecting-page">
+        <div class="collecting-layout">
         <div class="info-page">
-            <section class="text-block">
+            <section class="text-block collecting-intro">
                 <h1>Collecting photography</h1>
                 <p class="subtitle">We believe photography takes on a different presence when experienced as a physical object. The scale, material and detail of a photographic print offer something that is often lost on a screen.</p>
                 <p class="subtitle">elsewhere offers a curated selection of limited-edition fine-art photography by emerging and established photographers. We work directly with artists to make their work available to collect, with an emphasis on the quality and integrity of the finished piece.</p>
@@ -1119,13 +1183,13 @@
             </section>
             <section class="text-block info-section" id="delivery">
                 <h2>Delivery</h2>
-                <p>Delivery is typically within 10 days of receipt of payment. Timings may vary depending on the artwork, production process, framing requirements and destination.</p>
+                <p>Delivery is typically within 10 days of receipt of payment. Timings may vary depending on the artwork, production process, framing requirements, and destination.</p>
                 <p>Delivery costs and estimated timings are confirmed prior to purchase. International shipping can be arranged on request.</p>
             </section>
             <section class="text-block info-section" id="viewing">
                 <h2>Viewing works</h2>
                 <p>elsewhere presents photography through exhibitions, collaborations and temporary spaces.</p>
-                <p>If you would like to experience a particular work in person, please contact us to discuss viewing possibilities.</p>
+                <p>If you would like to experience a particular work in person, please get in touch. We would love to show you the work.</p>
             </section>
             <section class="text-block info-section" id="returns">
                 <h2>Returns</h2>
@@ -1139,6 +1203,17 @@
                     <a href="mailto:hello@elsewherecollective.nl">hello@elsewherecollective.nl</a>
                 </div>
             </section>
+        </div>
+        <aside class="collecting-images" aria-label="Works framed and hung">
+            <figure class="collecting-figure collecting-figure--wall">
+                <picture><source type="image/webp" srcset="images/responsive/collecting-ice-fishers-framed-480.webp 480w, images/responsive/collecting-ice-fishers-framed-800.webp 800w, images/responsive/collecting-ice-fishers-framed-1200.webp 1200w, images/responsive/collecting-ice-fishers-framed-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 3rem), min(30rem, 34vw)"><img src="images/collecting/collecting-ice-fishers-framed_web.jpg" alt="Untitled 15, by Aleksey Kondratyev: two ice fishers under clear plastic sheeting on a snow-covered river, framed in white and hung on a pale wall between the leaves of a plant" width="1505" height="1600" fetchpriority="high" decoding="async"></picture>
+                <figcaption class="photo-credit"><a href="/works/aleksey-kondratyev-untitled-15" class="text-link">Aleksey Kondratyev, Untitled 15</a></figcaption>
+            </figure>
+            <figure class="collecting-figure collecting-figure--print">
+                <picture><source type="image/webp" srcset="images/responsive/collecting-in-transit-print-480.webp 480w, images/responsive/collecting-in-transit-print-800.webp 800w, images/responsive/collecting-in-transit-print-1200.webp 1200w, images/responsive/collecting-in-transit-print-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 3rem), min(30rem, 34vw)"><img src="images/collecting/collecting-in-transit-print_web.jpg" alt="In Transit, by Mitsutaka Tsuryu: the corner of a black and white print, a commuter blurred in motion on a train platform, with its deckled paper border on a wooden table" width="1600" height="1350" loading="lazy" decoding="async"></picture>
+                <figcaption class="photo-credit"><a href="/works/mitsutaka-tsuryu-in-transit" class="text-link">Mitsutaka Tsuryu, In Transit</a></figcaption>
+            </figure>
+        </aside>
         </div>
     </main>
 
