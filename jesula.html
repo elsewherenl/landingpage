@@ -1799,7 +1799,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <style>
-    /* Series title style (unused on this page). Everything else exactly as andrea.html */
+    /* Series titles under "Available works". Everything else exactly as andrea.html */
     .series-title {
         margin-top: 1.75rem;
         font-size: 1.2rem;
@@ -1811,11 +1811,92 @@ document.addEventListener('DOMContentLoaded', function() {
     .works-grid { grid-template-columns: 1fr 1fr; }
     .works-grid .work-card.is-third, .works-grid .work-card.is-fourth { grid-column: auto; }
     @media (max-width: 700px) { .works-grid { grid-template-columns: 1fr; } }
-    /* Fragile series (Imperceptible + Triggers) first, under its own
-       heading; the other works follow below it */
-    .works-series-header { margin-top: 0; margin-bottom: 2rem; }
-    .works-series-header .series-title { margin-top: 0; }
-    .works-after-series { margin-top: 5rem; }
+    /* Available works, as on elias.html: a top row over a hairline (heading
+       and an index of the groups on the left, "Collecting the work" on the
+       right, a "+" fold-out on phones), then the Fragile series with its
+       text, then, under a hairline, Selected works. */
+    .works-header { margin-bottom: 0; }
+    .works-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 3.5rem;
+        align-items: baseline;
+        padding-bottom: 2.75rem;
+        border-bottom: 1px solid var(--hairline);
+    }
+    .works-top .works-header { margin-bottom: 1rem; }
+    .works-subnav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-size: 0.95rem;
+        font-weight: 400;
+    }
+    .works-subnav a {
+        color: var(--deep-charcoal);
+        text-decoration: none;
+        border-bottom: 1px solid var(--hairline);
+        padding-bottom: 0.1rem;
+        transition: border-color 0.2s ease;
+    }
+    .works-subnav a:hover, .works-subnav a:focus-visible { border-bottom-color: var(--deep-charcoal); }
+    .subnav-arrow { font-size: 0.85em; margin-left: 0.15em; }
+    .works-group { scroll-margin-top: 6rem; }
+    .works-group#fragile { padding-top: 2.75rem; }
+    .works-group + .works-group {
+        margin-top: 5rem;
+        padding-top: 3rem;
+        border-top: 1px solid var(--hairline);
+    }
+    .works-group-intro { margin-bottom: 2.5rem; }
+    .works-group-intro .series-title { margin-top: 0; }
+    .works-group .series-text { max-width: 56rem; }
+    .works-group .series-text .works-note { max-width: none; }
+    .collecting summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .collecting summary::-webkit-details-marker { display: none; }
+    .collecting .series-title { margin-top: 0; }
+    .collecting summary + .works-note { margin-top: 0.5rem; }
+    .collecting-icon { display: none; }
+    @media (min-width: 701px) {
+        .collecting summary { pointer-events: none; }
+    }
+    @media (max-width: 900px) {
+        .works-top { grid-template-columns: 1fr; row-gap: 2.25rem; }
+    }
+    @media (max-width: 700px) {
+        .works-top { row-gap: 1.5rem; padding-bottom: 0; }
+        .works-group#fragile { padding-top: 2.25rem; }
+        .collecting { border-top: 1px solid var(--hairline); }
+        .collecting summary { cursor: pointer; padding: 1rem 0; }
+        .collecting[open] { padding-bottom: 1.25rem; }
+        .collecting summary + .works-note { margin-top: 0; }
+        .collecting-icon {
+            display: block;
+            position: relative;
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+        .collecting-icon::before, .collecting-icon::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 12px;
+            height: 1px;
+            background: var(--deep-charcoal);
+            transition: transform 0.2s ease;
+        }
+        .collecting-icon::after { transform: rotate(90deg); }
+        .collecting[open] .collecting-icon::after { transform: rotate(0deg); }
+    }
     /* Works on the same row end on the same line, so a slightly shorter print
        (Thought Bubble next to Lucent Shadows) sits right on its title */
     .works-grid .work-media { align-self: end; }
@@ -2020,17 +2101,31 @@ document.addEventListener('DOMContentLoaded', function() {
     </section>
 
     <section class="works-section" id="works">
-        <div class="works-header">
-            <h2>Available works</h2>
-            <p class="works-note">All works are offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request. For purchasing and delivery enquiries, please use the buttons below.</p>
-            <p class="works-note works-collecting-link"><a href="/collecting" class="text-link">Information on editions, purchasing and delivery</a></p>
+        <div class="works-top">
+            <div class="works-index">
+            <div class="works-header">
+                <h2>Available works</h2>
+            </div>
+            <nav class="works-subnav" aria-label="Available works">
+                <a href="#fragile">Fragile (no need to be careful) <span class="subnav-arrow" aria-hidden="true">&#8599;</span></a><a href="#portrait-of-a-she">Portrait of a she, possibly a person <span class="subnav-arrow" aria-hidden="true">&#8599;</span></a><a href="#selected-works">Selected works <span class="subnav-arrow" aria-hidden="true">&#8599;</span></a>
+            </nav>
+            </div>
+            <details class="collecting" open>
+                <summary><h3 class="series-title">Collecting the work</h3><span class="collecting-icon" aria-hidden="true"></span></summary>
+                <p class="works-note">All works are offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request. For purchasing and delivery enquiries, please use the buttons below.</p>
+                <p class="works-note works-collecting-link"><a href="/collecting" class="text-link">Information on editions, purchasing and delivery</a></p>
+            </details>
         </div>
 
         <!-- Series: Fragile (no need to be careful), Imperceptible and Triggers side by side -->
-        <div class="works-header works-series-header">
-            <h3 class="series-title">Fragile (no need to be careful)</h3>
-        </div>
-        <div class="works-grid">
+        <div class="works-group" id="fragile">
+            <div class="works-group-intro">
+                <div class="series-text">
+                    <h3 class="series-title">Fragile (no need to be careful)</h3>
+                    <p class="works-note">From justifying a certain amount of suffering because we believe it is worth it, to taking trembling steps home and collapsing once inside. As wonderful as it is that we are capable of so much, we are quick to forget that we are not unbreakable. Perhaps we forget our own fragility, or perhaps we choose to deny it.</p>
+                </div>
+            </div>
+            <div class="works-grid">
             <article class="work-card" id="imperceptible">
                 <div class="work-media">
                     <figure class="lightbox-trigger" data-full="images/jesula/Jesula_Imperceptible_web.jpg" data-wall="images/wall/jesula-toussaint-visser-imperceptible.webp" data-title="Imperceptible" tabindex="0" role="button" aria-label="View Imperceptible fullscreen">
@@ -2083,10 +2178,53 @@ document.addEventListener('DOMContentLoaded', function() {
                     </ul>
                 </div>
             </article>
+            </div>
+        </div>
+
+        <!-- Series: Portrait of a she, possibly a person (Doll) -->
+        <div class="works-group" id="portrait-of-a-she">
+            <div class="works-group-intro">
+                <div class="series-text">
+                    <h3 class="series-title">Portrait of a she, possibly a person</h3>
+                    <p class="works-note">A strange sense of invisibility, of being present but not truly seen.</p>
+                </div>
+            </div>
+            <div class="works-grid">
+            <article class="work-card is-fourth" id="doll">
+                <div class="work-media">
+                    <figure class="lightbox-trigger" data-full="images/jesula/Jesula_Doll_web.jpg" data-wall="images/wall/jesula-toussaint-visser-doll.webp" data-title="Doll" tabindex="0" role="button" aria-label="View Doll fullscreen">
+                        <picture><source type="image/webp" srcset="images/responsive/jesula-toussaint-visser-doll-480.webp 480w, images/responsive/jesula-toussaint-visser-doll-800.webp 800w, images/responsive/jesula-toussaint-visser-doll-1200.webp 1200w, images/responsive/jesula-toussaint-visser-doll-1333.webp 1333w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/jesula/Jesula_Doll_web.jpg" alt="Doll, by Jésula Toussaint Visser: a face lit softly against black, framed by braids" width="1333" height="2000" loading="lazy" decoding="async"></picture>
+                    </figure>
+                    <button type="button" class="wall-btn" aria-label="View Doll framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
+                </div>
+                <div class="work-caption">
+                    <h3 class="work-title"><a href="/works/jesula-toussaint-visser-doll">Doll</a> (2022)</h3>
+                    <p class="work-meta">Epson Cold Press Natural</p>
+                    <ul class="size-list" aria-label="Sizes and prices">
+                        <li class="size-row">
+                            <span class="size-dim">45 &times; 30 cm</span>
+                            <span class="size-edition">Edition of 10</span>
+                            <span class="size-price">&euro;1,400</span>
+                            <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Doll%2C%2045%20%C3%97%2030%20cm&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Doll%20%2845%20%C3%97%2030%20cm%29%20by%20J%C3%A9sula%20Toussaint%20Visser.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="size-enquire" data-size="45 × 30 cm">Enquire</a>
+                        </li>
+                        <li class="size-row">
+                            <span class="size-dim">90 &times; 60 cm</span>
+                            <span class="size-edition">Edition of 10</span>
+                            <span class="size-price">&euro;2,595</span>
+                            <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Doll%2C%2090%20%C3%97%2060%20cm&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Doll%20%2890%20%C3%97%2060%20cm%29%20by%20J%C3%A9sula%20Toussaint%20Visser.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="size-enquire" data-size="90 × 60 cm">Enquire</a>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+            </div>
         </div>
 
         <!-- Work years and print years TBC -->
-        <div class="works-grid works-after-series">
+        <div class="works-group" id="selected-works">
+            <div class="works-group-intro">
+                <h3 class="series-title">Selected works</h3>
+            </div>
+            <div class="works-grid">
             <article class="work-card is-lead" id="lucent-shadows">
                 <div class="work-media">
                     <figure class="lightbox-trigger" data-full="images/jesula/Jesula_Lucent_Shadows_web.jpg" data-wall="images/wall/jesula-toussaint-visser-lucent-shadows.webp" data-title="Lucent Shadows" tabindex="0" role="button" aria-label="View Lucent Shadows fullscreen">
@@ -2151,32 +2289,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </ul>
                 </div>
             </article>
-            <article class="work-card is-fourth" id="doll">
-                <div class="work-media">
-                    <figure class="lightbox-trigger" data-full="images/jesula/Jesula_Doll_web.jpg" data-wall="images/wall/jesula-toussaint-visser-doll.webp" data-title="Doll" tabindex="0" role="button" aria-label="View Doll fullscreen">
-                        <picture><source type="image/webp" srcset="images/responsive/jesula-toussaint-visser-doll-480.webp 480w, images/responsive/jesula-toussaint-visser-doll-800.webp 800w, images/responsive/jesula-toussaint-visser-doll-1200.webp 1200w, images/responsive/jesula-toussaint-visser-doll-1333.webp 1333w" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1600px) 46vw, 740px"><img src="images/jesula/Jesula_Doll_web.jpg" alt="Doll, by Jésula Toussaint Visser: a face lit softly against black, framed by braids" width="1333" height="2000" loading="lazy" decoding="async"></picture>
-                    </figure>
-                    <button type="button" class="wall-btn" aria-label="View Doll framed on a wall">View on wall <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></button>
-                </div>
-                <div class="work-caption">
-                    <h3 class="work-title"><a href="/works/jesula-toussaint-visser-doll">Doll</a> (2022)</h3>
-                    <p class="work-meta">Epson Cold Press Natural</p>
-                    <ul class="size-list" aria-label="Sizes and prices">
-                        <li class="size-row">
-                            <span class="size-dim">45 &times; 30 cm</span>
-                            <span class="size-edition">Edition of 10</span>
-                            <span class="size-price">&euro;1,400</span>
-                            <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Doll%2C%2045%20%C3%97%2030%20cm&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Doll%20%2845%20%C3%97%2030%20cm%29%20by%20J%C3%A9sula%20Toussaint%20Visser.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="size-enquire" data-size="45 × 30 cm">Enquire</a>
-                        </li>
-                        <li class="size-row">
-                            <span class="size-dim">90 &times; 60 cm</span>
-                            <span class="size-edition">Edition of 10</span>
-                            <span class="size-price">&euro;2,595</span>
-                            <a href="mailto:hello@elsewherecollective.nl?subject=Enquiry%20-%20Doll%2C%2090%20%C3%97%2060%20cm&body=Hi%2C%20I%27d%20like%20to%20enquire%20about%20Doll%20%2890%20%C3%97%2060%20cm%29%20by%20J%C3%A9sula%20Toussaint%20Visser.%0A%0APlease%20could%20you%20provide%20more%20details%20about%20availability%2C%20purchase%2C%20delivery%20and%20timings%3F%0A%0AThanks%2C" class="size-enquire" data-size="90 × 60 cm">Enquire</a>
-                        </li>
-                    </ul>
-                </div>
-            </article>
+            </div>
         </div>
     </section>
 
@@ -2849,6 +2962,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
         });
     })();
+</script>
+<script>
+/* "Collecting the work": folded away on phones, always open on desktop. */
+(function () {
+    var box = document.querySelector('.collecting');
+    if (!box) return;
+    var phone = window.matchMedia('(max-width: 700px)');
+    function sync() { box.open = !phone.matches; }
+    sync();
+    if (phone.addEventListener) phone.addEventListener('change', sync);
+    box.addEventListener('toggle', function () { if (!phone.matches && !box.open) box.open = true; });
+})();
 </script>
 </body>
 </html>
