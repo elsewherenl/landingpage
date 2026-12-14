@@ -551,6 +551,44 @@
             display: none;
         }
 
+        /* Available works (above 600px): photographs bottom-aligned, so the
+           captions of the two works start on one line. Each card spans the
+           track's two rows (image, caption) through subgrid */
+        @media (min-width: 601px) {
+            #homeWorksTrack {
+                display: grid;
+                grid-template-columns: repeat(2, fit-content(calc(50% - 0.5rem)));
+                grid-template-rows: auto auto;
+                column-gap: 1rem;
+                row-gap: 0;
+            }
+
+            #homeWorksTrack .home-card {
+                display: grid;
+                grid-row: span 2;
+                grid-template-rows: subgrid;
+                max-width: none;
+            }
+
+            #homeWorksTrack .home-card:nth-child(n+3) {
+                display: none;
+            }
+
+            #homeWorksTrack .home-card-media {
+                align-self: end;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 960px) {
+            #homeWorksTrack {
+                grid-template-columns: fit-content(100%);
+            }
+
+            #homeWorksTrack .home-card:nth-child(n+2) {
+                display: none;
+            }
+        }
+
         .home-col-head {
             margin-bottom: 1.75rem;
         }
