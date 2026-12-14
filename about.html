@@ -387,12 +387,40 @@
             padding: var(--page-top-desktop) 3rem 4rem;
         }
 
-        /* Section 1: text about 60%, photograph about 40% */
+        /* Sections 1 and 2: text about 55%, photograph about 45%. The title
+           has its own row, so the photograph's top lines up with the first
+           paragraph under it */
         .about-intro {
             display: grid;
-            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-            gap: 4rem;
+            grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+            column-gap: 4rem;
+            row-gap: 0;
             align-items: start;
+        }
+
+        .about-title {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .about-intro .text-column {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .about-intro .image-column {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        /* Our curatorial approach: the same gap above its heading as before
+           Established by Alex Martin, and the same heading style */
+        .approach-section {
+            margin-top: 0.6rem; /* plus the column's 0.6rem gap and the paragraph's 0.8rem margin: about 32px */
+        }
+
+        .text-block.approach-section h2 {
+            margin-bottom: 1.25rem;
         }
 
         /* Left Column - Text */
@@ -402,7 +430,7 @@
             gap: 0.6rem;
         }
 
-        .text-block h1 {
+        .about-title {
             font-family: 'SuisseIntl', sans-serif;
             font-size: 2.1rem;
             font-weight: 300;
@@ -417,7 +445,7 @@
         }
 
         @media (min-width: 1280px) {
-            .text-block h1 {
+            .about-title {
                 font-size: 2.2rem;
                 line-height: 1.25;
                 letter-spacing: -0.015em;
@@ -434,10 +462,10 @@
         }
 
         /* Flows on from the text above: a modest gap, and the same width as
-           the upper text column (its 3fr share of the 3fr/2fr grid, less the gap) */
+           the upper text column (its 11fr share of the 11fr/9fr grid, less the gap) */
         .founder-section {
             margin-top: 1.2rem; /* plus the last paragraph's 0.8rem margin: about 32px */
-            max-width: calc((100% - 4rem) * 0.6);
+            max-width: calc((100% - 4rem) * 0.55);
         }
 
         .founder-section h2 {
@@ -572,13 +600,13 @@
         }
 
         /* Right Column - Images */
-        /* The photograph starts lower than the heading, roughly level with
-           the third paragraph, and scrolls with the page at full size */
+        /* The photograph starts level with the first paragraph under the
+           title and scrolls with the page at full size */
         .image-column {
             display: flex;
             flex-direction: column;
             gap: 2rem;
-            margin-top: 12rem;
+            margin-top: 0.3rem; /* the first line's half-leading, so the top meets the text's cap height */
             /* Takes no height in the layout, so the photograph can hang down
                beside the founder text (left 60%) without pushing it lower */
             height: 0;
@@ -775,7 +803,13 @@
 
     .about-intro {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 0;
+    }
+
+    .about-intro .image-column {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 2.2rem; /* plus the last paragraph's 0.8rem: the old 3rem */
     }
 
     .founder-section {
@@ -783,7 +817,7 @@
         max-width: none;
     }
 
-    .text-block h1 {
+    .about-title {
         font-size: 2rem;
         margin-top: 0; /* Remove any extra margin */
         text-align: left;
@@ -941,23 +975,28 @@
             <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
             <nav id="siteNav" aria-label="Main">
                 <ul class="nav-menu">
-                    <li><a href="/about">About</a></li>
                     <li><a href="/artists">Artists &amp; Works</a></li>
                     <li><a href="/spotlight">Spotlights</a></li>
                     <li><a href="/art-sourcing">Art Sourcing</a></li>
+                    <li><a href="/about">About</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="about-container">
-        <!-- Section 1: About elsewhere. Text about 60%, photograph about 40% -->
+        <!-- Sections 1 and 2: what elsewhere is, then the curatorial approach.
+             Text about 55%, photograph about 45%, level with the opening paragraphs -->
         <div class="about-intro">
+            <h1 class="about-title">A nomadic gallery for contemporary photography.</h1>
             <div class="text-column">
                 <section class="text-block">
-                    <h1>A nomadic gallery for contemporary photography.</h1>
                     <p class="subtitle">Based in Amsterdam, elsewhere presents emerging photographers alongside selected established artists, online and through exhibitions, collaborations and temporary spaces.</p>
                     <p class="subtitle">Through thoughtful curation and limited-edition releases, we make fine-art photography easier to discover, experience and own. We also offer <a href="/art-sourcing" class="text-link">art sourcing and advisory services</a> for private collectors and interior designers.</p>
+                </section>
+
+                <section class="text-block approach-section">
+                    <h2>Our curatorial approach</h2>
                     <p class="subtitle">In a world of endless images, where algorithms can make everything feel increasingly similar and disposable, we believe in thoughtful selection, meaningful context and work that stays with us. As synthetic images become more prevalent, we are drawn to photography as a human and physical act, from observation to making to experiencing.</p>
                     <p class="subtitle">We share work that explores how we live, the human condition and our place in the world.</p>
                     <p class="subtitle">Our curation centres on three recurring themes:</p>
@@ -975,7 +1014,7 @@
                             <span class="theme-description">Landscape, the environment and our place within it.</span>
                         </li>
                     </ul>
-                    <p class="subtitle">Beyond these themes, we appreciate work with a sense of atmosphere, work that raises questions and invites contemplation rather than certainty. We are also interested in how artists explore the possibilities of photography as a medium, through experimentation with processes, materials and form.</p>
+                    <p class="subtitle">Beyond these themes, we are drawn to work with a sense of atmosphere that raises questions and invites contemplation rather than certainty. We are also interested in how artists explore the possibilities of photography as a medium, experimenting with processes, materials and form.</p>
                 </section>
             </div>
 
@@ -988,7 +1027,7 @@
             </div>
         </div>
 
-        <!-- Section 2: Established by Alex Martin, wider than the text column above -->
+        <!-- Section 3: Established by Alex Martin, the same width as the text column above -->
         <section class="founder-section">
             <h2>Established by Alex Martin</h2>
 
