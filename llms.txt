@@ -17,8 +17,8 @@ The gallery is particularly interested in photography exploring people, place, i
 Its curatorial programme centres on three recurring themes:
 
 - Cultural Exchange — photography exploring people, place, culture and ways of life.
-- The Inner Life — photography exploring identity, memory, emotion, selfhood and the human condition.
-- The Natural World — landscape and environmental photography exploring nature, place and humanity's relationship with the natural world.
+- Inner Life — photography exploring identity, memory, emotion, selfhood and the human condition.
+- Natural World — landscape and environmental photography exploring nature, place and humanity's relationship with the natural world.
 
 ## Collecting photography
 
@@ -55,11 +55,11 @@ mailto:hello@elsewherecollective.nl
 
 Photography exploring people, place, culture and ways of life, including contemporary documentary photography.
 
-### The Inner Life
+### Inner Life
 
 Photography exploring identity, memory, emotion, selfhood and the human condition, including portraiture and self-portraiture.
 
-### The Natural World
+### Natural World
 
 Contemporary landscape and environmental photography exploring nature, place and humanity's relationship with the natural world.
 

@@ -259,9 +259,10 @@ function seriesImages(post) {
 
 // Homepage Spotlights column: one card per post (image, then title and artist).
 // The card is a grid-item with data-index so index.html's lightbox opens it;
-// the image keeps its own shape (never cropped). The first two are the ones
-// visible on desktop, so they load eagerly. Keep in step with the works cards
-// index.html renders from #homeWorksData (same .home-card markup).
+// the image keeps its own shape (never cropped). These are the no-JS fallback:
+// index.html's inline script renders its own pick of four with the same markup
+// (keep the two in step), and with the works cards it renders from
+// #homeWorksData (same .home-card markup).
 function renderHomeSpotlightsHtml(posts, dimensions) {
     return posts.map((post, i) => {
         const dims = dimensions[i];
@@ -272,7 +273,7 @@ function renderHomeSpotlightsHtml(posts, dimensions) {
                 <article class="home-card grid-item" data-index="${i}"${seriesAttr(post)} tabindex="0" role="button" aria-label="${escapeHtml(`View ${title} by ${post.artist || ''}`)}">
                     <div class="home-card-media">
                         <span class="home-card-frame">
-                            <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}"${srcset ? ` srcset="${escapeHtml(srcset)}" sizes="(max-width: 600px) 78vw, (max-width: 960px) 45vw, (max-width: 1600px) 22vw, 360px"` : ''} alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">${count > 1 ? `
+                            <img src="${escapeHtml(optimizedUrl(post.cloudinary_cropped_url, 800) || post.image_url)}"${srcset ? ` srcset="${escapeHtml(srcset)}" sizes="(max-width: 600px) 78vw, (max-width: 960px) 45vw, (max-width: 1600px) 22vw, 360px"` : ''} alt="${escapeHtml(altText(post))}" width="${dims.width}" height="${dims.height}" loading="lazy" decoding="async">${count > 1 ? `
                             <span class="home-card-count" aria-hidden="true">1 / ${count}</span>` : ''}
                         </span>
                     </div>
@@ -1138,22 +1139,26 @@ async function main() {
         rotateRatiosByPost.set(post, await Promise.all(seriesImages(post).map(fetchAspectRatio)));
     }));
 
-    // index.html: the homepage Spotlights column — the HOME_SPOTLIGHT_COUNT newest
-    // posts with a non-empty caption (the feed is oldest-first, so the last ones),
-    // newest first. Desktop shows the first two; phones swipe through all four.
-    // #gridData is derived from this same array, so the client's lightbox stays in
-    // sync with what's rendered. No date seed: the page only changes when the feed does.
+    // index.html: the homepage Spotlights column. #gridData holds every post with
+    // a non-empty caption, newest first, and an inline script in index.html picks
+    // four on each page load (one of the HOME_SPOTLIGHT_FRESH newest first, then
+    // three others at random) and renders them in place of the cards here. The
+    // pre-rendered cards are the HOME_SPOTLIGHT_COUNT newest: the no-JS and
+    // crawler fallback. They load lazily, since with JS they are replaced before
+    // first paint. Desktop shows the first two; phones swipe through all four.
     const HOME_SPOTLIGHT_COUNT = 4;
     const indexPath = path.join(ROOT, 'index.html');
     let indexHtml = fs.readFileSync(indexPath, 'utf8');
     const captionedPosts = allPosts.filter(p => p.caption && p.caption.trim() !== '');
-    const homePosts = captionedPosts.slice(-HOME_SPOTLIGHT_COUNT).reverse();
+    const homePool = captionedPosts.slice().reverse();
+    const homePosts = homePool.slice(0, HOME_SPOTLIGHT_COUNT);
     const homeDimensions = homePosts.map(post => dimensionsForRatio(ratioOf(post), 800));
 
     indexHtml = replaceBlock(indexHtml, 'GRID', renderHomeSpotlightsHtml(homePosts, homeDimensions));
 
-    const gridData = homePosts.map((post, i) => {
-        const dims = homeDimensions[i];
+    const gridData = homePool.map(post => {
+        const dims = dimensionsForRatio(ratioOf(post), 800);
+        const ratios = rotateRatiosByPost.get(post);
         return {
             title: post.title || '',
             artist: post.artist || '',
@@ -1165,7 +1170,9 @@ async function main() {
             // Represented artists: the lightbox links to their page, as on Spotlights
             ...(post.artist_page ? { artist_page: post.artist_page } : {}),
             // Further images of a series: the lightbox pages through them, as on Spotlights
-            ...(seriesImages(post).length > 1 ? { series: post.series } : {})
+            ...(seriesImages(post).length > 1 ? { series: post.series } : {}),
+            // "rotate" posts: the card renders data-rotate, as seriesAttr() does
+            ...(post.rotate && ratios && seriesImages(post).length > 1 ? { rotate_ratios: ratios.map(r => Number(r.toFixed(4))) } : {})
         };
     });
     indexHtml = replaceJsonScript(indexHtml, 'gridData', gridData);
