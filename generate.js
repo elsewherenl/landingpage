@@ -847,6 +847,29 @@ function updateSitemap(workPageFileByUrl = {}) {
 // Alex Martin", the contact email), the Instagram profile, Amsterdam, and the
 // registration the footer states (legal name elsewhere art, KvK, VAT).
 const ORG_ID = `${SITE}/#organization`;
+// The published right of withdrawal (terms.html #withdrawal, sections 6 and 7;
+// summarised on collecting.html under Returns). Keep in step with that text:
+// consumers buying remotely have 14 days from receipt to withdraw, the buyer
+// pays the direct cost of returning, and elsewhere covers return costs for a
+// work damaged or defective before delivery. The terms name no countries, so
+// Google's required applicableCountry is replaced by merchantReturnLink (its
+// "Option B"), and no refund type is given. It sits on the Organization only,
+// as the standard policy for every work (Google doesn't document Offers
+// pointing to it by @id).
+const RETURN_POLICY_ID = `${SITE}/terms#withdrawal`;
+const RETURN_POLICY = {
+    '@type': 'MerchantReturnPolicy',
+    '@id': RETURN_POLICY_ID,
+    merchantReturnLink: RETURN_POLICY_ID,
+    description: 'Consumers purchasing artworks remotely may withdraw within 14 days of receiving the artwork, without giving a reason, and return it within a further 14 days. The customer pays the direct cost of returning the artwork, except where it was damaged or defective before delivery.',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 14,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnPolicyCountry: 'NL',
+    customerRemorseReturnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+    itemDefectReturnFees: 'https://schema.org/FreeReturn'
+};
+
 const ORGANIZATION = {
     '@type': 'Organization',
     '@id': ORG_ID,
@@ -873,7 +896,8 @@ const ORGANIZATION = {
         'Limited-edition photographic prints',
         'Art sourcing and advisory'
     ],
-    sameAs: ['https://www.instagram.com/elsewhere___collective']
+    sameAs: ['https://www.instagram.com/elsewhere___collective'],
+    hasMerchantReturnPolicy: RETURN_POLICY
 };
 
 // Every public page: the canonical URL and its file (also the sitemap's list)
@@ -989,9 +1013,137 @@ function formatSizeLine(s) {
     return [s.dimensions, s.edition, formatPrice(s.price)].filter(Boolean).join(', ');
 }
 
+// Replaces the "## heading" section of txt (up to the next "## "), or inserts
+// it before the "## before" section when it isn't there yet.
+function replaceLlmsSection(txt, heading, section, before) {
+    const start = txt.indexOf(`\n${heading}\n`);
+    if (start !== -1) {
+        const next = txt.indexOf('\n## ', start + 1);
+        return txt.slice(0, start + 1) + section + (next === -1 ? '\n' : txt.slice(next));
+    }
+    const at = txt.indexOf(`\n${before}\n`);
+    return at === -1 ? `${txt.trimEnd()}\n\n${section}` : txt.slice(0, at + 1) + section + txt.slice(at);
+}
+
+// The printing process, only as a card's own medium states it ("Hand-printed
+// silver gelatin print · ..." or "Archival pigment print · ..."); a medium that
+// names only the paper gives none, so the work isn't listed by process.
+function printProcess(work) {
+    const m = work.medium || '';
+    if (/silver gelatin/i.test(m)) return 'Hand-printed silver gelatin prints';
+    if (/archival pigment/i.test(m)) return 'Archival pigment prints';
+    return null;
+}
+
+// Size bands by a print's longest side; sizes without dimensions are left out
+const SIZE_BANDS = [
+    { name: 'Small (longest side up to 40 cm)', test: cm => cm <= 40 },
+    { name: 'Medium (longest side 41 to 80 cm)', test: cm => cm > 40 && cm <= 80 },
+    { name: 'Large (longest side over 80 cm)', test: cm => cm > 80 }
+];
+const PRICE_BANDS = [
+    { name: 'Under €500', test: p => p < 500 },
+    { name: '€500 to €999', test: p => p >= 500 && p < 1000 },
+    { name: '€1,000 to €1,999', test: p => p >= 1000 && p < 2000 },
+    { name: '€2,000 and over', test: p => p >= 2000 }
+];
+
+// "## Collecting photography": the published buying facts (collecting.html and
+// terms.html: keep in step), with the range of prices and works on sale taken
+// from works.json. "## Find a work": every work on sale indexed by price, size,
+// process and subject. Subjects come from each work's "subjects" in works.json,
+// describing what the individual work shows (its alt text or description),
+// never the artist's wider practice.
+function buildCollectingSection(data, onSale) {
+    const prices = onSale.flatMap(w => w.sizes.map(s => s.price)).filter(p => p > 0);
+    const artistCount = new Set(onSale.map(w => w.artist)).size;
+    return [
+        '## Collecting photography', '',
+        `elsewhere sells limited-edition photographs by the ${artistCount} artists it represents: ${onSale.length} works on sale, priced from ${formatPrice(Math.min(...prices))} to ${formatPrice(Math.max(...prices))} depending on the work and print size. Every work has its own page with images, sizes, editions and prices, listed below under "Available works".`, '',
+        '- How to buy: enquire through the artwork page or by email. elsewhere confirms availability and answers any questions, then sends an invoice; payment is by bank transfer.',
+        '- Prices: all prices are in euros. Delivery and any framing costs are confirmed before purchase.',
+        '- Editions and authenticity: every work is a limited edition, with the edition size given for each print size, and comes with a certificate of authenticity.',
+        '- Framing: can be arranged on request, with advice on options for the work and its setting. Framing options and costs are confirmed before purchase.',
+        '- Delivery: typically within 10 days of receipt of payment, depending on the artwork, production, framing and destination. International delivery is available on request.',
+        '- Returns: consumers buying remotely can withdraw within 14 days of receiving the artwork, without giving a reason, and return it within a further 14 days. The buyer pays the direct cost of returning it, except where it was damaged or defective before delivery.',
+        '- Viewing: works can be seen in person on request.',
+        '- Advice: elsewhere helps with choosing a size, framing, and how a work might sit within a space.', '',
+        '- [Collecting](https://elsewherecollective.nl/collecting): How purchasing, editions, framing, delivery and returns work.',
+        '- [Terms of Sale](https://elsewherecollective.nl/terms): Full terms, including the right of withdrawal.',
+        '- [Artists & Works](https://elsewherecollective.nl/artists): The represented artists and their available works.', '',
+        'Enquiries:', '',
+        'mailto:hello@elsewherecollective.nl', ''
+    ].join('\n');
+}
+
+function buildFindSection(data, onSale) {
+    const label = w => `[${w.title}](${workUrl(w)}) by ${data.artists[w.artist].name}`;
+    const groups = (bands, entriesOf) => {
+        const out = [];
+        for (const band of bands) {
+            const items = onSale.map(w => [w, entriesOf(w).filter(e => band.test(e.key))]).filter(([, es]) => es.length)
+                .sort((a, b) => Math.min(...a[1].map(e => e.price)) - Math.min(...b[1].map(e => e.price)));
+            if (!items.length) continue;
+            out.push(`### ${band.name}`, '');
+            for (const [w, es] of items) out.push(`- ${label(w)}: ${es.map(e => e.text).join('; ')}`);
+            out.push('');
+        }
+        return out;
+    };
+    const sizeText = s => [s.dimensions, formatPrice(s.price)].filter(Boolean).join(', ');
+    const lines = ['## Find a work', '',
+        'Works on sale, grouped by price, print size, process and subject. A work offered in several sizes appears under each price and size that applies. Full details are on each work page and under "Available works" below.', '',
+        '### By price', ''];
+    lines.push(...groups(PRICE_BANDS, w => w.sizes.map(s => ({ key: s.price, price: s.price, text: s.dimensions ? `${formatPrice(s.price)} (${s.dimensions})` : formatPrice(s.price) }))).map(l => l.replace(/^### /, '#### ')));
+    lines.push('### By print size', '');
+    lines.push(...groups(SIZE_BANDS, w => w.sizes.filter(s => s.height_cm && s.width_cm).map(s => ({ key: Math.max(s.height_cm, s.width_cm), price: s.price, text: sizeText(s) }))).map(l => l.replace(/^### /, '#### ')));
+    const unsized = onSale.filter(w => w.sizes.some(s => !s.dimensions));
+    if (unsized.length) lines.push(`Sizing available on request: ${unsized.map(label).join(', ')}.`, '');
+    lines.push('### By process', '');
+    const processes = [...new Set(onSale.map(printProcess).filter(Boolean))];
+    for (const p of processes) {
+        lines.push(`#### ${p}`, '');
+        for (const w of onSale.filter(x => printProcess(x) === p)) lines.push(`- ${label(w)}: ${w.medium}`);
+        lines.push('');
+    }
+    const otherPaper = onSale.filter(w => !printProcess(w));
+    if (otherPaper.length) {
+        lines.push('#### Other prints (paper as given on the work page)', '');
+        for (const w of otherPaper) lines.push(`- ${label(w)}: ${w.medium}`);
+        lines.push('');
+    }
+    lines.push('### By subject', '');
+    const subjects = [...new Set(onSale.flatMap(w => w.subjects || []))].sort((x, y) => x.localeCompare(y));
+    for (const subj of subjects) {
+        lines.push(`#### ${subj}`, '');
+        for (const w of onSale.filter(x => (x.subjects || []).includes(subj))) lines.push(`- ${label(w)}`);
+        lines.push('');
+    }
+    return lines.join('\n');
+}
+
+// "## Artists and available works": every artist with a work on sale, in the
+// order of artists.html's grid, with their "summary" from works.json
+function buildArtistsSection(data, onSale) {
+    const html = fs.readFileSync(path.join(ROOT, 'artists.html'), 'utf8');
+    const order = [...html.matchAll(/class="artist-tile[\s\S]*?href="([^"]+)"/g)].map(m => m[1]);
+    const rank = a => (order.indexOf(a.page) + 1) || Infinity;
+    const keys = Object.keys(data.artists).filter(k => onSale.some(w => w.artist === k))
+        .sort((a, b) => rank(data.artists[a]) - rank(data.artists[b]));
+    const lines = ['## Artists and available works', ''];
+    for (const k of keys) {
+        const a = data.artists[k];
+        if (!a.summary) console.log(`  ! works.json: ${a.name} has no "summary" for llms.txt`);
+        lines.push(`- [${a.name}](${SITE}${a.page})${a.summary ? `: ${a.summary}` : ''}`);
+    }
+    lines.push('');
+    return lines.join('\n');
+}
+
 function writeLlmsTxt() {
     const llmsPath = path.join(ROOT, 'llms.txt');
     const data = readWorks();
+    const onSale = data.works.filter(w => !w.availability || w.availability === 'InStock');
     const lines = ['## Available works', '',
         'Every work below has its own page with images, full details and an enquiry form. Prices are in euros. Enquiries: mailto:hello@elsewherecollective.nl', ''];
     for (const [key, artist] of Object.entries(data.artists)) {
@@ -1006,15 +1158,12 @@ function writeLlmsTxt() {
         }
         lines.push('', artist.collecting_note || DEFAULT_COLLECTING_NOTE, '');
     }
-    const section = lines.join('\n');
     let txt = fs.readFileSync(llmsPath, 'utf8');
-    const start = txt.indexOf('## Available works');
-    if (start !== -1) {
-        const next = txt.indexOf('\n## ', start + 1);
-        txt = txt.slice(0, start) + section + (next === -1 ? '\n' : txt.slice(next + 1));
-    } else {
-        const at = txt.indexOf('## Location');
-        txt = at === -1 ? `${txt.trimEnd()}\n\n${section}` : txt.slice(0, at) + section + '\n' + txt.slice(at);
+    txt = replaceLlmsSection(txt, '## Available works', lines.join('\n'), '## Location');
+    if (onSale.length) {
+        txt = replaceLlmsSection(txt, '## Collecting photography', buildCollectingSection(data, onSale), '## Art sourcing and advisory');
+        txt = replaceLlmsSection(txt, '## Find a work', buildFindSection(data, onSale), '## Available works');
+        txt = replaceLlmsSection(txt, '## Artists and available works', buildArtistsSection(data, onSale), '## Find a work');
     }
     if (writeIfChanged(llmsPath, txt)) console.log('  updated llms.txt');
 }

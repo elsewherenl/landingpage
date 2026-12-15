@@ -1,11 +1,12 @@
 {
-    "_about": "Single source of truth for works on sale (not Spotlights, which is instagram-feed.json). generate.js writes one page per work to works/<slug>.html and adds it to sitemap.xml. A slug is permanent once published: never rename it; mark a sold work SoldOut instead of removing it. Keep in step with the artist page cards until those are generated too.",
+    "_about": "Single source of truth for works on sale (not Spotlights, which is instagram-feed.json). generate.js writes one page per work to works/<slug>.html and adds it to sitemap.xml. A slug is permanent once published: never rename it; mark a sold work SoldOut instead of removing it. Keep in step with the artist page cards until those are generated too. \"subjects\" describe what the individual work shows (from its alt text or description), never the artist's wider practice; they feed llms.txt's \"Find a work\" index. An artist's \"summary\" is their line in llms.txt's \"Artists and available works\".",
     "artists": {
         "andrea": {
             "name": "Andrea Rosselli",
             "page": "/andrea",
             "collecting_note": "Andrea’s photographs are hand-printed, offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request.",
-            "nationality": "Italy"
+            "nationality": "Italy",
+            "summary": "Italian analogue photographer. Hand-printed silver gelatin prints in limited editions."
         },
         "mitsutaka": {
             "name": "Mitsutaka Tsuryu",
@@ -14,7 +15,8 @@
             "awards": [
                 "Gold Award, European Photography Awards",
                 "Honourable mention, Prix de la Photographie Paris"
-            ]
+            ],
+            "summary": "Fine art and street photography exploring presence and absence in urban spaces. Hahnemühle FineArt Baryta prints in limited editions."
         },
         "nad": {
             "name": "Nad E Ali",
@@ -22,21 +24,25 @@
             "awards": [
                 "Prince Claus Seed Award",
                 "Foam Talent 2026"
-            ]
+            ],
+            "summary": "Artist from Lahore and Foam Talent 2026. Limited-edition prints from Horse / Men, on the Zuljanah processions of Lahore."
         },
         "aleksey": {
             "name": "Aleksey Kondratyev",
-            "page": "/aleksey"
+            "page": "/aleksey",
+            "summary": "Los Angeles-based documentary photographer. Limited-edition prints from Ice Fishers, on Kazakh fishers of the Ishim River."
         },
         "jesula": {
             "name": "Jésula Toussaint Visser",
-            "page": "/jesula"
+            "page": "/jesula",
+            "summary": "Groningen-based photographer whose self-portraits explore identity as something unfinished. Limited-edition prints."
         },
         "elias": {
             "name": "Elias Kepplinger",
             "page": "/elias",
             "collecting_note": "Elias’s photographs are offered in limited editions, as hand-printed silver gelatin or archival pigment prints, and accompanied by a certificate of authenticity. Professional framing is available on request.",
-            "nationality": "Austria"
+            "nationality": "Austria",
+            "summary": "Austrian analogue photographer in Amsterdam. Hand-printed silver gelatin landscapes of the changing Alps, including The Moving Mountain, in limited editions."
         }
     },
     "works": [
@@ -79,7 +85,10 @@
                 "height": 1024
             },
             "alt": "Matera, by Andrea Rosselli: the stone houses of Matera in a dense, layered black and white view",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Architecture"
+            ]
         },
         {
             "slug": "andrea-rosselli-di-passaggio",
@@ -120,7 +129,10 @@
                 "height": 2000
             },
             "alt": "Di passaggio, by Andrea Rosselli: blurred figures walking a small dog in soft, pale light",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures"
+            ]
         },
         {
             "slug": "andrea-rosselli-basilica-di-galliano",
@@ -161,7 +173,12 @@
                 "height": 2000
             },
             "alt": "Basilica di Galliano, Cantù, by Andrea Rosselli: figures crossing a snow-covered slope below cypress trees and the basilica",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Architecture",
+                "People and figures",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "andrea-rosselli-ballerina",
@@ -202,7 +219,11 @@
                 "height": 2000
             },
             "alt": "Ballerina, by Andrea Rosselli: a dancer in a white dress, blurred in motion against black",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures",
+                "Dance and movement"
+            ]
         },
         {
             "slug": "mitsutaka-tsuryu-unoccupied",
@@ -243,7 +264,11 @@
                 "height": 2000
             },
             "alt": "Unoccupied, by Mitsutaka Tsuryu: an empty car park at night, lit in pools of light",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Urban and street",
+                "Night"
+            ]
         },
         {
             "slug": "mitsutaka-tsuryu-behind-the-veil",
@@ -283,7 +308,10 @@
                 "height": 2000
             },
             "alt": "Behind the Veil, by Mitsutaka Tsuryu: daylight through sheer curtains drawn across a window",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Interiors"
+            ]
         },
         {
             "slug": "mitsutaka-tsuryu-in-transit",
@@ -324,7 +352,11 @@
                 "height": 2000
             },
             "alt": "In Transit, by Mitsutaka Tsuryu: commuters blurred in motion on a train platform",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Urban and street",
+                "People and figures"
+            ]
         },
         {
             "slug": "nad-e-ali-the-unveiling-of-sardar-badshah",
@@ -375,7 +407,11 @@
                 "height": 2000
             },
             "alt": "The Unveiling of Sardar Badshah, by Nad E Ali: a crowd of mourners blurred in motion beneath strung lights, from Horse / Men",
-            "description": "Sardar Badshah, a revered Zuljanah of Lahore, is ceremonially unveiled following preparations for Muharram. The moment brings the community together in an expression of devotion and collective remembrance."
+            "description": "Sardar Badshah, a revered Zuljanah of Lahore, is ceremonially unveiled following preparations for Muharram. The moment brings the community together in an expression of devotion and collective remembrance.",
+            "subjects": [
+                "Ritual and devotion",
+                "People and figures"
+            ]
         },
         {
             "slug": "nad-e-ali-moving-through-remembrance",
@@ -426,7 +462,11 @@
                 "height": 2000
             },
             "alt": "Moving through Remembrance, by Nad E Ali: overlapping exposures of a crowd seen from above, from Horse / Men",
-            "description": "A vivid, close-up perspective from within the procession, capturing the intimacy and immersive atmosphere of collective remembrance as it unfolds."
+            "description": "A vivid, close-up perspective from within the procession, capturing the intimacy and immersive atmosphere of collective remembrance as it unfolds.",
+            "subjects": [
+                "Ritual and devotion",
+                "People and figures"
+            ]
         },
         {
             "slug": "nad-e-ali-apples-of-hope",
@@ -477,7 +517,10 @@
                 "height": 2000
             },
             "alt": "Apples of Hope: Mannat for Ali Asghar (AS), by Nad E Ali: cupped hands holding three red apples against a dark background",
-            "description": "During Muharram, women take apples from the symbolic cradle of Ali Asghar (AS), the infant son of Imam Husayn (AS), offering prayers for fertility and the well-being of their children. An intimate ritual bringing together faith, motherhood, and hope."
+            "description": "During Muharram, women take apples from the symbolic cradle of Ali Asghar (AS), the infant son of Imam Husayn (AS), offering prayers for fertility and the well-being of their children. An intimate ritual bringing together faith, motherhood, and hope.",
+            "subjects": [
+                "Ritual and devotion"
+            ]
         },
         {
             "slug": "aleksey-kondratyev-untitled-04",
@@ -534,7 +577,11 @@
                 "height": 1860
             },
             "alt": "Untitled 04, by Aleksey Kondratyev: three ice fishers sheltering under plastic sheeting, small on a white frozen river in fog, from Ice Fishers",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "aleksey-kondratyev-untitled-15",
@@ -591,7 +638,11 @@
                 "height": 1860
             },
             "alt": "Untitled 15, by Aleksey Kondratyev: two ice fishers sheltering under clear plastic sheeting on a snow-covered river, a wooden stick upright beside them, from Ice Fishers",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "aleksey-kondratyev-untitled-20",
@@ -648,7 +699,11 @@
                 "height": 1860
             },
             "alt": "Untitled 20, by Aleksey Kondratyev: an ice fisher sheltering under clear plastic sheeting on a snow-covered river, from Ice Fishers",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "jesula-toussaint-visser-imperceptible",
@@ -695,7 +750,10 @@
                 "height": 2000
             },
             "alt": "Imperceptible, by Jésula Toussaint Visser: a face veiled behind a curved, finely ribbed translucent sheet, in blue-violet",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Portraits"
+            ]
         },
         {
             "slug": "jesula-toussaint-visser-triggers",
@@ -742,7 +800,10 @@
                 "height": 2000
             },
             "alt": "Triggers, by Jésula Toussaint Visser: a figure under bubbled plastic, one hand over the face",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures"
+            ]
         },
         {
             "slug": "jesula-toussaint-visser-lucent-shadows",
@@ -797,7 +858,10 @@
                 "height": 2000
             },
             "alt": "Lucent Shadows, by Jésula Toussaint Visser: a figure in profile, hair blurred with movement, against deep orange",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures"
+            ]
         },
         {
             "slug": "jesula-toussaint-visser-thought-bubble",
@@ -853,7 +917,10 @@
                 "height": 2000
             },
             "alt": "Thought Bubble, by Jésula Toussaint Visser: a blurred figure in a dark polo neck, the face hidden behind a pale glowing shape",
-            "description": null
+            "description": null,
+            "subjects": [
+                "People and figures"
+            ]
         },
         {
             "slug": "jesula-toussaint-visser-doll",
@@ -901,7 +968,10 @@
                 "height": 2000
             },
             "alt": "Doll, by Jésula Toussaint Visser: a face lit softly against black, framed by braids",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Portraits"
+            ]
         },
         {
             "slug": "elias-kepplinger-view-of-krippenstein",
@@ -937,7 +1007,11 @@
                 ]
             },
             "alt": "View of Krippenstein (Spring 2026), by Elias Kepplinger: a snow-patched rocky plateau below a steep limestone cliff, with mountain ridges fading into haze",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "elias-kepplinger-hoher-dachstein-northwest",
@@ -978,7 +1052,11 @@
                 "height": 1500
             },
             "alt": "Hoher Dachstein, Northwest (Winter 2025), by Elias Kepplinger: a jagged, snow-dusted rock ridge rising from a white slope against a pale sky",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "elias-kepplinger-dachstein-north",
@@ -1019,7 +1097,11 @@
                 "height": 1428
             },
             "alt": "Dachstein, North (Winter 2025), by Elias Kepplinger: a long, snow-streaked rocky ridge rising from a white snowfield against a pale sky",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "elias-kepplinger-view-of-gamsfeld",
@@ -1056,7 +1138,11 @@
                 ]
             },
             "alt": "View of Gamsfeld (Summer Dusk 2026), by Elias Kepplinger: a tall pine silhouetted against a pale sky, rocky ground and dark trees in front of distant mountain ridges",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Trees and forests"
+            ]
         },
         {
             "slug": "elias-kepplinger-hohes-kreuz",
@@ -1092,7 +1178,11 @@
                 ]
             },
             "alt": "Hohes Kreuz (Spring 2026), by Elias Kepplinger: a sheer dark rock face rising above a glacier's crevassed, snow-covered slope",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "elias-kepplinger-icefall-hoher-gjaidstein",
@@ -1128,7 +1218,11 @@
                 ]
             },
             "alt": "Icefall with a View of Hoher Gjaidstein (Summer 2026), by Elias Kepplinger: a dark opening beneath a sunlit, gravel-strewn overhang of glacier ice, with a layered limestone peak behind",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "elias-kepplinger-val-fex",
@@ -1165,7 +1259,11 @@
                 ]
             },
             "alt": "Val Fex (Spring 2024), by Elias Kepplinger: a steep mountainside streaked diagonally with bands of snow and dark rock",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "elias-kepplinger-upper-gosau-lake",
@@ -1201,7 +1299,12 @@
                 ]
             },
             "alt": "Upper Gosau Lake (Autumn 2025), by Elias Kepplinger: fresh snow on jagged limestone peaks rising into cloud above a dark, forested valley",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice",
+                "Trees and forests"
+            ]
         },
         {
             "slug": "elias-kepplinger-julier-pass",
@@ -1243,7 +1346,11 @@
                 "height": 2000
             },
             "alt": "Julier Pass (Spring 2024), by Elias Kepplinger: electricity pylons and power lines crossing a snow-covered mountain slope in fog",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Snow and ice"
+            ]
         },
         {
             "slug": "elias-kepplinger-kleines-solktal",
@@ -1303,7 +1410,12 @@
                 ]
             },
             "alt": "Kleines Sölktal (Summer 2025), by Elias Kepplinger: a waterfall running down a forested mountainside",
-            "description": null
+            "description": null,
+            "subjects": [
+                "Mountains",
+                "Water",
+                "Trees and forests"
+            ]
         }
     ],
     "_about_artists": "artists: optional nationality (country) and awards are added to the artist's Person JSON-LD on their own page by generate.js; use only what the page's text states."
