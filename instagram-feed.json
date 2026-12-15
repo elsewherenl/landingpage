@@ -870,6 +870,21 @@
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797357736/ASCHOLZ4_dmadhm.jpg",
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797357735/ASCHOLZ5_kszwfg.jpg"
       ]
+    },
+    {
+      "id": "58",
+      "cloudinary_cropped_url": "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797358119/Anna_N_1_k6rohg.jpg",
+      "title": "Oasis",
+      "artist": "Anna Niskanen",
+      "artist_handle": "https://www.instagram.com/annaniskanen/",
+      "caption": "In Oasis, Anna Niskanen creates cyanotypes from photographs taken at Terme di San Filippo, Italy, toning them with locally sourced mimosa and eucalyptus. Not so much records as traces of a remembered place.",
+      "permalink": "https://www.instagram.com/p/DdVxtygDmGC/?img_index=1",
+      "timestamp": "15/12/2026",
+      "theme": "Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797358118/Anna_N_2_rd2ffl.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797358117/Anna_N_3_y8giyj.jpg"
+      ]
     }
   ]
 }
