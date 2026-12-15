@@ -853,6 +853,23 @@
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930389/Guilhem_5_vtjekm.jpg",
         "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1796930390/Guilhem_6_jnyynm.jpg"
       ]
+    },
+    {
+      "id": "57",
+      "cloudinary_cropped_url": "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797357736/ASCHOLZ1_fpu97z.jpg",
+      "title": "But They Were Always Here",
+      "artist": "Aindreas Scholz",
+      "artist_handle": "https://www.instagram.com/aindreasscholz/",
+      "caption": "In Svalbard, Aindreas invited the Arctic landscape to play a part in making its own image. Bringing light-sensitive surfaces into direct contact with glacial meltwater, polluted seawater, soil and mineral deposits, he created images that shift between the microscopic and the geographical.\n\nMaterially entangled with the very landscape he is documenting, Aindreas asks, “At what point does photographing a world in environmental crisis become another way of taking from it?”",
+      "permalink": "https://www.instagram.com/p/Dg7-WScCF8i/?img_index=1",
+      "timestamp": "14/12/2026",
+      "theme": "Natural Worlds",
+      "series": [
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797357736/ASCHOLZ2_n13xye.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797357735/ASCHOLZ3_stfw6e.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797357736/ASCHOLZ4_dmadhm.jpg",
+        "https://res.cloudinary.com/dt8k6zzy8/image/upload/v1797357735/ASCHOLZ5_kszwfg.jpg"
+      ]
     }
   ]
 }
