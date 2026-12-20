@@ -1,0 +1,159 @@
+/* Available works: Gallery / Grid view (works-view.js).
+   Gallery is each artist page's own layout, untouched. Grid is a compact
+   contact sheet: every work fitted whole into the same square, centred
+   across it and resting on its bottom edge, with three left-aligned lines beneath (title, price, "Sizes & editions +" or
+   "Details & edition +"), which open the work's sizes (one at a time). Selectors start at #works so they outrank
+   the pages' own rules for the works grid. */
+
+/* The toggle sits just above the photographs, on the right */
+.works-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: -0.5rem 0 1rem;
+}
+.view-toggle {
+    display: flex;
+    gap: 1rem;
+    margin-right: -0.25rem; /* the button's padding: the icon ends on the grid's right edge */
+}
+.view-btn {
+    background: none;
+    border: 0;
+    padding: 0.25rem;
+    margin: 0;
+    cursor: pointer;
+    color: #2C2C2C;
+    opacity: 0.35;
+    transition: opacity 0.2s ease;
+    line-height: 0;
+}
+.view-btn:hover { opacity: 0.7; }
+.view-btn.is-active { opacity: 1; }
+.view-btn svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+.view-btn:focus-visible { outline: 1px solid #2C2C2C; outline-offset: 3px; }
+
+#works .work-card { scroll-margin-top: 6rem; } /* below the fixed header */
+#works { overflow-anchor: none; } /* opening sizes keeps the page still (see the script) */
+
+/* Only in Grid */
+.work-from,
+.sizes-toggle,
+#works .wv-sizes { display: none; }
+
+#works.is-grid .work-meta,
+#works.is-grid .work-price,
+#works.is-grid .enquire-btn,
+#works.is-grid .size-list,
+#works.is-grid .work-size-note,
+#works.is-grid .wall-btn { display: none; }
+
+#works.is-grid .works-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    column-gap: 1.75rem;
+    row-gap: 1.25rem;
+    align-items: start;
+}
+#works.is-grid .works-grid .work-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    grid-row: auto;
+    grid-column: auto;
+    container-type: inline-size;
+}
+/* The square: --r is the photo's width / height (set by the script).
+   Each photo is centred across it and sits on its bottom edge, so every
+   title starts the same distance below its photo and on one line across
+   the row. */
+#works.is-grid .works-grid .work-card figure { margin-bottom: 0; }
+#works.is-grid .works-grid .work-card > .work-media {
+    align-self: center;
+    width: calc(100cqi * min(1, var(--r, 1)));
+    margin-top: calc(100cqi - 100cqi * min(1, 1 / var(--r, 1))); /* sits on the square's bottom edge */
+    margin-bottom: 0.875rem;
+}
+/* Captions start at the photo's own left edge (not the square's) and run
+   to the square's right edge, left-aligned */
+#works.is-grid .works-grid .work-card .work-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    align-self: stretch;
+    width: auto;
+    max-width: none;
+    margin-left: calc((100cqi - 100cqi * min(1, var(--r, 1))) / 2);
+}
+#works.is-grid .work-title {
+    font-size: 0.98rem;
+    margin-bottom: 0.2rem;
+}
+#works.is-grid .work-from {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(44, 44, 44, 0.7);
+}
+
+#works.is-grid .sizes-toggle {
+    display: inline-flex;
+    gap: 0.3rem;
+    margin: -0.25rem -0.75rem -0.6rem;
+    padding: 0.6rem 0.75rem; /* a touch area larger than the type */
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    color: rgba(44, 44, 44, 0.8);
+    cursor: pointer;
+}
+.sizes-toggle:hover .sizes-label { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.sizes-toggle:focus-visible { outline: 1px solid #2C2C2C; outline-offset: 3px; }
+
+/* A work's sizes in Grid: two lines each, dimensions and price, then
+   edition and Enquire */
+#works.is-grid .work-card.is-open .size-list {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+    margin-top: 0.75rem;
+    text-align: left;
+    font-size: 0.78rem;
+}
+#works.is-grid .size-row {
+    grid-template-rows: auto auto;
+    row-gap: 0.1rem;
+    padding: 0.5rem 0;
+}
+#works.is-grid .size-dim { grid-column: 1; grid-row: 1; }
+#works.is-grid .size-price { grid-column: 2; grid-row: 1; text-align: right; }
+#works.is-grid .size-edition { grid-column: 1; grid-row: 2; }
+#works.is-grid .size-enquire {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    padding: 0.7rem 0 0.7rem 1rem; /* touch area; the margins take it back */
+    margin: -0.7rem 0 -0.7rem -1rem;
+}
+
+@media (max-width: 1100px) {
+    #works.is-grid .works-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    #works.is-grid .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1rem;
+        row-gap: 1rem;
+    }
+    #works.is-grid .work-title { font-size: 0.9rem; }
+    #works.is-grid .work-from { font-size: 0.82rem; }
+    #works.is-grid .work-card.is-open .size-list { font-size: 0.8rem; column-gap: 0.5rem; }
+    /* A narrow column: the edition gets a line of its own, Enquire below */
+    #works.is-grid .size-row { grid-template-rows: auto auto auto; }
+    #works.is-grid .size-edition { grid-column: 1 / -1; grid-row: 2; }
+    #works.is-grid .size-enquire { grid-column: 1 / -1; grid-row: 3; margin-top: -0.45rem; }
+}

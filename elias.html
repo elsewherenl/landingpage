@@ -2363,8 +2363,10 @@ document.addEventListener('DOMContentLoaded', function() {
 </style>
     <link rel="stylesheet" href="site-nav.css">
     <link rel="stylesheet" href="site-footer.css">
+    <link rel="stylesheet" href="works-view.css">
     <script src="site-nav.js" defer></script>
     <script src="site-footer.js" defer></script>
+    <script src="works-view.js" defer></script>
     <script src="image-protect.js" defer></script>
     <script src="ai-referral.js" defer></script>
 </head>
@@ -2457,6 +2459,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p class="works-note">&ldquo;When thinking of the glacier nowadays, I don&rsquo;t imagine an object, but rather a form of life in constant motion. In its state today, it almost seems like a human in the final years of life, already knowing there is an end to its existence.&rdquo;</p>
                     <p class="works-note">Humanity attempts to prevent its disappearance through technology, yet the work questions whether we can truly control the natural world.</p>
                     <p class="works-note"><em>The Moving Mountain</em> is dedicated to the mountain, the glacier, the untamed and the wild, drawing attention to their disappearance.</p>
+                </div>
+            </div>
+            <div class="works-toolbar">
+                <div class="view-toggle" role="group" aria-label="View">
+                    <button type="button" class="view-btn is-active" data-view="gallery" aria-pressed="true" aria-label="Gallery view" title="Gallery view">
+                        <svg viewBox="1 1 16 16" aria-hidden="true"><rect x="1" y="1" width="7" height="16"/><rect x="10" y="1" width="7" height="16"/></svg>
+                    </button>
+                    <button type="button" class="view-btn" data-view="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">
+                        <svg viewBox="1 1 16 16" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="13" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="1" y="13" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><rect x="13" y="13" width="4" height="4"/></svg>
+                    </button>
                 </div>
             </div>
             <div class="works-grid">
