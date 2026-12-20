@@ -645,7 +645,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .header-container {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 0 3rem;
         display: flex;
@@ -688,7 +688,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* Shell */
     .page {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: var(--page-top-desktop) 3rem 8rem;
     }
@@ -713,7 +713,7 @@ document.addEventListener('DOMContentLoaded', function() {
     /* Intro: name/blurb column + hero image */
     .intro {
         display: grid;
-        grid-template-columns: minmax(280px, 380px) 1fr;
+        grid-template-columns: minmax(17.5rem, 23.75rem) 1fr;
         gap: 3.5rem;
         margin-top: 2.5rem;
         align-items: stretch;
@@ -801,7 +801,7 @@ document.addEventListener('DOMContentLoaded', function() {
         position: relative;
         overflow: hidden;
         background: var(--warm-gray);
-        min-height: 460px;
+        min-height: 28.75rem;
     }
 
     .hero-frame img {
@@ -843,7 +843,7 @@ document.addEventListener('DOMContentLoaded', function() {
         column-gap: 1rem;
         row-gap: 1rem;
         align-items: start;
-        max-width: calc(600px + 1rem);
+        max-width: calc(37.5rem + 1rem);
     }
 
     .collage-portrait {
@@ -892,7 +892,7 @@ document.addEventListener('DOMContentLoaded', function() {
         grid-column: 1;
         grid-row: 2;
         width: 70%;
-        margin-left: calc(6% - 10px); /* slight editorial offset */
+        margin-left: calc(6% - 0.625rem); /* slight editorial offset */
     }
 
     .about-portrait,
@@ -988,7 +988,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .about-quote cite {
         font-style: normal;
-        font-size: 0.75rem;
+        font-size: max(12px, 0.75rem);
         font-weight: 500;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -1256,7 +1256,7 @@ document.addEventListener('DOMContentLoaded', function() {
         display: grid;
         grid-template-columns: max-content 1fr max-content max-content;
         column-gap: 1.1rem;
-        font-size: 0.8125rem;
+        font-size: max(13px, 0.8125rem);
         line-height: 1.4;
         font-variant-numeric: tabular-nums;
     }
@@ -1394,8 +1394,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         .hero-frame {
             min-height: 0;
-            height: 280px; /* browsers without svh units */
-            height: clamp(200px, calc(100svh - 21rem), 320px);
+            height: 17.5rem; /* browsers without svh units */
+            height: clamp(12.5rem, calc(100svh - 21rem), 20rem);
             order: -1;
         }
         .about-detail {
@@ -1432,7 +1432,7 @@ document.addEventListener('DOMContentLoaded', function() {
             gap: 0.5rem;
         }
         .nav-menu a {
-            font-size: 0.8rem;
+            font-size: max(12px, 0.8rem);
         }
     }
 
@@ -1513,7 +1513,7 @@ document.addEventListener('DOMContentLoaded', function() {
             margin-top: 1.25rem;
             align-self: center;
             width: 100%;
-            max-width: var(--lightbox-image-width, 480px);
+            max-width: var(--lightbox-image-width, 30rem);
             display: flex;
             justify-content: space-between;
             align-items: baseline;
@@ -1568,8 +1568,8 @@ document.addEventListener('DOMContentLoaded', function() {
             position: fixed;
             top: clamp(1.25rem, 3vh, 2rem);
             right: clamp(1.25rem, 3vw, 2rem);
-            width: 32px;
-            height: 32px;
+            width: 2rem;
+            height: 2rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1596,8 +1596,8 @@ document.addEventListener('DOMContentLoaded', function() {
             position: fixed;
             top: 50%;
             transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
+            width: 2.75rem;
+            height: 2.75rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1634,7 +1634,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 right: 0.6rem;
                 bottom: 0.6rem;
                 padding: 0.4rem 0.65rem;
-                font-size: 0.8rem;
+                font-size: max(12px, 0.8rem);
             }
 
             .work-card.is-portrait .wall-btn {
@@ -1646,8 +1646,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             .lightbox-nav {
-                width: 36px;
-                height: 36px;
+                width: 2.25rem;
+                height: 2.25rem;
                 font-size: 1.25rem;
             }
 
@@ -1670,11 +1670,11 @@ document.addEventListener('DOMContentLoaded', function() {
             position: fixed;
             top: 0;
             left: 0;
-            width: 20px;
-            height: 20px;
+            width: 1.25rem;
+            height: 1.25rem;
             pointer-events: none;
             z-index: 100000;
-            margin: -10px 0 0 -10px;
+            margin: -0.625rem 0 0 -0.625rem;
             transform: translate3d(-100px, -100px, 0);
             will-change: transform;
         }
@@ -1727,7 +1727,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         .cookie-content {
-            max-width: 1600px;
+            max-width: 100rem;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -1806,7 +1806,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .logo { font-size: 1.05rem; }
         .header-container { gap: 0.75rem; }
         .nav-menu { gap: 0.6rem; }
-        .nav-menu a { font-size: 0.72rem; }
+        .nav-menu a { font-size: max(11.52px, 0.72rem); }
     }
 
     /* ---------- Enquiry form: Enquire opens this instead of the mail app ---------- */
@@ -1842,7 +1842,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     .enquiry-close:hover { opacity: 0.6; }
     .enquiry-kicker {
-        font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+        font-size: max(12px, 0.75rem); letter-spacing: 0.1em; text-transform: uppercase;
         color: var(--text-muted, #6F6B67); margin-bottom: 0.9rem;
     }
     .enquiry-work {
@@ -1853,11 +1853,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     .enquiry-work img { width: 4.5rem; height: 4.5rem; object-fit: cover; display: block; }
     .enquiry-title { font-size: 1.25rem; font-weight: 400; line-height: 1.25; margin-bottom: 0.3rem; }
-    .enquiry-spec { font-size: 0.8125rem; font-weight: 300; color: var(--text-muted, #6F6B67); line-height: 1.5; }
+    .enquiry-spec { font-size: max(12px, 0.8125rem); font-weight: 300; color: var(--text-muted, #6F6B67); line-height: 1.5; }
     .enquiry-spec strong { font-weight: 500; color: var(--deep-charcoal); }
     .enquiry-field { display: block; margin-bottom: 1.1rem; }
     .enquiry-field > span:first-child {
-        display: block; font-size: 0.8125rem; font-weight: 400;
+        display: block; font-size: max(12px, 0.8125rem); font-weight: 400;
         letter-spacing: 0.02em; margin-bottom: 0.4rem;
     }
     .enquiry-field > span:first-child em { font-style: normal; font-weight: 300; color: var(--text-muted, #6F6B67); }
@@ -1878,7 +1878,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .enquiry-field textarea:focus { outline: none; border-color: var(--deep-charcoal); }
     .enquiry-hint {
         display: block;
-        font-size: 0.8125rem; font-weight: 300; color: var(--text-muted, #6F6B67);
+        font-size: max(12px, 0.8125rem); font-weight: 300; color: var(--text-muted, #6F6B67);
         margin: -0.15rem 0 0.5rem;
     }
     .enquiry-submit {
@@ -1895,7 +1895,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .enquiry-submit[disabled] { opacity: 0.6; cursor: wait; }
     .enquiry-small {
         margin-top: 1.1rem;
-        font-size: 0.75rem; font-weight: 300; line-height: 1.55; color: var(--text-muted, #6F6B67);
+        font-size: max(12px, 0.75rem); font-weight: 300; line-height: 1.55; color: var(--text-muted, #6F6B67);
     }
     .enquiry-small a { color: inherit; }
     .enquiry-error {

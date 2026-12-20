@@ -372,7 +372,7 @@
         }
 
         .header-container {
-            max-width: 1600px;
+            max-width: 100rem;
             margin: 0 auto;
             padding: 0 3rem;
             display: flex;
@@ -433,7 +433,7 @@
         }
 
         .hero-content {
-            max-width: 1600px;
+            max-width: 100rem;
             width: 100%;
             padding: 0 3rem;
             display: flex;
@@ -462,18 +462,18 @@
         .hero-intro {
             margin-top: 0;
             margin-bottom: var(--title-body-gap);
-            max-width: 760px;
+            max-width: 47.5rem;
         }
 
         .hero-body {
             margin-bottom: 0;
-            max-width: 760px;
+            max-width: 47.5rem;
         }
 
         .hero-signup {
             margin-top: 1.5rem;
             margin-bottom: 0.75rem;
-            max-width: 760px;
+            max-width: 47.5rem;
         }
 
         /* "Stay in touch." reads as a small heading over the newsletter line:
@@ -695,7 +695,7 @@
                screen without scrolling: 400px on tall screens, less on laptops
                (34rem is roughly everything above the image plus the caption).
                Own shape, never cropped */
-            max-height: clamp(240px, calc(100vh - 34rem), 400px);
+            max-height: clamp(15rem, calc(100vh - 34rem), 25rem);
             background: rgba(44, 44, 44, 0.04);
             transition: transform 0.5s ease;
         }
@@ -721,7 +721,7 @@
             position: absolute;
             right: 0.6rem;
             bottom: 0.6rem;
-            font-size: 0.68rem;
+            font-size: max(10.88px, 0.68rem);
             font-weight: 300;
             letter-spacing: 0.06em;
             line-height: 1;
@@ -915,7 +915,7 @@
             display: flex;
             align-items: flex-end;
             gap: 1.25rem;
-            max-width: 320px;
+            max-width: 20rem;
             width: 100%;
             margin: 0;
             flex-shrink: 0;
@@ -1022,7 +1022,7 @@
             font-weight: 300;
             line-height: 1.6;
             padding: 0.75rem 0;
-            max-width: 450px;
+            max-width: 28.125rem;
             border-bottom: 0.5px solid transparent;
         }
 
@@ -1086,7 +1086,7 @@
             align-self: center;
             margin-top: clamp(1.75rem, 4vh, 2.75rem);
             width: 100%;
-            max-width: var(--fullscreen-image-width, 480px);
+            max-width: var(--fullscreen-image-width, 30rem);
             padding: 0;
         }
 
@@ -1098,7 +1098,7 @@
         }
 
         .fullscreen-caption .caption-count {
-            font-size: 0.75rem;
+            font-size: max(12px, 0.75rem);
             font-weight: 300;
             letter-spacing: 0.06em;
             color: var(--text-muted);
@@ -1120,7 +1120,7 @@
         }
 
         .fullscreen-caption .caption-artist {
-            font-size: 0.8rem;
+            font-size: max(12px, 0.8rem);
             font-weight: 300;
             letter-spacing: 0.02em;
             margin-bottom: 0;
@@ -1129,7 +1129,7 @@
 
         .fullscreen-caption .caption-text {
             white-space: pre-line;
-            font-size: 0.75rem;
+            font-size: max(12px, 0.75rem);
             font-weight: 300;
             line-height: 1.6;
             letter-spacing: 0.01em;
@@ -1146,7 +1146,7 @@
             display: inline-block;
             margin-top: 0.8rem;
             font-family: 'SuisseIntl', sans-serif;
-            font-size: 0.8rem;
+            font-size: max(12px, 0.8rem);
             font-weight: 300;
             letter-spacing: 0.02em;
             color: var(--deep-charcoal);
@@ -1173,8 +1173,8 @@
             font-weight: 300;
             cursor: pointer;
             background: none;
-            width: 32px;
-            height: 32px;
+            width: 2rem;
+            height: 2rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1195,8 +1195,8 @@
             transform: translateY(-50%);
             background: none;
             border: none;
-            width: 44px;
-            height: 44px;
+            width: 2.75rem;
+            height: 2.75rem;
             font-size: 1.5rem;
             font-weight: 300;
             color: var(--deep-charcoal);
@@ -1231,8 +1231,8 @@
             }
 
             .fullscreen-nav {
-                width: 36px;
-                height: 36px;
+                width: 2.25rem;
+                height: 2.25rem;
                 font-size: 1.25rem;
             }
 
@@ -1269,7 +1269,7 @@
             .hero-text {
                 flex: none;
                 width: 100%;
-                max-width: 900px;
+                max-width: 56.25rem;
                 padding-top: 0;
                 text-align: left;
             }
@@ -1286,16 +1286,16 @@
             .hero-intro {
                 margin-top: 0;
                 margin-bottom: var(--title-body-gap);
-                max-width: 900px;
+                max-width: 56.25rem;
             }
             .hero-body {
                 margin-bottom: 0;
-                max-width: 900px;
+                max-width: 56.25rem;
             }
             .hero-signup {
                 margin-top: 1.5rem;
                 margin-bottom: 0.75rem;
-                max-width: 900px;
+                max-width: 56.25rem;
             }
             :root {
                 --block-gap: 1.5rem;
@@ -1310,9 +1310,9 @@
             display: flex;
             position: fixed;
             bottom: 3rem;
-            right: max(3rem, calc((100vw - 1600px) / 2 + 3rem));
-            width: 44px;
-            height: 44px;
+            right: max(3rem, calc((100vw - 100rem) / 2 + 3rem));
+            width: 2.75rem;
+            height: 2.75rem;
             border-radius: 50%;
             border: none;
             background: var(--terracotta-red);
@@ -1433,7 +1433,7 @@
             }
 
             .nav-menu a {
-                font-size: 0.8rem;
+                font-size: max(12px, 0.8rem);
             }
         }
 
@@ -1464,7 +1464,7 @@
         }
 
         .cookie-content {
-            max-width: 1600px;
+            max-width: 100rem;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -1519,7 +1519,7 @@
 
         .essential-link {
             color: rgba(253, 252, 248, 0.7);
-            font-size: 0.8rem;
+            font-size: max(12px, 0.8rem);
             text-decoration: underline;
             cursor: pointer;
             transition: color 0.3s ease;
@@ -1561,11 +1561,11 @@
             position: fixed;
             top: 0;
             left: 0;
-            width: 20px;
-            height: 20px;
+            width: 1.25rem;
+            height: 1.25rem;
             pointer-events: none;
             z-index: 100000;
-            margin: -10px 0 0 -10px;
+            margin: -0.625rem 0 0 -0.625rem;
             transform: translate3d(-100px, -100px, 0);
             will-change: transform;
         }
@@ -1600,7 +1600,7 @@
             .logo { font-size: 1.05rem; }
             .header-container { gap: 0.75rem; }
             .nav-menu { gap: 0.6rem; }
-            .nav-menu a { font-size: 0.72rem; }
+            .nav-menu a { font-size: max(11.52px, 0.72rem); }
         }
     </style>
     <link rel="stylesheet" href="site-nav.css">

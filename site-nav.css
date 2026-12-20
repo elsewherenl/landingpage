@@ -1,3 +1,13 @@
+/* Desktop scale: on screens wider than 960px the whole site is drawn at 90%
+   of its size (as it looked at 90% browser zoom), by setting the root font
+   size that every rem in the site's CSS follows. Between 961 and 1100px it
+   eases from 100% to 90%, so there's no jump at the breakpoint. Phones and
+   tablets (960px and under) are unchanged. Small text keeps a floor in each
+   page's CSS (font-size: max(12px, ...)) so it stays legible. */
+@media (min-width: 961px) {
+    html { font-size: clamp(0.9rem, calc(1rem - (100vw - 961px) * 0.01151), 1rem); }
+}
+
 /* Mobile menu, shared by every page with the site header.
    At 960px and below (before the desktop links get crowded) the header shows
    a "Menu" text button to the right of the logo; it opens the four links

@@ -87,12 +87,12 @@
   color: var(--textColor);
   background-color: var(--primaryColor);
   border: 2px solid var(--primaryColor);
-  padding: 10px 20px;
+  padding: 0.625rem 1.25rem;
   text-decoration: none;
   text-align: center;
   display: inline-block;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
   cursor: pointer;
   border-radius: 5px;
 }
@@ -123,17 +123,17 @@
   color: var(--textColor);
   background-color: var(--backgroundColor);
   box-sizing: border-box;
-  padding: 32px;
+  padding: 2rem;
   border-radius: 5px;
   pointer-events: auto;
   border: 0px;
   position: fixed;
-  bottom: 16px;
-  right: 16px;
-  width: 600px;
+  bottom: 1rem;
+  right: 1rem;
+  width: 37.5rem;
   overflow: auto;
-  max-width: calc(100% - 32px);
-  max-height: calc(100vh - 32px);
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
   transform: translate(0, -20px);
   opacity: 0;
   animation: silktide-slideInDown 350ms ease-out forwards;
@@ -156,13 +156,13 @@
 }
 
 #silktide-banner.bottomLeft {
-  bottom: 16px;
-  left: 16px;
+  bottom: 1rem;
+  left: 1rem;
   position: fixed;
 }
 
 #silktide-banner.bottomCenter {
-  bottom: 16px;
+  bottom: 1rem;
   left: 50%;
   position: fixed;
   transform: translate(-50%, -20px);
@@ -171,13 +171,13 @@
 
 #silktide-banner .preferences {
   display: flex;
-  gap: 5px;
+  gap: 0.3125rem;
   border: none;
-  padding: 15px 0px;
+  padding: 0.9375rem 0px;
   background-color: transparent;
   color: var(--linkOnDarkColor);
   cursor: pointer;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 #silktide-banner .preferences span {
@@ -197,10 +197,10 @@
 }
 
 #silktide-banner p {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: color-mix(in srgb, var(--textColor) 70%, var(--backgroundColor));
-  margin: 0px 0px 15px;
+  margin: 0px 0px 0.9375rem;
 }
 
 #silktide-banner a {
@@ -220,16 +220,16 @@
   justify-content: center;
   fill: var(--primaryColor); /* passed down to svg > path */
   margin-left: auto;
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
 }
 
 
 #silktide-banner .actions {
   display: flex;
-  gap: 16px;
+  gap: 1rem;
   flex-direction: column;
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
 @media (min-width: 600px) {
@@ -241,7 +241,7 @@
 
 #silktide-banner .actions-row {
   display: flex;
-  gap: 16px;
+  gap: 1rem;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -251,42 +251,42 @@
 /* Desktop: a more compact consent bar (width, spacing, type, buttons) */
 @media (min-width: 769px) {
   #silktide-banner {
-    padding: 20px;
-    width: 420px;
+    padding: 1.25rem;
+    width: 26.25rem;
   }
 
   #silktide-banner .preferences,
   #silktide-banner p {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   #silktide-banner .preferences {
-    padding: 8px 0px;
+    padding: 0.5rem 0px;
   }
 
   #silktide-banner p {
-    line-height: 20px;
-    margin: 0px 0px 10px;
+    line-height: 1.25rem;
+    margin: 0px 0px 0.625rem;
   }
 
   #silktide-banner a.silktide-logo {
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
   }
 
   #silktide-banner .actions,
   #silktide-banner .actions-row {
-    gap: 10px;
+    gap: 0.625rem;
   }
 
   #silktide-banner .actions {
-    margin-top: 14px;
+    margin-top: 0.875rem;
   }
 
   #silktide-banner .st-button {
-    padding: 8px 14px;
-    font-size: 12px;
-    line-height: 18px;
+    padding: 0.5rem 0.875rem;
+    font-size: max(12px, 0.75rem);
+    line-height: 1.125rem;
     white-space: nowrap;
   }
 }
@@ -298,7 +298,7 @@
   display: none;
   pointer-events: auto;
   overflow: auto;
-  width: 640px;
+  width: 40rem;
   max-width: 100%;
   max-height: 100%;
   border: 0px;
@@ -309,7 +309,7 @@
   font-family: var(--fontFamily);
   color: var(--textColor);
   flex-direction: column;
-  padding: 24px;
+  padding: 1.5rem;
   background-color: var(--backgroundColor);
   border-radius: 5px;
   box-sizing: border-box;
@@ -322,14 +322,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  gap: 16px;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
 }
 
 #silktide-modal h1 {
   font-family: var(--fontFamily);
   color: var(--textColor);
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 300;
   letter-spacing: -0.02em;
   margin: 0px;
@@ -338,7 +338,7 @@
 #silktide-modal .modal-close {
   display: inline-flex;
   border: none;
-  padding: 13px;
+  padding: 0.8125rem;
   border: 0px;
   cursor: pointer;
   background: var(--backgroundColor);
@@ -355,12 +355,12 @@
 
 #silktide-modal section {
   flex: 1;
-  margin-top: 20px;
+  margin-top: 1.25rem;
 }
 
 #silktide-modal section::-webkit-scrollbar {
   display: block; /* Force scrollbars to show */
-  width: 5px; /* Width of the scrollbar */
+  width: 0.3125rem; /* Width of the scrollbar */
 }
 
 #silktide-modal section::-webkit-scrollbar-thumb {
@@ -369,10 +369,10 @@
 }
 
 #silktide-modal p {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: color-mix(in srgb, var(--textColor) 70%, var(--backgroundColor));
-  margin: 0px 0px 15px;
+  margin: 0px 0px 0.9375rem;
 }
 
 #silktide-modal p:last-of-type {
@@ -382,7 +382,7 @@
 #silktide-modal fieldset {
   padding: 0px;
   border: none;
-  margin: 0px 0px 32px;
+  margin: 0px 0px 2rem;
 }
 
 #silktide-modal fieldset:last-of-type {
@@ -391,17 +391,17 @@
 
 #silktide-modal legend {
   padding: 0px;
-  margin: 0px 0px 10px;
+  margin: 0px 0px 0.625rem;
   font-weight: 700;
   color: var(--textColor);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 #silktide-modal .cookie-type-content {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 24px;  
+  gap: 1.5rem;  
 }
 
 /* --------------------------------
@@ -411,8 +411,8 @@
   flex-shrink: 0;
   position: relative;
   display: inline-block;
-  height: 34px;
-  width: 74px;
+  height: 2.125rem;
+  width: 4.625rem;
   cursor: pointer;
 }
 
@@ -431,8 +431,8 @@
 #silktide-modal .switch__pill {
   position: relative;
   display: block;
-  height: 34px;
-  width: 74px;
+  height: 2.125rem;
+  width: 4.625rem;
   background: var(--textColor);
   border-radius: 25px;
 }
@@ -442,8 +442,8 @@
   top: 2px;
   left: 2px;
   display: block;
-  height: 30px;
-  width: 30px;
+  height: 1.875rem;
+  width: 1.875rem;
   background: var(--backgroundColor);
   border-radius: 50%;
   transition: left 150ms ease-out;
@@ -452,12 +452,12 @@
 #silktide-modal .switch__off,
 #silktide-modal .switch__on {
   text-transform: uppercase;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--backgroundColor);
   position: absolute;
-  top: 7px;
-  right: 8px;
+  top: 0.4375rem;
+  right: 0.5rem;
   transition: right 150ms ease-out, opacity 150ms ease-out;
 }
 
@@ -475,16 +475,16 @@
 }
 
 #silktide-modal .switch input:checked ~ .switch__dot {
-  left: calc(100% - 32px);
+  left: calc(100% - 2rem);
 }
 
 #silktide-modal .switch input:checked ~ .switch__off {
-  right: calc(100% - 32px);
+  right: calc(100% - 2rem);
   opacity: 0;
 }
 
 #silktide-modal .switch input:checked ~ .switch__on {
-  right: calc(100% - 34px);
+  right: calc(100% - 2.125rem);
   opacity: 1;
   color: var(--textColor);
 }
@@ -501,8 +501,8 @@
 #silktide-modal footer {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 24px;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 @media (min-width: 600px) {
@@ -520,12 +520,12 @@
 #silktide-cookie-icon {
   display: none;
   position: fixed;
-  bottom: 10px;
-  left: 10px;
+  bottom: 0.625rem;
+  left: 0.625rem;
   justify-content: center;
   align-items: center;
-  width: 60px;
-  height: 60px;
+  width: 3.75rem;
+  height: 3.75rem;
   border-radius: 50%;
   padding: 0px;
   border: none;
@@ -538,7 +538,7 @@
 
 #silktide-cookie-icon.bottomRight {
   left: auto;
-  right: 10px;
+  right: 0.625rem;
 }
 
 /* Hidden everywhere — the persistent reopen-preferences icon competes with the

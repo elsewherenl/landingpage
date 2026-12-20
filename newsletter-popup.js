@@ -159,28 +159,28 @@
 
     var C = 'var(--deep-charcoal,#2C2C2C)';
     var STYLES = '' +
-        '.nlp{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;' +
+        '.nlp{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:1rem;' +
         'background:rgba(44,44,44,.55);opacity:0;transition:opacity .4s ease;font-family:"SuisseIntl",sans-serif}' +
         '.nlp.is-visible{opacity:1}' +
         '.nlp *{box-sizing:border-box}' +
         // The site draws its own cursor dot; keep the system cursor hidden here too
         '@media (hover:hover) and (pointer:fine){.nlp,.nlp *{cursor:none!important}}' +
-        '.nlp-panel{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start;' +
-        'width:770px;max-width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:56px;border-radius:0;' +
+        '.nlp-panel{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:start;' +
+        'width:48.125rem;max-width:100%;max-height:calc(100vh - 2rem);overflow:auto;padding:3.5rem;border-radius:0;' +
         'background:var(--cream-bg,#F3EFE9);color:' + C + ';transform:translateY(10px);' +
         'transition:transform .5s cubic-bezier(.16,1,.3,1);outline:none}' +
         '.nlp.is-visible .nlp-panel{transform:none}' +
-        '.nlp-close{position:absolute;top:12px;right:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;' +
+        '.nlp-close{position:absolute;top:0.75rem;right:0.75rem;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;' +
         'padding:0;border:0;background:none;color:inherit;cursor:pointer;transition:opacity .2s ease}' +
-        '.nlp-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2}' +
+        '.nlp-close svg{width:1.125rem;height:1.125rem;fill:none;stroke:currentColor;stroke-width:1.2}' +
         '.nlp-close:hover{opacity:.6}' +
         '.nlp-close:focus{outline:none}' +
         '.nlp-close:focus-visible{outline:1px solid ' + C + ';outline-offset:-6px}' +
-        '.nlp-title{margin:0 0 20px;font-size:2.75rem;font-weight:400;line-height:1.05;letter-spacing:-.02em}' +
+        '.nlp-title{margin:0 0 1.25rem;font-size:2.75rem;font-weight:400;line-height:1.05;letter-spacing:-.02em}' +
         '.nlp-text{margin:0;font-size:1.05rem;font-weight:300;line-height:1.6;color:rgba(44,44,44,.8)}' +
-        '.nlp-giveaway{margin-top:14px;font-size:.9rem}' +
+        '.nlp-giveaway{margin-top:0.875rem;font-size:.9rem}' +
         '.nlp-giveaway strong{font-weight:500;color:' + C + '}' +
-        '.nlp-form{display:flex;flex-direction:column;gap:16px;margin:32px 0 0}' +
+        '.nlp-form{display:flex;flex-direction:column;gap:1rem;margin:2rem 0 0}' +
         '.nlp-form[hidden]{display:none}' +
         '.nlp-input{width:100%;padding:.85rem 1rem;border:1px solid rgba(44,44,44,.25);border-radius:0;' +
         'background:var(--warm-off-white,#FDFCF8);color:' + C + ';font-family:inherit;font-size:.95rem;font-weight:300;' +
@@ -194,7 +194,7 @@
         '.nlp-button:disabled{opacity:.5;cursor:default}' +
         '.nlp-button:focus{outline:none}' +
         '.nlp-button:focus-visible{outline:1px solid ' + C + ';outline-offset:3px}' +
-        '.nlp-msg{display:none;margin:24px 0 0;font-size:.95rem;font-weight:300;line-height:1.6}' +
+        '.nlp-msg{display:none;margin:1.5rem 0 0;font-size:.95rem;font-weight:300;line-height:1.6}' +
         '.nlp-msg.is-visible{display:block}' +
         '.nlp-msg a{color:inherit}' +
         // Fixed frame so the panel is the same size for every work. The work is
@@ -203,22 +203,22 @@
         // The photograph column stretches to the full height of the row and the
         // work (with its caption) sits vertically centred in it. The text column
         // stays top-aligned. min-height keeps every work's frame the same size.
-        '.nlp-media{--nlp-frame:min(450px,calc(100vh - 220px));min-height:var(--nlp-frame);align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:0}' +
+        '.nlp-media{--nlp-frame:min(28.125rem,calc(100vh - 13.75rem));min-height:var(--nlp-frame);align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:0}' +
         '.nlp-image{margin:0;width:100%}' +
         // fitImage() sets exact pixel sizes once the image loads; these are the fallback
-        '.nlp-image img{display:block;max-width:100%;max-height:calc(var(--nlp-frame) - 34px);width:auto;height:auto}' +
-        '.nlp-caption{margin-top:10px;font-size:.8rem;font-weight:300;line-height:1.4;color:rgba(44,44,44,.7)}' +
+        '.nlp-image img{display:block;max-width:100%;max-height:calc(var(--nlp-frame) - 2.125rem);width:auto;height:auto}' +
+        '.nlp-caption{margin-top:0.625rem;font-size: max(12px, .8rem);font-weight:300;line-height:1.4;color:rgba(44,44,44,.7)}' +
         '.nlp-caption a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(44,44,44,.3);transition:color .2s ease,border-color .2s ease}' +
         '.nlp-caption a:hover{color:' + C + ';border-color:' + C + '}' +
         '.nlp-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}' +
         '@media (max-width:760px){' +
-            '.nlp-panel{grid-template-columns:1fr;gap:0;width:420px;padding:48px 28px 32px}' +
+            '.nlp-panel{grid-template-columns:1fr;gap:0;width:26.25rem;padding:3rem 1.75rem 2rem}' +
             '.nlp-media{display:none}' +
-            '.nlp-title{font-size:2rem;margin-bottom:14px}' +
+            '.nlp-title{font-size:2rem;margin-bottom:0.875rem}' +
             '.nlp-text{font-size:.95rem}' +
-            '.nlp-giveaway{margin-top:12px;font-size:.85rem}' +
-            '.nlp-form{margin-top:24px;gap:12px}' +
-            '.nlp-close{top:4px;right:4px}' +
+            '.nlp-giveaway{margin-top:0.75rem;font-size:.85rem}' +
+            '.nlp-form{margin-top:1.5rem;gap:0.75rem}' +
+            '.nlp-close{top:0.25rem;right:0.25rem}' +
         '}' +
         '@media (prefers-reduced-motion:reduce){.nlp,.nlp-panel{transition:opacity .2s ease;transform:none}}';
 
@@ -293,7 +293,7 @@
             if (!img.naturalWidth || !media.clientWidth) return;
             var maxW = media.clientWidth;
             // Cap to the frame, not the column, so a tall text column can't enlarge it
-            var maxH = parseFloat(getComputedStyle(media).minHeight) - 34;
+            var maxH = parseFloat(getComputedStyle(media).minHeight) - 2.125 * parseFloat(getComputedStyle(document.documentElement).fontSize);
             var scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight, 1);
             var w = Math.floor(img.naturalWidth * scale);
             var h = Math.floor(img.naturalHeight * scale);

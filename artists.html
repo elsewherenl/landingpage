@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .header-container {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 0 3rem;
         display: flex;
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* Hero */
     .artists-hero {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: var(--page-top-desktop) 3rem 2rem;
     }
@@ -423,14 +423,14 @@ document.addEventListener('DOMContentLoaded', function() {
         font-size: 1rem;
         font-weight: 300;
         color: var(--text-muted);
-        max-width: 760px; /* same text measure as the homepage hero and Spotlights intro */
+        max-width: 47.5rem; /* same text measure as the homepage hero and Spotlights intro */
     }
 
     /* Grid — same outer box model as .artists-hero (max-width/margin/side
        padding) so the two never drift apart; .ec-grid narrows only the
        columns themselves, from the same fixed left edge. */
     .artists-grid {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 0 3rem 8rem;
     }
@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         .nav-menu a {
-            font-size: 0.8rem;
+            font-size: max(12px, 0.8rem);
         }
     }
 
@@ -605,11 +605,11 @@ document.addEventListener('DOMContentLoaded', function() {
             position: fixed;
             top: 0;
             left: 0;
-            width: 20px;
-            height: 20px;
+            width: 1.25rem;
+            height: 1.25rem;
             pointer-events: none;
             z-index: 100000;
-            margin: -10px 0 0 -10px;
+            margin: -0.625rem 0 0 -0.625rem;
             transform: translate3d(-100px, -100px, 0);
             will-change: transform;
         }
@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         .cookie-content {
-            max-width: 1600px;
+            max-width: 100rem;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -741,7 +741,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .logo { font-size: 1.05rem; }
         .header-container { gap: 0.75rem; }
         .nav-menu { gap: 0.6rem; }
-        .nav-menu a { font-size: 0.72rem; }
+        .nav-menu a { font-size: max(11.52px, 0.72rem); }
     }
 </style>
     <link rel="stylesheet" href="site-nav.css">

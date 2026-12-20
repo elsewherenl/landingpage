@@ -517,7 +517,7 @@
         }
 
         .header-container {
-            max-width: 1600px;
+            max-width: 100rem;
             margin: 0 auto;
             padding: 0 3rem;
             display: flex;
@@ -571,7 +571,7 @@
 
         /* Compact Two-Column Layout */
         .about-container {
-            max-width: 1600px;
+            max-width: 100rem;
             margin: 0 auto;
             padding: var(--page-top-desktop) 3rem 4rem;
         }
@@ -731,7 +731,7 @@
         .photo-credit {
             margin-top: 0.6rem;
             text-align: right;
-            font-size: 0.75rem;
+            font-size: max(12px, 0.75rem);
             font-weight: 300;
             letter-spacing: 0.02em;
             color: var(--text-muted);
@@ -960,14 +960,14 @@
             font-weight: 300;
             line-height: 1.6;
             color: rgba(44, 44, 44, 0.68);
-            max-width: 900px;
+            max-width: 56.25rem;
         }
 
         .theme-list {
             list-style: none;
             margin: 0.6rem 0 1.4rem 0;
             padding: 0;
-            max-width: 900px;
+            max-width: 56.25rem;
         }
 
         .theme-list li {
@@ -1089,7 +1089,7 @@
         }
 
         .cookie-content {
-            max-width: 1600px;
+            max-width: 100rem;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -1144,7 +1144,7 @@
 
         .essential-link {
             color: rgba(253, 252, 248, 0.7);
-            font-size: 0.8rem;
+            font-size: max(12px, 0.8rem);
             text-decoration: underline;
             cursor: pointer;
             transition: color 0.3s ease;
@@ -1168,8 +1168,8 @@
         position: fixed;
         bottom: 3rem;
         right: 1.5rem;
-        width: 44px;
-        height: 44px;
+        width: 2.75rem;
+        height: 2.75rem;
         border-radius: 50%;
         border: none;
         background: #95392E;
@@ -1268,7 +1268,7 @@
     }
 
     .image-placeholder {
-        max-width: 400px;
+        max-width: 25rem;
         margin: 0;
     }
 
@@ -1307,7 +1307,7 @@
     }
 
     .nav-menu a {
-        font-size: 0.8rem;
+        font-size: max(12px, 0.8rem);
     }
 }
 
@@ -1326,11 +1326,11 @@
             position: fixed;
             top: 0;
             left: 0;
-            width: 20px;
-            height: 20px;
+            width: 1.25rem;
+            height: 1.25rem;
             pointer-events: none;
             z-index: 100000;
-            margin: -10px 0 0 -10px;
+            margin: -0.625rem 0 0 -0.625rem;
             transform: translate3d(-100px, -100px, 0);
             will-change: transform;
         }
@@ -1365,7 +1365,7 @@
             .logo { font-size: 1.05rem; }
             .header-container { gap: 0.75rem; }
             .nav-menu { gap: 0.6rem; }
-            .nav-menu a { font-size: 0.72rem; }
+            .nav-menu a { font-size: max(11.52px, 0.72rem); }
         }
 
         /* In-text links: the surrounding text's colour and type, with a subtle

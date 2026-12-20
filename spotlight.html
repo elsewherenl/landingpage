@@ -1569,7 +1569,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .header-container {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 0 3rem;
         display: flex;
@@ -1613,7 +1613,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* ─── Intro: page title + subtitle, same classes/sizes as spotlight.html ─── */
     .intro {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: var(--page-top-desktop) 3rem 0;
         display: flex;
@@ -1623,7 +1623,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .intro-text {
-        max-width: 760px; /* same text measure as the homepage hero and Artists intro */
+        max-width: 47.5rem; /* same text measure as the homepage hero and Artists intro */
     }
 
     .page-title {
@@ -1676,7 +1676,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* ─── View toggle: switches rail <-> grid, sits under the intro text ─── */
     .view-toggle-row {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 1.5rem 3rem 1.5rem;
         display: flex;
@@ -1746,7 +1746,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .theme-filter-caret {
         display: inline-block;
-        font-size: 0.7rem;
+        font-size: max(11.2px, 0.7rem);
         margin-left: 0.15rem;
         transition: transform 0.2s ease;
     }
@@ -1761,7 +1761,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .view-toggle-label {
-        font-size: 0.75rem;
+        font-size: max(12px, 0.75rem);
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: rgba(44, 44, 44, 0.67);
@@ -1807,7 +1807,7 @@ document.addEventListener('DOMContentLoaded', function() {
        spread rather than a single-file scroll — while keeping more work visible
        in the viewport at once. */
     .rail {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 3rem 3rem 6rem;
         display: grid;
@@ -1844,7 +1844,7 @@ document.addEventListener('DOMContentLoaded', function() {
         right: 0.75rem;
         bottom: 0.75rem;
         font-family: 'SuisseIntl', sans-serif;
-        font-size: 0.7rem;
+        font-size: max(11.2px, 0.7rem);
         font-weight: 300;
         letter-spacing: 0.06em;
         line-height: 1;
@@ -1935,7 +1935,7 @@ document.addEventListener('DOMContentLoaded', function() {
         bottom: calc(100% + 0.6rem);
         z-index: 1;
         font-family: 'SuisseIntl', sans-serif;
-        font-size: 0.68rem;
+        font-size: max(10.88px, 0.68rem);
         font-weight: 300;
         letter-spacing: 0.06em;
         line-height: 1;
@@ -1971,7 +1971,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .fullscreen-caption .caption-link {
-        font-size: 0.8rem;
+        font-size: max(12px, 0.8rem);
         margin-top: 0.8rem;
     }
 
@@ -1990,7 +1990,7 @@ document.addEventListener('DOMContentLoaded', function() {
        ratio, no cropping, but columns self-level so none finishes early or leaves
        a stranded single tile at the end. */
     .grid-view {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 3rem 3rem 6rem;
         display: none;
@@ -2064,7 +2064,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .grid-item-label .a {
         margin: 0;
         font-family: 'SuisseIntl', sans-serif;
-        font-size: 0.78rem;
+        font-size: max(12px, 0.78rem);
         font-weight: 300;
         color: var(--text-muted);
     }
@@ -2079,7 +2079,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     /* ─── Contact block, same markup/styles as spotlight.html / about.html ─── */
     .contact-section {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         padding: 0 3rem 6rem;
     }
@@ -2159,7 +2159,7 @@ document.addEventListener('DOMContentLoaded', function() {
         align-self: center;
         margin-top: clamp(1.75rem, 4vh, 2.75rem);
         width: 100%;
-        max-width: var(--fullscreen-image-width, 480px);
+        max-width: var(--fullscreen-image-width, 30rem);
         padding: 0;
     }
 
@@ -2171,7 +2171,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .fullscreen-caption .caption-count {
-        font-size: 0.75rem;
+        font-size: max(12px, 0.75rem);
         font-weight: 300;
         letter-spacing: 0.06em;
         color: var(--text-muted);
@@ -2193,7 +2193,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .fullscreen-caption .caption-artist {
-        font-size: 0.8rem;
+        font-size: max(12px, 0.8rem);
         font-weight: 300;
         letter-spacing: 0.02em;
         margin-bottom: 0;
@@ -2202,7 +2202,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .fullscreen-caption .caption-text {
         white-space: pre-line;
-        font-size: 0.75rem;
+        font-size: max(12px, 0.75rem);
         font-weight: 300;
         line-height: 1.6;
         letter-spacing: 0.01em;
@@ -2222,8 +2222,8 @@ document.addEventListener('DOMContentLoaded', function() {
         font-weight: 300;
         cursor: pointer;
         background: none;
-        width: 32px;
-        height: 32px;
+        width: 2rem;
+        height: 2rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2244,8 +2244,8 @@ document.addEventListener('DOMContentLoaded', function() {
         transform: translateY(-50%);
         background: none;
         border: none;
-        width: 44px;
-        height: 44px;
+        width: 2.75rem;
+        height: 2.75rem;
         font-size: 1.5rem;
         font-weight: 300;
         color: var(--deep-charcoal);
@@ -2280,8 +2280,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         .fullscreen-nav {
-            width: 36px;
-            height: 36px;
+            width: 2.25rem;
+            height: 2.25rem;
             font-size: 1.25rem;
         }
 
@@ -2297,9 +2297,9 @@ document.addEventListener('DOMContentLoaded', function() {
         display: flex;
         position: fixed;
         bottom: 3rem;
-        right: max(3rem, calc((100vw - 1600px) / 2 + 3rem));
-        width: 44px;
-        height: 44px;
+        right: max(3rem, calc((100vw - 100rem) / 2 + 3rem));
+        width: 2.75rem;
+        height: 2.75rem;
         border-radius: 50%;
         border: none;
         background: var(--terracotta-red);
@@ -2495,7 +2495,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         .nav-menu a {
-            font-size: 0.8rem;
+            font-size: max(12px, 0.8rem);
         }
     }
 
@@ -2522,7 +2522,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     .cookie-content {
-        max-width: 1600px;
+        max-width: 100rem;
         margin: 0 auto;
         display: flex;
         align-items: center;
@@ -2577,7 +2577,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     .essential-link {
         color: rgba(253, 252, 248, 0.7);
-        font-size: 0.8rem;
+        font-size: max(12px, 0.8rem);
         text-decoration: underline;
         cursor: pointer;
         transition: color 0.3s ease;
@@ -2602,11 +2602,11 @@ document.addEventListener('DOMContentLoaded', function() {
             position: fixed;
             top: 0;
             left: 0;
-            width: 20px;
-            height: 20px;
+            width: 1.25rem;
+            height: 1.25rem;
             pointer-events: none;
             z-index: 100000;
-            margin: -10px 0 0 -10px;
+            margin: -0.625rem 0 0 -0.625rem;
             transform: translate3d(-100px, -100px, 0);
             will-change: transform;
         }
@@ -2641,7 +2641,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .logo { font-size: 1.05rem; }
         .header-container { gap: 0.75rem; }
         .nav-menu { gap: 0.6rem; }
-        .nav-menu a { font-size: 0.72rem; }
+        .nav-menu a { font-size: max(11.52px, 0.72rem); }
     }
 </style>
     <link rel="stylesheet" href="site-nav.css">
