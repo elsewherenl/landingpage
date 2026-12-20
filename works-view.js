@@ -133,8 +133,58 @@
         });
     });
 
+    // Justified rows: photos in a row share one height and fill its width,
+    // each as wide as its shape; the last row isn't stretched. A row closes
+    // once its height comes down to the target, and a photo that would end
+    // up narrower than MIN_W starts the next row instead.
+    function layout() {
+        if (!section.classList.contains('is-grid')) return;
+        var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        var MIN_W = 7.5 * rem;
+        var lastH = 0; // shared, so a later group's short row matches the rows above
+        section.querySelectorAll('.works-grid').forEach(function (grid) {
+            var W = grid.clientWidth - 1; // a pixel spare, so rounding never wraps a row
+            if (W <= 0) return;
+            var gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+            var target = window.innerWidth <= 700 ? W * 0.5 : W * 0.24;
+            var items = Array.prototype.filter.call(grid.children, function (c) {
+                return c.classList.contains('work-card');
+            }).map(function (c) {
+                return { el: c, r: parseFloat(c.style.getPropertyValue('--r')) || 1 };
+            });
+            if (!lastH) lastH = target;
+            function place(row, h) {
+                lastH = h;
+                row.forEach(function (it) { it.el.style.setProperty('--w', (it.r * h).toFixed(2) + 'px'); });
+            }
+            function fullH(row) {
+                var sum = row.reduce(function (a, it) { return a + it.r; }, 0);
+                return (W - gap * (row.length - 1)) / sum;
+            }
+            var row = [];
+            items.forEach(function (it) {
+                row.push(it);
+                var h = fullH(row);
+                if (h > target) return;
+                var narrowest = Math.min.apply(null, row.map(function (x) { return x.r; })) * h;
+                if (narrowest < MIN_W && row.length > 1) {
+                    row.pop();
+                    place(row, Math.min(fullH(row), target * 1.35));
+                    row = [it];
+                    return;
+                }
+                place(row, h);
+                row = [];
+            });
+            if (row.length) place(row, Math.min(fullH(row), lastH)); // no taller than the row above
+        });
+    }
+    if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(section);
+    else window.addEventListener('resize', layout);
+
     function setView(view) {
         section.classList.toggle('is-grid', view === 'grid');
+        layout();
         if (view !== 'grid') closeAll();
         buttons.forEach(function (b) {
             var on = b.getAttribute('data-view') === view;

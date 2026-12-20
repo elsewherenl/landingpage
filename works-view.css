@@ -1,8 +1,10 @@
 /* Available works: Gallery / Grid view (works-view.js).
    Gallery is each artist page's own layout, untouched. Grid is a compact
-   contact sheet: every work fitted whole into the same square, centred
-   across it and resting on its bottom edge, with three left-aligned lines beneath (title, price, "Sizes & editions +" or
-   "Details & edition +"), which open the work's sizes (one at a time). Selectors start at #works so they outrank
+   contact sheet: a justified grid, each row's photos at one height, as
+   wide as their shapes need (never cropped), with an even gap between
+   them, and three left-aligned lines beneath (title, price, "Sizes &
+   editions +" or "Details & edition +"), which open the work's sizes (one
+   at a time). Selectors start at #works so they outrank
    the pages' own rules for the works grid. */
 
 /* The toggle sits just above the photographs, on the right */
@@ -48,53 +50,53 @@
 #works.is-grid .work-size-note,
 #works.is-grid .wall-btn { display: none; }
 
+/* A justified grid: each row's photos share one height and fill the row,
+   each as wide as its shape needs (works-view.js sets every card's width
+   and the row's photo height, --h), with an even gap between them. */
 #works.is-grid .works-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: none;
-    grid-auto-rows: auto;
-    column-gap: 1.75rem;
-    row-gap: 1.25rem;
-    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: var(--wv-gap);
+    row-gap: 2.25rem;
+    --wv-gap: 1.875rem; /* 24px on desktop at the site's 80% scale */
 }
 #works.is-grid .works-grid .work-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    flex: none;
+    width: var(--w, calc((100% - 3 * var(--wv-gap)) / 4)); /* until the script has measured */
+    max-width: none;
     grid-row: auto;
     grid-column: auto;
-    margin-top: 0; /* pages that stagger their cards (Andrea, Mitsutaka, Aleksey) */
+    margin: 0; /* pages that stagger their cards (Andrea, Mitsutaka, Aleksey) */
     container-type: inline-size;
 }
-/* The square: --r is the photo's width / height (set by the script).
-   Each photo is centred across it and sits on its bottom edge, so every
-   title starts the same distance below its photo and on one line across
-   the row. */
 #works.is-grid .works-grid .work-card figure {
     margin-bottom: 0;
     aspect-ratio: auto; /* pages that frame works in a fixed shape (Nad) */
     background: none;
 }
 #works.is-grid .works-grid .work-card img {
+    width: 100%;
     height: auto;
     object-fit: fill;
 }
 #works.is-grid .works-grid .work-card > .work-media {
-    align-self: center;
-    width: calc(100cqi * min(1, var(--r, 1)));
-    margin-top: calc(100cqi - 100cqi * min(1, 1 / var(--r, 1))); /* sits on the square's bottom edge */
-    margin-bottom: 0.875rem;
+    align-self: stretch;
+    width: 100%;
+    margin: 0 0 0.875rem;
 }
-/* Captions start at the photo's own left edge (not the square's) and run
-   to the square's right edge, left-aligned */
+/* Captions directly beneath, left-aligned with the photo */
 #works.is-grid .works-grid .work-card .work-caption {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    align-self: stretch;
-    width: auto;
+    width: 100%;
     max-width: none;
-    margin-left: calc((100cqi - 100cqi * min(1, var(--r, 1))) / 2);
+    margin: 0;
 }
 #works.is-grid .work-title {
     font-size: max(13.39px, 0.98rem);
@@ -185,19 +187,15 @@
     margin: -0.7rem 0 -0.7rem -1rem;
 }
 
-@media (max-width: 1100px) {
-    #works.is-grid .works-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 700px) {
-    #works.is-grid .works-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 1rem;
-        row-gap: 1rem;
-    }
+    #works.is-grid .works-grid { --wv-gap: 1rem; row-gap: 1.75rem; }
+    #works.is-grid .works-grid .work-card { width: var(--w, calc((100% - var(--wv-gap)) / 2)); }
     #works.is-grid .work-title { font-size: max(12.53px, 0.9rem); }
     #works.is-grid .work-from { font-size: max(13px, 0.82rem); }
     #works.is-grid .work-card.is-open .size-list { font-size: max(12.8px, 0.8rem); column-gap: 0.5rem; }
-    /* A narrow column: the edition gets a line of its own, Enquire below */
+}
+/* A narrow photo: the edition gets a line of its own, Enquire below */
+@container (max-width: 15rem) {
     #works.is-grid .size-row { grid-template-rows: auto auto auto; }
     #works.is-grid .size-edition { grid-column: 1 / -1; grid-row: 2; }
     #works.is-grid .size-enquire { grid-column: 1 / -1; grid-row: 3; margin-top: -0.45rem; }
