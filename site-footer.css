@@ -27,7 +27,7 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 1rem;
+    font-size: max(13.6px, 1rem);
     font-weight: 300;
     color: var(--text-muted, #6F6B67);
     text-decoration: none;
@@ -73,7 +73,7 @@
 }
 
 .footer-bottom p {
-    font-size: 0.9rem;
+    font-size: max(12.53px, 0.9rem);
     font-weight: 300;
     color: rgba(44, 44, 44, 0.67);
     letter-spacing: 0.02em;
@@ -103,7 +103,7 @@
 }
 
 .footer-nav a {
-    font-size: 0.9rem;
+    font-size: max(12.53px, 0.9rem);
     font-weight: 300;
     color: rgba(44, 44, 44, 0.67);
     letter-spacing: 0.02em;
@@ -124,7 +124,7 @@
 }
 
 .cookie-preferences-link {
-    font-size: 0.9rem;
+    font-size: max(12.53px, 0.9rem);
     font-weight: 300;
     color: rgba(44, 44, 44, 0.67);
     letter-spacing: 0.02em;

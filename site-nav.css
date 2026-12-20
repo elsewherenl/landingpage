@@ -1,11 +1,13 @@
-/* Desktop scale: on screens wider than 960px the whole site is drawn at 90%
-   of its size (as it looked at 90% browser zoom), by setting the root font
-   size that every rem in the site's CSS follows. Between 961 and 1100px it
-   eases from 100% to 90%, so there's no jump at the breakpoint. Phones and
-   tablets (960px and under) are unchanged. Small text keeps a floor in each
-   page's CSS (font-size: max(12px, ...)) so it stays legible. */
+/* Desktop scale: on screens wider than 960px the whole site is drawn at 80%
+   of its size (as it looked at 80% browser zoom), by setting the root font
+   size that every rem in the site's CSS follows. Between 961 and 1280px it
+   eases from 100% to 80%, so there's no jump at the breakpoint. Phones and
+   tablets (960px and under) are unchanged. Text under 20px keeps a floor in
+   each page's CSS (font-size: max(<px>, ...)): small text shrinks less than
+   headings, never below 12px (13px for prices, sizes and editions), so body
+   text stays about 13px. */
 @media (min-width: 961px) {
-    html { font-size: clamp(0.9rem, calc(1rem - (100vw - 961px) * 0.01151), 1rem); }
+    html { font-size: clamp(0.8rem, calc(1rem - (100vw - 961px) * 0.010031), 1rem); }
 }
 
 /* Mobile menu, shared by every page with the site header.
@@ -31,7 +33,7 @@
         -webkit-appearance: none;
         appearance: none;
         font-family: 'SuisseIntl', sans-serif;
-        font-size: 1rem;
+        font-size: max(13.6px, 1rem);
         font-weight: 300;
         letter-spacing: 0.04em;
         line-height: 1.6;
@@ -104,7 +106,7 @@
 /* Phones: the header's side padding is 1.5rem, so the links line up with the logo */
 @media (max-width: 768px) {
     .header .nav-toggle {
-        font-size: 0.95rem;
+        font-size: max(13.07px, 0.95rem);
     }
 
     .header .nav-menu {

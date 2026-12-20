@@ -62,6 +62,7 @@
     align-items: center;
     grid-row: auto;
     grid-column: auto;
+    margin-top: 0; /* pages that stagger their cards (Andrea, Mitsutaka, Aleksey) */
     container-type: inline-size;
 }
 /* The square: --r is the photo's width / height (set by the script).
@@ -96,7 +97,7 @@
     margin-left: calc((100cqi - 100cqi * min(1, var(--r, 1))) / 2);
 }
 #works.is-grid .work-title {
-    font-size: 0.98rem;
+    font-size: max(13.39px, 0.98rem);
     margin-bottom: 0.2rem;
 }
 #works.is-grid .work-from {
@@ -133,6 +134,41 @@
     text-align: left;
     font-size: max(12.48px, 0.78rem);
 }
+/* The size list's own look, for pages that don't style one (Andrea,
+   Mitsutaka, whose single-size cards get a list built by the script) */
+#works.is-grid .size-list {
+    list-style: none;
+    padding: 0;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+#works.is-grid .size-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(44, 44, 44, 0.09);
+}
+#works.is-grid .size-row:first-child { border-top: 1px solid rgba(44, 44, 44, 0.09); }
+#works.is-grid .size-dim { font-weight: 500; color: #2C2C2C; white-space: nowrap; }
+#works.is-grid .size-edition { font-weight: 300; color: #736D67; }
+#works.is-grid .size-price { font-weight: 500; color: #2C2C2C; white-space: nowrap; }
+#works.is-grid .size-enquire {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    color: #2C2C2C;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    white-space: nowrap;
+}
+#works.is-grid .wv-sizes .size-enquire::after { content: '→'; transition: transform 0.25s ease; }
+#works.is-grid .size-enquire:hover { text-decoration-line: underline; }
+#works.is-grid .wv-sizes .size-enquire:hover::after { transform: translateX(3px); }
+#works.is-grid .size-enquire:focus-visible { outline: 2px solid #2C2C2C; outline-offset: 2px; }
 #works.is-grid .size-row {
     grid-template-rows: auto auto;
     row-gap: 0.1rem;
@@ -158,7 +194,7 @@
         column-gap: 1rem;
         row-gap: 1rem;
     }
-    #works.is-grid .work-title { font-size: 0.9rem; }
+    #works.is-grid .work-title { font-size: max(12.53px, 0.9rem); }
     #works.is-grid .work-from { font-size: max(13px, 0.82rem); }
     #works.is-grid .work-card.is-open .size-list { font-size: max(12.8px, 0.8rem); column-gap: 0.5rem; }
     /* A narrow column: the edition gets a line of its own, Enquire below */

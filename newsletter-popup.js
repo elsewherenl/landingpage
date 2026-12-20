@@ -177,24 +177,24 @@
         '.nlp-close:focus{outline:none}' +
         '.nlp-close:focus-visible{outline:1px solid ' + C + ';outline-offset:-6px}' +
         '.nlp-title{margin:0 0 1.25rem;font-size:2.75rem;font-weight:400;line-height:1.05;letter-spacing:-.02em}' +
-        '.nlp-text{margin:0;font-size:1.05rem;font-weight:300;line-height:1.6;color:rgba(44,44,44,.8)}' +
-        '.nlp-giveaway{margin-top:0.875rem;font-size:.9rem}' +
+        '.nlp-text{margin:0;font-size: max(14.11px, 1.05rem);font-weight:300;line-height:1.6;color:rgba(44,44,44,.8)}' +
+        '.nlp-giveaway{margin-top:0.875rem;font-size: max(12.53px, .9rem)}' +
         '.nlp-giveaway strong{font-weight:500;color:' + C + '}' +
         '.nlp-form{display:flex;flex-direction:column;gap:1rem;margin:2rem 0 0}' +
         '.nlp-form[hidden]{display:none}' +
         '.nlp-input{width:100%;padding:.85rem 1rem;border:1px solid rgba(44,44,44,.25);border-radius:0;' +
-        'background:var(--warm-off-white,#FDFCF8);color:' + C + ';font-family:inherit;font-size:.95rem;font-weight:300;' +
+        'background:var(--warm-off-white,#FDFCF8);color:' + C + ';font-family:inherit;font-size: max(13.07px, .95rem);font-weight:300;' +
         'letter-spacing:.02em;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .3s ease}' +
         '.nlp-input:focus{border-color:' + C + '}' +
         '.nlp-input::placeholder{color:rgba(44,44,44,.5)}' +
         '.nlp-button{width:100%;padding:.85rem 1.4rem;border:1px solid ' + C + ';border-radius:0;background:' + C + ';' +
-        'color:var(--warm-off-white,#FDFCF8);font-family:inherit;font-size:.9rem;font-weight:400;letter-spacing:.03em;' +
+        'color:var(--warm-off-white,#FDFCF8);font-family:inherit;font-size: max(12.53px, .9rem);font-weight:400;letter-spacing:.03em;' +
         'cursor:pointer;transition:background .3s ease,color .3s ease}' +
         '.nlp-button:hover:not(:disabled){background:transparent;color:' + C + '}' +
         '.nlp-button:disabled{opacity:.5;cursor:default}' +
         '.nlp-button:focus{outline:none}' +
         '.nlp-button:focus-visible{outline:1px solid ' + C + ';outline-offset:3px}' +
-        '.nlp-msg{display:none;margin:1.5rem 0 0;font-size:.95rem;font-weight:300;line-height:1.6}' +
+        '.nlp-msg{display:none;margin:1.5rem 0 0;font-size: max(13.07px, .95rem);font-weight:300;line-height:1.6}' +
         '.nlp-msg.is-visible{display:block}' +
         '.nlp-msg a{color:inherit}' +
         // Fixed frame so the panel is the same size for every work. The work is
@@ -215,8 +215,8 @@
             '.nlp-panel{grid-template-columns:1fr;gap:0;width:26.25rem;padding:3rem 1.75rem 2rem}' +
             '.nlp-media{display:none}' +
             '.nlp-title{font-size:2rem;margin-bottom:0.875rem}' +
-            '.nlp-text{font-size:.95rem}' +
-            '.nlp-giveaway{margin-top:0.75rem;font-size:.85rem}' +
+            '.nlp-text{font-size: max(13.07px, .95rem)}' +
+            '.nlp-giveaway{margin-top:0.75rem;font-size: max(12px, .85rem)}' +
             '.nlp-form{margin-top:1.5rem;gap:0.75rem}' +
             '.nlp-close{top:0.25rem;right:0.25rem}' +
         '}' +

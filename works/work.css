@@ -91,7 +91,7 @@ body {
     white-space: nowrap;
     color: rgba(44, 44, 44, 0.75);
     font-weight: 300;
-    font-size: 1.05rem;
+    font-size: max(14.11px, 1.05rem);
     letter-spacing: 0.04em;
     transition: opacity 0.3s ease, color 0.3s ease;
 }
@@ -112,7 +112,7 @@ body {
     gap: 0.5rem;
     text-decoration: none;
     color: var(--text-muted);
-    font-size: 1.2rem;
+    font-size: max(15.55px, 1.2rem);
     font-weight: 300;
     letter-spacing: 0.02em;
     transition: color 0.3s ease, opacity 0.3s ease;
@@ -181,7 +181,7 @@ body {
     border: 0;
     padding: 0.2rem 0;
     font: inherit;
-    font-size: 0.85rem;
+    font-size: max(12px, 0.85rem);
     font-weight: 300;
     letter-spacing: 0.04em;
     color: var(--text-muted);
@@ -204,7 +204,7 @@ body {
     top: calc(var(--page-top-desktop) + 1rem);
 }
 .work-artist {
-    font-size: 1.05rem;
+    font-size: max(14.11px, 1.05rem);
     font-weight: 300;
     letter-spacing: 0.02em;
     margin-bottom: 0.35rem;
@@ -228,14 +228,14 @@ body {
 .work-meta {
     border-top: 1px solid var(--hairline);
     padding-top: 0.75rem;
-    font-size: 0.94rem;
+    font-size: max(12.96px, 0.94rem);
     font-weight: 300;
     color: rgba(44, 44, 44, 0.7);
     line-height: 1.65;
     margin-bottom: 1rem;
 }
 .work-price {
-    font-size: 1.09rem;
+    font-size: max(14.51px, 1.09rem);
     font-weight: 500;
     margin-bottom: 1rem;
 }
@@ -248,7 +248,7 @@ body {
     color: var(--text-muted);
 }
 .work-description {
-    font-size: 0.95rem;
+    font-size: max(13.07px, 0.95rem);
     font-weight: 300;
     line-height: 1.65;
     margin-bottom: 1.25rem;
@@ -261,7 +261,7 @@ body {
     background: transparent;
     color: var(--deep-charcoal);
     font-family: 'SuisseIntl', sans-serif;
-    font-size: 0.94rem;
+    font-size: max(12.96px, 0.94rem);
     font-weight: 400;
     letter-spacing: 0.03em;
     text-decoration: none;
@@ -276,7 +276,7 @@ body {
     margin-top: 2rem;
     padding-top: 1rem;
     border-top: 1px solid var(--hairline);
-    font-size: 0.85rem;
+    font-size: max(12px, 0.85rem);
     font-weight: 300;
     line-height: 1.6;
     color: var(--text-muted);
@@ -285,7 +285,7 @@ body {
    note's colour with a faint underline (never a second button) */
 .work-collecting-link {
     margin-top: 0.6rem;
-    font-size: 0.85rem;
+    font-size: max(12px, 0.85rem);
     font-weight: 300;
     line-height: 1.6;
 }
@@ -306,7 +306,7 @@ body {
     display: inline-block;
     margin-top: 1.25rem;
     color: var(--deep-charcoal);
-    font-size: 0.94rem;
+    font-size: max(12.96px, 0.94rem);
     font-weight: 400;
     text-decoration: none;
     text-underline-offset: 0.2em;
@@ -384,14 +384,14 @@ body {
     .header-container { padding: 0 1.5rem; }
     .logo { font-size: 1.3rem; letter-spacing: 0.02em; }
     .nav-menu { gap: 1.1rem; }
-    .nav-menu a { font-size: 0.85rem; letter-spacing: 0.01em; }
+    .nav-menu a { font-size: max(12px, 0.85rem); letter-spacing: 0.01em; }
     .page { padding: var(--page-top-mobile) 1.5rem 5rem; }
-    .back-link { font-size: 1.05rem; }
+    .back-link { font-size: max(14.11px, 1.05rem); }
     .work-title { font-size: 1.7rem; }
 }
 
 @media (max-width: 480px) {
-    .logo { font-size: 1.2rem; }
+    .logo { font-size: max(15.55px, 1.2rem); }
     .nav-menu { gap: 0.5rem; }
     .nav-menu a { font-size: max(12px, 0.8rem); }
     .size-list { grid-template-columns: 1fr max-content; }
@@ -403,7 +403,7 @@ body {
 }
 
 @media (max-width: 350px) {
-    .logo { font-size: 1.05rem; }
+    .logo { font-size: max(14.11px, 1.05rem); }
     .header-container { gap: 0.75rem; }
     .nav-menu { gap: 0.6rem; }
     .nav-menu a { font-size: max(11.52px, 0.72rem); }
@@ -468,7 +468,7 @@ body {
 }
 .lightbox-caption {
     color: var(--deep-charcoal);
-    font-size: 0.85rem;
+    font-size: max(12px, 0.85rem);
     font-weight: 300;
     letter-spacing: 0.04em;
     text-align: left;
@@ -487,7 +487,7 @@ body {
     background: none;
     color: var(--text-muted);
     font-family: 'SuisseIntl', sans-serif;
-    font-size: 0.85rem;
+    font-size: max(12px, 0.85rem);
     font-weight: 300;
     letter-spacing: 0.04em;
     transition: color 0.2s ease, border-color 0.2s ease;
@@ -509,7 +509,7 @@ body {
     border: none;
     background: none;
     color: var(--deep-charcoal);
-    font-size: 1.1rem;
+    font-size: max(14.61px, 1.1rem);
     font-weight: 300;
     line-height: 1;
     opacity: 0.55;
@@ -575,7 +575,7 @@ body { cursor: none; }
     gap: 2rem;
 }
 .cookie-text {
-    font-size: 0.9rem;
+    font-size: max(12.53px, 0.9rem);
     font-weight: 300;
     line-height: 1.4;
 }
@@ -597,11 +597,11 @@ body { cursor: none; }
     border: none;
     padding: 0.5rem 1.25rem;
     border-radius: 2px;
-    font-size: 0.85rem;
+    font-size: max(12px, 0.85rem);
     font-weight: 500;
 }
 .essential-link {
-    font-size: 0.85rem;
+    font-size: max(12px, 0.85rem);
     color: rgba(253, 252, 248, 0.7);
     text-decoration: underline;
 }
@@ -664,7 +664,7 @@ body.enquiry-open { overflow: hidden; }
 .enquiry-field input,
 .enquiry-field textarea {
     width: 100%;
-    font: inherit; font-size: 1rem; font-weight: 300;
+    font: inherit; font-size: max(13.6px, 1rem); font-weight: 300;
     color: var(--deep-charcoal);
     background: var(--warm-off-white);
     border: 1px solid rgba(44, 44, 44, 0.2);
@@ -687,7 +687,7 @@ body.enquiry-open { overflow: hidden; }
     padding: 1rem 1.25rem;
     background: var(--deep-charcoal); color: var(--warm-off-white);
     border: 1px solid var(--deep-charcoal);
-    font: inherit; font-size: 0.94rem; font-weight: 400; letter-spacing: 0.04em;
+    font: inherit; font-size: max(12.96px, 0.94rem); font-weight: 400; letter-spacing: 0.04em;
     transition: background 0.25s ease, color 0.25s ease;
 }
 .enquiry-submit:hover { background: transparent; color: var(--deep-charcoal); }
@@ -702,7 +702,7 @@ body.enquiry-open { overflow: hidden; }
     padding: 0.85rem 1rem;
     background: var(--warm-off-white);
     border-left: 2px solid #9A3F2B;
-    font-size: 0.875rem; font-weight: 300; line-height: 1.55;
+    font-size: max(12.25px, 0.875rem); font-weight: 300; line-height: 1.55;
 }
 .enquiry-error strong { font-weight: 500; color: #9A3F2B; }
 .enquiry-error a { color: inherit; font-weight: 500; text-underline-offset: 0.2em; }
@@ -710,10 +710,10 @@ body.enquiry-open { overflow: hidden; }
 .enquiry.is-sent form, .enquiry.is-sent .enquiry-work { display: none; }
 .enquiry.is-sent .enquiry-done { display: block; }
 .enquiry-done h2 { font-size: 1.6rem; font-weight: 300; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
-.enquiry-done p { font-size: 0.94rem; font-weight: 300; line-height: 1.65; margin-bottom: 1.5rem; }
+.enquiry-done p { font-size: max(12.96px, 0.94rem); font-weight: 300; line-height: 1.65; margin-bottom: 1.5rem; }
 .enquiry-done button {
     background: none; border: 0; padding: 0;
-    font: inherit; font-size: 0.94rem; color: var(--deep-charcoal);
+    font: inherit; font-size: max(12.96px, 0.94rem); color: var(--deep-charcoal);
     text-decoration: underline; text-underline-offset: 0.2em;
 }
 .enquiry-bot { position: absolute; left: -9999px; }

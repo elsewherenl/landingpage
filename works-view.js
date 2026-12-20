@@ -74,7 +74,11 @@
             var size = '', edition = '';
             lines.forEach(function (l) {
                 if (/^edition/i.test(l)) edition = l;
-                else if (/×|\bcm\b|sizing/i.test(l)) size = l;
+                else if (/×|\bcm\b|sizing/i.test(l)) {
+                    // "Printed 2026 · 20 × 30 cm" → "20 × 30 cm"
+                    size = l.split('·').map(function (x) { return x.trim(); })
+                        .filter(function (x) { return /×|\bcm\b|sizing/i.test(x); })[0] || l;
+                }
             });
             list = document.createElement('ul');
             list.className = 'size-list wv-sizes';
