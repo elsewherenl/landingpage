@@ -155,7 +155,17 @@
             if (!lastH) lastH = target;
             function place(row, h) {
                 lastH = h;
-                row.forEach(function (it) { it.el.style.setProperty('--w', (it.r * h).toFixed(2) + 'px'); });
+                var used = gap * (row.length - 1);
+                row.forEach(function (it) {
+                    var w = Math.floor(it.r * h * 100) / 100;
+                    used += w;
+                    it.el.style.setProperty('--w', w + 'px');
+                    it.el.style.removeProperty('--mr');
+                });
+                // A row that doesn't fill the width keeps the rest of it empty,
+                // so the next row's first photo can't move up beside it
+                var spare = W - used;
+                if (spare > 1) row[row.length - 1].el.style.setProperty('--mr', spare.toFixed(2) + 'px');
             }
             function fullH(row) {
                 var sum = row.reduce(function (a, it) { return a + it.r; }, 0);
@@ -176,7 +186,12 @@
                 place(row, h);
                 row = [];
             });
-            if (row.length) place(row, Math.min(fullH(row), lastH)); // no taller than the row above
+            if (row.length) {
+                // No taller than the row above, unless a narrow photo would
+                // then be too small to read
+                var minR = Math.min.apply(null, row.map(function (x) { return x.r; }));
+                place(row, Math.min(fullH(row), Math.max(lastH, Math.min(MIN_W / minR, target * 1.35))));
+            }
         });
     }
     if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(section);

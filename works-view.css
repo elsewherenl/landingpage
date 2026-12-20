@@ -70,7 +70,7 @@
     max-width: none;
     grid-row: auto;
     grid-column: auto;
-    margin: 0; /* pages that stagger their cards (Andrea, Mitsutaka, Aleksey) */
+    margin: 0 var(--mr, 0) 0 0; /* no page's stagger (Andrea, Mitsutaka, Aleksey); --mr ends a short row */
     container-type: inline-size;
 }
 #works.is-grid .works-grid .work-card figure {
