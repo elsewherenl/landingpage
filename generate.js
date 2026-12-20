@@ -509,6 +509,7 @@ function buildWorkJsonLd(work, artist, artistKey, pageTitle, description) {
         '@type': ['VisualArtwork', 'Product'],
         '@id': `${url}#artwork`,
         name: work.title,
+        ...(work.card_title ? { alternateName: work.card_title } : {}),
         description: work.description ||
             `${printPhrase(work).replace(/^l/, 'L')} of ${work.title} by ${artist.name}` +
             (single ? `, ${single.edition.charAt(0).toLowerCase()}${single.edition.slice(1)}.` : `, in ${sizes.length} sizes.`),
@@ -671,6 +672,7 @@ ${jsonLd}
             <ul class="nav-menu">
                 <li><a href="/artists">Artists &amp; Works</a></li>
                 <li><a href="/spotlight">Spotlights</a></li>
+                <li><a href="/exhibitions">Exhibitions</a></li>
                 <li><a href="/art-sourcing">Art Sourcing</a></li>
                 <li><a href="/about">About</a></li>
             </ul>
@@ -894,7 +896,14 @@ const ORGANIZATION = {
         'Contemporary photography',
         'Fine art photography',
         'Limited-edition photographic prints',
-        'Art sourcing and advisory'
+        'Art sourcing and advisory',
+        'Photography exhibitions'
+    ],
+    // The exhibitions elsewhere has staged; each ExhibitionEvent is on
+    // exhibitions.html. Add a new exhibition here when it goes on that page.
+    event: [
+        { '@id': `${SITE}/exhibitions#skina-elsewhere` },
+        { '@id': `${SITE}/exhibitions#alpha` }
     ],
     sameAs: ['https://www.instagram.com/elsewhere___collective'],
     hasMerchantReturnPolicy: RETURN_POLICY
@@ -905,6 +914,7 @@ const PAGE_FILE_BY_URL = {
     [`${SITE}/`]: 'index.html',
     [`${SITE}/about`]: 'about.html',
     [`${SITE}/art-sourcing`]: 'art-sourcing.html',
+    [`${SITE}/exhibitions`]: 'exhibitions.html',
     [`${SITE}/spotlight`]: 'spotlight.html',
     [`${SITE}/collecting`]: 'collecting.html',
     [`${SITE}/terms`]: 'terms.html',

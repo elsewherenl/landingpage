@@ -717,7 +717,16 @@
                 "Contemporary photography",
                 "Fine art photography",
                 "Limited-edition photographic prints",
-                "Art sourcing and advisory"
+                "Art sourcing and advisory",
+                "Photography exhibitions"
+            ],
+            "event": [
+                {
+                    "@id": "https://elsewherecollective.nl/exhibitions#skina-elsewhere"
+                },
+                {
+                    "@id": "https://elsewherecollective.nl/exhibitions#alpha"
+                }
             ],
             "sameAs": [
                 "https://www.instagram.com/elsewhere___collective"
@@ -1239,6 +1248,24 @@ document.addEventListener('DOMContentLoaded', function() {
         color: rgba(44, 44, 44, 0.85);
         max-width: 52ch;
         margin-bottom: 1.1rem;
+    }
+
+    /* Exhibitions with elsewhere: a short list under About, to grow
+       into an exhibition history */
+    .about-exhibitions {
+        margin-top: 1.75rem;
+    }
+
+    .about-copy .about-exhibitions h3 {
+        font-size: 0.8rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: var(--text-muted, #6F6B67);
+        margin-bottom: 0.45rem;
+    }
+
+    .about-copy .about-exhibitions p {
+        margin-bottom: 0.3rem;
     }
 
     .about-quote {
@@ -2353,6 +2380,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <ul class="nav-menu">
                 <li><a href="/artists">Artists &amp; Works</a></li>
                 <li><a href="/spotlight">Spotlights</a></li>
+                <li><a href="/exhibitions">Exhibitions</a></li>
                 <li><a href="/art-sourcing">Art Sourcing</a></li>
                 <li><a href="/about">About</a></li>
             </ul>
@@ -2388,6 +2416,11 @@ document.addEventListener('DOMContentLoaded', function() {
             <p>His is a practice of slow image-making. Working entirely in analogue, he draws on broad experience in photography and a passion for composition, handcraft and printmaking, finding purpose in every detail. In response to the constant proliferation of imagery, he seeks to restore attention to the individual photograph.</p>
             <p>His work reflects a fascination with the relationship between humanity and the natural world, drawing attention to environmental change and the consequences of human intervention in the landscapes we inhabit.</p>
             <p>Featured in our Spotlights: <a href="/spotlight#elias-kepplinger" class="text-link">The Moving Mountain</a>.</p>
+            <div class="about-exhibitions">
+                <h3>Exhibitions with elsewhere</h3>
+                <p><a href="/exhibitions#skina-elsewhere" class="text-link">Skina &times; elsewhere, Amsterdam, 2026&ndash;27</a> &#8599;</p>
+            </div>
+
         </div>
 
         <div class="about-detail-wrap">

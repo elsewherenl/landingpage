@@ -73,7 +73,8 @@
                         "Product"
                     ],
                     "@id": "https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-04#artwork",
-                    "name": "Untitled 04",
+                    "name": "Ice Fishers 04",
+                    "alternateName": "Untitled 04",
                     "description": "Three ice fishers sheltering under plastic sheeting, small on a white frozen river in fog. Hahnemühle FineArt Baryta print by Aleksey Kondratyev, from the series Ice Fishers.",
                     "image": "https://elsewherecollective.nl/images/aleksey/Aleksey_Untitled_04_web.jpg",
                     "url": "https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-04",
@@ -159,7 +160,8 @@
                         "Product"
                     ],
                     "@id": "https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-15#artwork",
-                    "name": "Untitled 15",
+                    "name": "Ice Fishers 15",
+                    "alternateName": "Untitled 15",
                     "description": "Two ice fishers sheltering under clear plastic sheeting on a snow-covered river, a wooden stick upright beside them. Hahnemühle FineArt Baryta print by Aleksey Kondratyev, from the series Ice Fishers.",
                     "image": "https://elsewherecollective.nl/images/aleksey/Aleksey_Ice_Fishers_2_web.jpg",
                     "url": "https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-15",
@@ -245,7 +247,8 @@
                         "Product"
                     ],
                     "@id": "https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-20#artwork",
-                    "name": "Untitled 20",
+                    "name": "Ice Fishers 20",
+                    "alternateName": "Untitled 20",
                     "description": "An ice fisher sheltering under clear plastic sheeting on a snow-covered river. Hahnemühle FineArt Baryta print by Aleksey Kondratyev, from the series Ice Fishers.",
                     "image": "https://elsewherecollective.nl/images/aleksey/Aleksey_Ice_Fishers_1_web.jpg",
                     "url": "https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-20",
@@ -363,7 +366,16 @@
                 "Contemporary photography",
                 "Fine art photography",
                 "Limited-edition photographic prints",
-                "Art sourcing and advisory"
+                "Art sourcing and advisory",
+                "Photography exhibitions"
+            ],
+            "event": [
+                {
+                    "@id": "https://elsewherecollective.nl/exhibitions#skina-elsewhere"
+                },
+                {
+                    "@id": "https://elsewherecollective.nl/exhibitions#alpha"
+                }
             ],
             "sameAs": [
                 "https://www.instagram.com/elsewhere___collective"
@@ -885,6 +897,24 @@ document.addEventListener('DOMContentLoaded', function() {
         color: rgba(44, 44, 44, 0.85);
         max-width: 52ch;
         margin-bottom: 1.1rem;
+    }
+
+    /* Exhibitions with elsewhere: a short list under About, to grow
+       into an exhibition history */
+    .about-exhibitions {
+        margin-top: 1.75rem;
+    }
+
+    .about-copy .about-exhibitions h3 {
+        font-size: 0.8rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: var(--text-muted, #6F6B67);
+        margin-bottom: 0.45rem;
+    }
+
+    .about-copy .about-exhibitions p {
+        margin-bottom: 0.3rem;
     }
 
     .about-quote {
@@ -1848,6 +1878,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <ul class="nav-menu">
                 <li><a href="/artists">Artists &amp; Works</a></li>
                 <li><a href="/spotlight">Spotlights</a></li>
+                <li><a href="/exhibitions">Exhibitions</a></li>
                 <li><a href="/art-sourcing">Art Sourcing</a></li>
                 <li><a href="/about">About</a></li>
             </ul>
@@ -1884,6 +1915,11 @@ document.addEventListener('DOMContentLoaded', function() {
             <p>Moving between documentary observation and abstraction, his photography combines a distinctive sense of space, scale and composition with an interest in the relationship between people and their environments.</p>
             <p>His work has been exhibited internationally, including at Les Rencontres d&rsquo;Arles and the Benaki Museum in Athens, and featured in publications including the British Journal of Photography, National Geographic and The New York Times.</p>
             <p>Featured in our Spotlights: <a href="/spotlight#aleksey-kondratyev" class="text-link">Ice Fishers</a>.</p>
+            <div class="about-exhibitions">
+                <h3>Exhibitions with elsewhere</h3>
+                <p><a href="/exhibitions#skina-elsewhere" class="text-link">Skina &times; elsewhere, Amsterdam, 2026&ndash;27</a> &#8599;</p>
+            </div>
+
         </div>
 
         <div class="about-detail-wrap">
