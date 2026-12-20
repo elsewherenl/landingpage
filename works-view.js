@@ -2,8 +2,9 @@
    Needs, on the page: <section class="works-section" id="works"> with the
    works in .works-grid > .work-card, and the .works-toolbar markup (two
    .view-btn buttons, data-view "gallery" and "grid") just above the first
-   .works-grid. Gallery, the page's own layout, is the default; the choice
-   isn't stored. In Grid a photo opens the lightbox as usual, and each work
+   .works-grid. Gallery, the page's own layout, is the default (or Grid, with
+   data-default-view="grid" on #works); a choice
+   the visitor makes is kept for the visit in sessionStorage (ec_works_view). In Grid a photo opens the lightbox as usual, and each work
    has three lines, left-aligned with the photo: title, price ("From €X" for several sizes) and
    "Sizes & editions +" (or "Details & edition +" for one size), which
    opens its sizes, editions and Enquire, one work at a time. Load with defer,
@@ -137,7 +138,19 @@
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
     }
+    // The visitor's choice holds across artist pages for the visit (tab):
+    // stored only once they press a view, removed when the tab closes
+    var KEY = 'ec_works_view';
+    // A page can open in Grid (data-default-view="grid" on #works); the
+    // visitor's own choice, if any, wins
+    var start = section.getAttribute('data-default-view') || 'gallery';
+    try { start = sessionStorage.getItem(KEY) || start; } catch (e) {}
+    setView(start === 'grid' ? 'grid' : 'gallery');
     buttons.forEach(function (b) {
-        b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+        b.addEventListener('click', function () {
+            var view = b.getAttribute('data-view');
+            setView(view);
+            try { sessionStorage.setItem(KEY, view); } catch (e) {}
+        });
     });
 })();

@@ -41,6 +41,7 @@
 #works .wv-sizes { display: none; }
 
 #works.is-grid .work-meta,
+#works.is-grid .work-description,
 #works.is-grid .work-price,
 #works.is-grid .enquire-btn,
 #works.is-grid .size-list,
@@ -67,7 +68,15 @@
    Each photo is centred across it and sits on its bottom edge, so every
    title starts the same distance below its photo and on one line across
    the row. */
-#works.is-grid .works-grid .work-card figure { margin-bottom: 0; }
+#works.is-grid .works-grid .work-card figure {
+    margin-bottom: 0;
+    aspect-ratio: auto; /* pages that frame works in a fixed shape (Nad) */
+    background: none;
+}
+#works.is-grid .works-grid .work-card img {
+    height: auto;
+    object-fit: fill;
+}
 #works.is-grid .works-grid .work-card > .work-media {
     align-self: center;
     width: calc(100cqi * min(1, var(--r, 1)));

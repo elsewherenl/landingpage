@@ -2432,7 +2432,12 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </section>
 
-    <section class="works-section" id="works">
+    <section class="works-section" id="works" data-default-view="grid">
+        <script>
+        /* Opens in Grid (or the view chosen earlier in this visit) before first paint; works-view.js does the rest */
+        (function () { var v = 'grid'; try { v = sessionStorage.getItem('ec_works_view') || v; } catch (e) {}
+            if (v === 'grid') document.getElementById('works').classList.add('is-grid'); })();
+        </script>
         <div class="works-top">
             <div class="works-index">
             <div class="works-header">

@@ -1948,8 +1948,10 @@ document.addEventListener('DOMContentLoaded', function() {
     </style>
     <link rel="stylesheet" href="site-nav.css">
     <link rel="stylesheet" href="site-footer.css">
+    <link rel="stylesheet" href="works-view.css">
     <script src="site-nav.js" defer></script>
     <script src="site-footer.js" defer></script>
+    <script src="works-view.js" defer></script>
     <script src="image-protect.js" defer></script>
     <script src="ai-referral.js" defer></script>
 </head>
@@ -2040,6 +2042,17 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <!-- Horse / Men works supplied by the artist. Each work has its own title; enquiry emails carry the title and the size. Same three sizes and prices for every work. -->
+        <div class="works-toolbar">
+            <div class="view-toggle" role="group" aria-label="View">
+                <button type="button" class="view-btn is-active" data-view="gallery" aria-pressed="true" aria-label="Gallery view" title="Gallery view">
+                    <svg viewBox="1 1 16 16" aria-hidden="true"><rect x="1" y="1" width="7" height="16"/><rect x="10" y="1" width="7" height="16"/></svg>
+                </button>
+                <button type="button" class="view-btn" data-view="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">
+                    <svg viewBox="1 1 16 16" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="13" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="1" y="13" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><rect x="13" y="13" width="4" height="4"/></svg>
+                </button>
+            </div>
+        </div>
+
         <div class="works-grid">
             <article class="work-card" id="the-unveiling-of-sardar-badshah">
                 <div class="work-media">
