@@ -63,8 +63,8 @@ const DESTINATIONS = [
         enabled: true,
         name: 'Delivery in the Netherlands',
         countries: ['NL'],
-        rates: { small: 15, medium: 20, large: 25 }, // the user's rates from 2026-12-21: packaging, tracking and insurance included
-        message: 'Unframed print, delivered within the Netherlands. Delivery includes protective packaging, tracking and insurance. For international delivery or framing, please enquire.',
+        rates: { small: 15, medium: 20, large: 25 }, // the user's rates from 2026-12-21 (with an allowance for insurance; insurance not claimed until cover is confirmed)
+        message: 'Unframed print, delivered within the Netherlands. Delivery includes protective packaging and tracking. For international delivery or framing, please enquire.',
     },
     {
         id: 'eu',

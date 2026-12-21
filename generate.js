@@ -429,7 +429,7 @@ const DEFAULT_COLLECTING_NOTE = 'All works are offered in limited editions and a
 // Online purchase: the destination whose Stripe links the work pages use (stripe-sync.js
 // DESTINATIONS; Netherlands only at launch), and the line under Purchase and Enquire.
 const PURCHASE_DESTINATION = 'nl';
-const PURCHASE_NOTE = 'Online purchases are available within the Netherlands, with tracked and insured delivery. International delivery and framing are available on request.';
+const PURCHASE_NOTE = 'Online purchases are available within the Netherlands, with tracked delivery. International delivery and framing are available on request.';
 // With Purchase on the page, framing is in PURCHASE_NOTE, so the collecting note drops its own framing sentence
 const withoutFraming = note => note.replace(/\s*Professional framing is available on request\.?/i, '').trim();
 
@@ -1115,7 +1115,7 @@ function buildCollectingSection(data, onSale) {
         '- Prices: all prices are in euros. No VAT is charged: elsewhere participates in the Dutch small business scheme (KOR). Online purchases show delivery at checkout; for enquiries, delivery and any framing costs are confirmed before purchase.',
         '- Editions and authenticity: every work is a limited edition, with the edition size given for each print size, and comes with a certificate of authenticity.',
         '- Framing: can be arranged on request, with advice on options for the work and its setting. Works bought online are supplied unframed. Framing options and costs are confirmed before purchase.',
-        '- Delivery: typically within 10 days of receipt of payment, depending on the artwork, production, framing and destination. Online purchases are delivered within the Netherlands with tracked, insured delivery (€15, €20 or €25 by print size). International delivery is available on request.',
+        '- Delivery: typically within 10 days of receipt of payment, depending on the artwork, production, framing and destination. Online purchases are delivered within the Netherlands with tracked delivery (€15, €20 or €25 by print size). International delivery is available on request.',
         '- Returns: consumers buying remotely can withdraw within 14 days of receiving the artwork, without giving a reason, and return it within a further 14 days. The buyer pays the direct cost of returning it, except where it was damaged or defective before delivery.',
         '- Viewing: works can be seen in person on request.',
         '- Advice: elsewhere helps with choosing a size, framing, and how a work might sit within a space.', '',
