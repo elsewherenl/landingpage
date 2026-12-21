@@ -1057,15 +1057,15 @@ document.addEventListener('DOMContentLoaded', function() {
         align-self: start;
     }
 
-    /* Each card spans five shared rows (image, title, description, materials,
-       sizes) so those line up across the two cards in a row, whatever the
+    /* Each card spans six shared rows (image, title, description, materials,
+       sizes, View work link) so those line up across the two cards in a row, whatever the
        length of each description. row-gap: 0, or the subgrid would inherit the
        5rem gap between cards. The caption's children sit directly in the
        card's rows. */
     .work-card {
         display: grid;
         grid-template-rows: subgrid;
-        grid-row: span 5;
+        grid-row: span 6;
         row-gap: 0;
     }
 
@@ -1079,6 +1079,15 @@ document.addEventListener('DOMContentLoaded', function() {
     .work-description { grid-row: 3; }
     .work-caption .work-meta { grid-row: 4; }
     .size-list { grid-row: 5; }
+    /* "View work" (added by works-view.js) takes the last row, and the gap
+       below the sizes moves below it */
+    .work-caption .work-view-link { grid-row: 6; align-self: start; }
+    .works-grid .work-card:has(.work-view-link) .size-list { margin-bottom: 0; }
+    .works-grid .work-view-link { margin-bottom: 5rem; }
+    .works-grid .work-card:last-child .work-view-link,
+    .works-grid .work-card:nth-child(odd):nth-last-child(2) .work-view-link {
+        margin-bottom: 0;
+    }
 
     .work-card figure {
         aspect-ratio: 3 / 2;
@@ -1407,6 +1416,9 @@ document.addEventListener('DOMContentLoaded', function() {
             grid-template-rows: none;
             row-gap: 5rem;
         }
+        .works-grid .work-view-link,
+        .works-grid .work-card:last-child .work-view-link,
+        .works-grid .work-card:nth-child(odd):nth-last-child(2) .work-view-link,
         .works-grid .size-list,
         .works-grid .work-card:last-child .size-list,
         .works-grid .work-card:nth-child(odd):nth-last-child(2) .size-list {
