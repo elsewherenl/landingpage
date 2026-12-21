@@ -118,3 +118,54 @@
         font-size: 1.5rem;
     }
 }
+
+/* Fallback cookie banner (each page builds it only if the Silktide script
+   fails to load): the same look as the Silktide banner (both buttons alike). Colours, type and
+   buttons only; each page's own CSS still does the layout. Selectors start
+   with html body to win over the pages' inline styles, which load later. */
+html body .cookie-banner {
+    background: #FDFCF8;
+    color: #2C2C2C;
+    border-top: 1px solid rgba(44, 44, 44, 0.14);
+    box-shadow: 0 -0.5rem 2rem rgba(44, 44, 44, 0.06);
+}
+html body .cookie-banner .cookie-text {
+    color: rgba(44, 44, 44, 0.8);
+    font-weight: 300;
+}
+html body .cookie-banner .cookie-link {
+    color: inherit;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: rgba(44, 44, 44, 0.35);
+    text-underline-offset: 0.2em;
+}
+html body .cookie-banner .cookie-link:hover {
+    color: #2C2C2C;
+    text-decoration-color: #2C2C2C;
+}
+html body .cookie-banner .cookie-button,
+html body .cookie-banner .essential-link {
+    padding: 0.6rem 1.25rem;
+    border: 1px solid #2C2C2C;
+    border-radius: 0;
+    font-family: 'SuisseIntl', sans-serif;
+    font-size: max(12px, 0.85rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transform: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+html body .cookie-banner .cookie-button,
+html body .cookie-banner .essential-link {
+    background: transparent;
+    color: #2C2C2C;
+}
+html body .cookie-banner .cookie-button:hover,
+html body .cookie-banner .essential-link:hover {
+    background: #2C2C2C;
+    color: #FDFCF8;
+    transform: none;
+}

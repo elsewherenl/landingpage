@@ -541,13 +541,10 @@
   right: 0.625rem;
 }
 
-/* Hidden everywhere — the persistent reopen-preferences icon competes with the
-   lightbox close/nav controls and other bottom-right UI at every screen size.
-   index.html has its own "Cookie Preferences" footer link that reopens
-   silktideCookieBannerManager.showPreferences() instead; the other pages
-   currently have no equivalent, so a visitor there who dismisses the banner
-   has no in-page way to reopen it until that's added elsewhere too.
-   !important is needed since the JS sets display:flex as an inline style. */
+/* Hidden everywhere: the floating icon competes with the lightbox controls
+   and other bottom-right UI. Visitors reopen Settings with "Cookie settings"
+   in the footer instead (site-footer.js). !important is needed since the JS
+   sets display:flex as an inline style. */
 #silktide-cookie-icon {
   display: none !important;
 }
@@ -625,4 +622,125 @@
     opacity: 1;
     transform: translate(0px, 0px);
   }
+}
+
+/* --------------------------------
+  elsewhere style (2026-12-21): off-white panel, charcoal hairline buttons,
+  square corners, Light/Medium type, no terracotta, no Silktide mark.
+  Overrides the defaults above; keep it last in the file.
+-------------------------------- */
+#silktide-wrapper {
+  --focus: 0 0 0 2px #FDFCF8, 0 0 0 3px #2C2C2C;
+  --backdropBackgroundColor: rgba(44, 44, 44, 0.3);
+}
+#silktide-banner,
+#silktide-modal {
+  background-color: #FDFCF8;
+  color: #2C2C2C;
+  border: 1px solid rgba(44, 44, 44, 0.14);
+  border-radius: 0;
+  box-shadow: 0 0.75rem 2.5rem rgba(44, 44, 44, 0.08);
+}
+#silktide-banner p,
+#silktide-modal p,
+#silktide-modal .cookie-type-description p {
+  color: rgba(44, 44, 44, 0.8);
+  font-weight: 300;
+}
+#silktide-banner a,
+#silktide-banner a:hover {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(44, 44, 44, 0.35);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s ease;
+}
+#silktide-banner a:hover { text-decoration-color: #2C2C2C; }
+#silktide-wrapper a:focus,
+#silktide-wrapper #silktide-banner button:focus,
+#silktide-wrapper #silktide-modal button:focus { border-radius: 0; }
+/* The script focuses the first button when the banner opens. Show the ring
+   only to keyboard users, so it never makes Accept all stand out. */
+#silktide-wrapper #silktide-banner button:focus:not(:focus-visible),
+#silktide-wrapper #silktide-modal button:focus:not(:focus-visible) { box-shadow: none; }
+
+/* Buttons: square, hairline, charcoal. Accept all and Essential only look
+   exactly alike (outlined, filled on hover), so neither is favoured. */
+#silktide-wrapper .st-button,
+#silktide-wrapper .st-button--secondary {
+  background-color: transparent;
+  color: #2C2C2C;
+  border: 1px solid #2C2C2C;
+  border-radius: 0;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+#silktide-wrapper .st-button:hover,
+#silktide-wrapper .st-button--primary:hover,
+#silktide-wrapper .st-button--secondary:hover {
+  background-color: #2C2C2C;
+  color: #FDFCF8;
+}
+
+/* Settings link: muted, faint underline, a real arrow */
+#silktide-banner .preferences {
+  color: rgba(44, 44, 44, 0.75);
+  font-family: inherit;
+  font-weight: 300;
+  gap: 0.375rem;
+}
+#silktide-banner .preferences span {
+  text-decoration-color: rgba(44, 44, 44, 0.35);
+  text-underline-offset: 0.2em;
+}
+#silktide-banner .preferences span:hover { color: #2C2C2C; text-decoration-color: #2C2C2C; }
+#silktide-banner .preferences:after { content: '\2192'; }
+
+/* No Silktide mark */
+#silktide-banner a.silktide-logo { display: none; }
+
+/* Settings panel */
+#silktide-modal h1 { color: #2C2C2C; font-weight: 400; }
+#silktide-modal legend { color: #2C2C2C; font-weight: 500; }
+#silktide-modal .modal-close { background: transparent; padding: 0.625rem; }
+#silktide-modal .modal-close svg { fill: #2C2C2C; width: 0.875rem; height: 0.875rem; }
+#silktide-modal section::-webkit-scrollbar-thumb { background-color: rgba(44, 44, 44, 0.3); }
+
+/* Toggles: small, thin, charcoal when on, no ON/OFF text */
+#silktide-modal .switch,
+#silktide-modal .switch__pill { width: 2.5rem; height: 1.375rem; }
+#silktide-modal .switch { margin-top: 0.125rem; }
+#silktide-modal .switch:focus-within { border-radius: 999px; }
+#silktide-modal .switch__pill {
+  box-sizing: border-box;
+  background: transparent;
+  border: 1px solid rgba(44, 44, 44, 0.45);
+  border-radius: 999px;
+  transition: background 150ms ease-out, border-color 150ms ease-out;
+}
+#silktide-modal .switch__dot {
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: rgba(44, 44, 44, 0.55);
+}
+#silktide-modal .switch__off,
+#silktide-modal .switch__on { display: none; }
+#silktide-modal .switch input:checked + .switch__pill { background: #2C2C2C; border-color: #2C2C2C; }
+#silktide-modal .switch input:checked ~ .switch__dot { left: calc(100% - 1.125rem); background: #FDFCF8; }
+#silktide-modal .switch input:disabled + .switch__pill,
+#silktide-modal .switch input:disabled ~ .switch__dot { opacity: 0.4; }
+
+/* Necessary cookies: "Always enabled" in place of a switch */
+#silktide-modal .cookie-always {
+  flex-shrink: 0;
+  font-size: max(12px, 0.8125rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(44, 44, 44, 0.6);
+  white-space: nowrap;
+  margin-top: 0.125rem;
 }

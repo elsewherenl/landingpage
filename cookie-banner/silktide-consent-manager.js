@@ -406,6 +406,10 @@ class SilktideCookieBanner {
         : ''
     }>${rejectNonEssentialButtonText}</button>`;
     
+    // Save preferences: stores the switches as they are set (elsewhere, 2026-12-21)
+    const savePreferencesText = this.config.text?.preferences?.saveButtonText || 'Save preferences';
+    const savePreferencesButton = `<button class="preferences-save st-button">${savePreferencesText}</button>`;
+
     // Credit link
     const creditLinkText = this.config.text?.preferences?.creditLinkText || 'Get this banner for free';
     const creditLinkAccessibleLabel = this.config.text?.preferences?.creditLinkAccessibleLabel;
@@ -444,15 +448,13 @@ class SilktideCookieBanner {
                 <legend>${type.name}</legend>
                 <div class="cookie-type-content">
                     <div class="cookie-type-description">${type.description}</div>
-                    <label class="switch" for="cookies-${type.id}">
-                        <input type="checkbox" id="cookies-${type.id}" ${
-              type.required ? 'checked disabled' : isChecked ? 'checked' : ''
-            } />
+                    ${type.required ? '<span class="cookie-always">Always enabled</span>' : `<label class="switch" for="cookies-${type.id}">
+                        <input type="checkbox" id="cookies-${type.id}" ${isChecked ? 'checked' : ''} />
                         <span class="switch__pill" aria-hidden="true"></span>
                         <span class="switch__dot" aria-hidden="true"></span>
                         <span class="switch__off" aria-hidden="true">Off</span>
                         <span class="switch__on" aria-hidden="true">On</span>
-                    </label>
+                    </label>`}
                 </div>
             </fieldset>
         `;
@@ -460,6 +462,7 @@ class SilktideCookieBanner {
           .join('')}
       </section>
       <footer>
+        ${savePreferencesButton}
         ${acceptAllButton}
         ${rejectNonEssentialButton}
         ${creditLink}
@@ -496,12 +499,8 @@ class SilktideCookieBanner {
 
       this.updateCheckboxState(false); // read from storage when opening
     } else {
-      // Set that an initial choice was made when closing the modal
-      this.setInitialCookieChoiceMade();
-      
-      // Save current checkbox states to storage
-      this.updateCheckboxState(true);
-
+      // Closing doesn't save: switches only count once Save preferences,
+      // Accept all or Essential only is pressed (elsewhere, 2026-12-21).
       this.hideBackdrop();
       this.showCookieIcon();
       this.allowBodyScroll();
@@ -695,45 +694,19 @@ class SilktideCookieBanner {
           }
         }
         if (e.key === 'Escape') {
-          this.toggleModal(false);
+          // Same as the close button: a first-time visitor gets Essential only
+          closeButton?.click();
         }
       });
 
       closeButton?.focus();
 
-      // Update the checkbox event listeners
-      const preferencesSection = this.modal.querySelector('#cookie-preferences');
-      const checkboxes = preferencesSection.querySelectorAll('input[type="checkbox"]');
-      
-      checkboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', (event) => {
-          const [, cookieId] = event.target.id.split('cookies-');
-          const isAccepted = event.target.checked;
-          const previousValue = localStorage.getItem(
-            `silktideCookieChoice_${cookieId}${this.getBannerSuffix()}`
-          ) === 'true';
-          
-          // Only proceed if the value has actually changed
-          if (isAccepted !== previousValue) {
-            // Find the corresponding cookie type
-            const cookieType = this.config.cookieTypes.find(type => type.id === cookieId);
-            
-            if (cookieType) {
-              // Update localStorage
-              localStorage.setItem(
-                `silktideCookieChoice_${cookieId}${this.getBannerSuffix()}`,
-                isAccepted.toString()
-              );
-              
-              // Run the appropriate callback only if the value changed
-              if (isAccepted && typeof cookieType.onAccept === 'function') {
-                cookieType.onAccept();
-              } else if (!isAccepted && typeof cookieType.onReject === 'function') {
-                cookieType.onReject();
-              }
-            }
-          }
-        });
+      // Save preferences: store each switch as set and run its callback
+      const saveButton = this.modal.querySelector('.preferences-save');
+      saveButton?.addEventListener('click', () => {
+        this.setInitialCookieChoiceMade();
+        this.updateCheckboxState(true);
+        this.toggleModal(false);
       });
     }
 
@@ -768,16 +741,28 @@ class SilktideCookieBanner {
   }
 
   preventBodyScroll() {
+    // Keep the reader's place: opening Settings from the footer must not
+    // jump the page to the top (elsewhere, 2026-12-21).
+    if (document.body.style.position !== 'fixed') {
+      this.savedScrollY = window.scrollY;
+    }
     document.body.style.overflow = 'hidden';
     // Prevent iOS Safari scrolling
     document.body.style.position = 'fixed';
     document.body.style.width = '100%';
+    document.body.style.top = `-${this.savedScrollY || 0}px`;
   }
 
   allowBodyScroll() {
+    const wasFixed = document.body.style.position === 'fixed';
     document.body.style.overflow = '';
     document.body.style.position = '';
     document.body.style.width = '';
+    document.body.style.top = '';
+    if (wasFixed && this.savedScrollY) {
+      window.scrollTo({ top: this.savedScrollY, behavior: 'instant' }); // pages use smooth scrolling
+    }
+    this.savedScrollY = 0;
   }
 }
 
@@ -857,6 +842,10 @@ class SilktideCookieBanner {
   window.silktideCookieBannerManager.initCookieBanner = initCookieBanner;
   window.silktideCookieBannerManager.updateCookieBannerConfig = updateCookieBannerConfig;
   window.silktideCookieBannerManager.injectScript = injectScript;
+  // Opens the Settings panel, e.g. from the footer's "Cookie settings" link.
+  window.silktideCookieBannerManager.showPreferences = function () {
+    if (cookieBanner) cookieBanner.toggleModal(true);
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initCookieBanner, {once: true});
