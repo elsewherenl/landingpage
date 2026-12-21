@@ -23,6 +23,10 @@
 
     var cards = Array.prototype.slice.call(section.querySelectorAll('.works-grid .work-card'));
 
+    // The link from each card to its work page. Change to 'Details & purchase'
+    // once online purchase is live, so buyers know where to buy.
+    var WORK_LINK_LABEL = 'View work';
+
     function closeAll() {
         cards.forEach(function (c) {
             c.classList.remove('is-open');
@@ -99,6 +103,17 @@
             }
             list.appendChild(li);
             caption.appendChild(list);
+        }
+
+        // A quiet text link to the work's own page (where it can be purchased),
+        // from the title's link: under Enquire in Gallery, in the open panel in Grid
+        var workLink = title.querySelector('a[href^="/works/"]');
+        if (workLink) {
+            var view = document.createElement('a');
+            view.className = 'work-view-link';
+            view.href = workLink.getAttribute('href');
+            view.textContent = WORK_LINK_LABEL;
+            caption.appendChild(view);
         }
         if (!list) return;
 

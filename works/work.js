@@ -193,8 +193,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function open(link) {
         var row = link.closest('.size-row');
+        // With a size selector, Enquire is about the size chosen there
+        var chosen = !row ? article.querySelector('.size-select input:checked') : null;
         var size, price, edition;
-        if (row) {
+        if (chosen) {
+            size = chosen.value;
+            price = chosen.getAttribute('data-price') || '';
+            edition = chosen.getAttribute('data-edition') || '';
+        } else if (row) {
             size = text(row.querySelector('.size-dim'));
             price = text(row.querySelector('.size-price'));
             edition = text(row.querySelector('.size-edition'));
@@ -204,7 +210,9 @@ document.addEventListener('DOMContentLoaded', function () {
             var metaEl = article.querySelector('.work-meta');
             var meta = metaEl ? metaEl.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : '';
             size = (meta.match(/\d+(?:[.,]\d+)?\s*×\s*\d+(?:[.,]\d+)?\s*cm/) || [''])[0];
-            price = text(article.querySelector('.work-price'));
+            // With online purchase the price sits in the Purchase button (data-price)
+            var buy = article.querySelector('.purchase-btn');
+            price = text(article.querySelector('.work-price')) || (buy ? buy.getAttribute('data-price') : '');
             edition = (meta.match(/Edition of.*$/) || [''])[0];
         }
         var img = document.getElementById('workImage');
@@ -230,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.classList.add('enquiry-open');
         lastLink = link;
         trackEvent('enquire_click', Object.assign({ artist_name: artist, artwork_title: title, source: 'work_page' },
-            row ? { print_size: size } : {}));
+            size ? { print_size: size } : {}));
         setTimeout(function () { form.elements.name.focus({ preventScroll: true }); }, 50);
     }
 
@@ -241,8 +249,38 @@ document.addEventListener('DOMContentLoaded', function () {
         if (lastLink) lastLink.focus({ preventScroll: true });
     }
 
-    document.querySelectorAll('.enquire-btn, .size-enquire').forEach(function (link) {
+    document.querySelectorAll('.enquire-btn, .size-enquire, .enquire-link').forEach(function (link) {
         link.addEventListener('click', function (e) { e.preventDefault(); open(link); });
+    });
+
+    // Size selector: the Purchase button follows the chosen size (its price and Stripe link)
+    var buyBtn = document.getElementById('purchaseBtn');
+    document.querySelectorAll('.size-select input').forEach(function (r) {
+        r.addEventListener('change', function () {
+            if (!buyBtn || !r.checked) return;
+            buyBtn.href = r.getAttribute('data-url');
+            buyBtn.textContent = 'Purchase — ' + r.getAttribute('data-price');
+            buyBtn.setAttribute('data-size', r.value);
+            buyBtn.setAttribute('data-price', r.getAttribute('data-price'));
+            buyBtn.setAttribute('data-value', r.getAttribute('data-value'));
+        });
+    });
+    // Coming back from checkout, the browser may restore a different choice: match it
+    function syncChosen() {
+        var c = document.querySelector('.size-select input:checked');
+        if (c) c.dispatchEvent(new Event('change'));
+    }
+    syncChosen();
+    window.addEventListener('pageshow', syncChosen);
+
+    // Purchase goes to Stripe's checkout. This counts the click only: a completed
+    // payment is recorded by Stripe (and by the thank-you page's purchase_return).
+    document.querySelectorAll('.purchase-btn').forEach(function (link) {
+        link.addEventListener('click', function () {
+            trackEvent('purchase_click', { artist_name: artist, artwork_title: title,
+                print_size: link.getAttribute('data-size') || '', value: Number(link.getAttribute('data-value')) || 0,
+                currency: 'EUR', source: 'work_page' });
+        });
     });
     box.querySelector('.enquiry-close').addEventListener('click', close);
     box.querySelector('.enquiry-back').addEventListener('click', close);

@@ -365,6 +365,121 @@ body {
 .size-enquire:hover::after { transform: translateX(3px); }
 .work-meta + .size-list { margin-top: -0.25rem; }
 
+/* ---------- Online purchase (works with a live Stripe link) ----------
+   One Purchase button on every such page, in the outlined style the Enquire
+   button had; with several sizes, a size selector above it whose whole row is
+   clickable. Enquire becomes a quiet text link, then one line on delivery. No
+   filled or coloured elements: the page stays a gallery page. */
+.size-select {
+    border: 0;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    min-width: 0;
+}
+.size-select legend {
+    padding: 0;
+    margin-bottom: 0.6rem;
+    font-size: max(12.5px, 0.85rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--text-muted);
+}
+.size-option {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr auto;
+    column-gap: 0.75rem;
+    row-gap: 0.1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(44, 44, 44, 0.09);
+    cursor: pointer;
+    font-size: max(13px, 0.875rem);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+.size-option:first-of-type { border-top: 1px solid rgba(44, 44, 44, 0.09); }
+/* A plain ring, with a filled dot inside when chosen */
+.size-option input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin: 0;
+    border: 1px solid rgba(44, 44, 44, 0.55);
+    border-radius: 50%;
+    align-self: center;
+    grid-row: 1 / span 2;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.size-option input:checked {
+    border-color: var(--deep-charcoal);
+    box-shadow: inset 0 0 0 0.18rem var(--cream-bg), inset 0 0 0 1rem var(--deep-charcoal);
+}
+.size-option input:focus-visible { outline: 1px solid var(--deep-charcoal); outline-offset: 3px; }
+.opt-dim { font-weight: 500; color: var(--deep-charcoal); }
+.opt-price { font-weight: 500; text-align: right; white-space: nowrap; }
+.opt-edition { grid-column: 2 / -1; font-weight: 300; color: #736D67; }
+/* The chosen size reads darker; the others recede a little */
+.size-option:not(:has(input:checked)) .opt-dim,
+.size-option:not(:has(input:checked)) .opt-price { font-weight: 400; color: rgba(44, 44, 44, 0.75); }
+.size-option.is-soldout { cursor: default; }
+.size-option.is-soldout input { border-color: rgba(44, 44, 44, 0.2); cursor: default; }
+.size-option.is-soldout .opt-price { font-weight: 300; color: var(--text-muted); }
+
+.purchase-btn {
+    display: inline-block;
+    min-width: 12rem;
+    padding: 0.8rem 1.8rem 0.8rem 0.6rem;
+    border: 1px solid var(--deep-charcoal);
+    background: transparent;
+    color: var(--deep-charcoal);
+    font-family: 'SuisseIntl', sans-serif;
+    font-size: max(12.96px, 0.94rem);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.purchase-btn:hover {
+    background: var(--deep-charcoal);
+    color: var(--warm-off-white);
+}
+.enquire-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    width: max-content;
+    margin-top: 1rem;
+    padding: 0.35rem 0;
+    color: var(--deep-charcoal);
+    font-size: max(12.96px, 0.94rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+}
+.enquire-link::after { content: '→'; transition: transform 0.25s ease; }
+.enquire-link:hover { text-decoration-line: underline; }
+.enquire-link:hover::after { transform: translateX(3px); }
+.purchase-note {
+    margin-top: 0.4rem;
+    max-width: 26rem;
+    font-size: max(12px, 0.85rem);
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+/* Phones: the button spans the column, within easy reach of a thumb */
+@media (max-width: 700px) {
+    .purchase-btn { display: block; width: 100%; padding: 0.95rem 1rem; text-align: center; }
+    .size-option { padding: 0.95rem 0; }
+}
+@media (pointer: coarse) {
+    .enquire-link { padding: 0.75rem 0; margin-top: 0.4rem; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
     /* Stacked, the back link sits just above the title, so the artist's

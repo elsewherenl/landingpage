@@ -426,6 +426,12 @@ const WORKS_PATH = path.join(ROOT, 'works.json');
 const WORKS_DIR = path.join(ROOT, 'works');
 const SITE = 'https://elsewherecollective.nl';
 const DEFAULT_COLLECTING_NOTE = 'All works are offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request.';
+// Online purchase: the destination whose Stripe links the work pages use (stripe-sync.js
+// DESTINATIONS; Netherlands only at launch), and the line under Purchase and Enquire.
+const PURCHASE_DESTINATION = 'nl';
+const PURCHASE_NOTE = 'Online purchases are available within the Netherlands, with tracked and insured delivery. International delivery and framing are available on request.';
+// With Purchase on the page, framing is in PURCHASE_NOTE, so the collecting note drops its own framing sentence
+const withoutFraming = note => note.replace(/\s*Professional framing is available on request\.?/i, '').trim();
 
 function readWorks() {
     if (!fs.existsSync(WORKS_PATH)) return { artists: {}, works: [] };
@@ -575,7 +581,40 @@ function renderWorkPage(work, artist, artistKey) {
         .filter(Boolean).join(' &middot; ');
     const metaLines = [work.medium ? e(work.medium) : '', printedLine, single ? e(single.edition) : ''].filter(Boolean).join('<br>');
 
-    const sizeListHtml = single ? '' : `
+    // Online purchase (Stripe Payment Links, written into works.json by stripe-sync.js
+    // with --live): a size can be bought online when it has a live link for the one
+    // destination at launch (Netherlands) and isn't sold out. With no such size, the
+    // page is exactly as before: price and Enquire only.
+    const purchaseUrl = s => (s.purchase_urls && s.purchase_urls[PURCHASE_DESTINATION] && !s.sold_out)
+        ? s.purchase_urls[PURCHASE_DESTINATION] : null;
+    const canPurchase = sizes.some(purchaseUrl);
+    const purchaseAttrs = s => `href="${e(purchaseUrl(s))}" data-size="${e(s.dimensions || '')}" data-price="${e(formatPrice(s.price))}" data-value="${s.price}"`;
+    const enquireLink = `
+                <a href="${e(mailtoHref(`Enquiry - ${work.title}`, enquiryBody(work.title, artist.name)))}" class="enquire-link">Enquire about this work</a>
+                <p class="purchase-note">${e(PURCHASE_NOTE)}</p>`;
+
+    // Several sizes with online purchase: a size selector (one row per size, the
+    // whole row clickable) and one Purchase button that follows the chosen size
+    // (works/work.js). The first size that can be bought starts selected; a sold-out
+    // size can't be chosen. Without JavaScript the button couldn't follow the choice,
+    // so it's hidden (<noscript>) and Enquire remains: no one can buy the wrong size.
+    const firstBuyable = sizes.find(purchaseUrl);
+    const sizeSelectHtml = () => `
+                <fieldset class="size-select">
+                    <legend>Select size</legend>
+${sizes.map(s => {
+        const url = purchaseUrl(s);
+        return `                    <label class="size-option${url ? '' : ' is-soldout'}">
+                        <input type="radio" name="size" value="${e(s.dimensions)}"${url ? ` data-url="${e(url)}" data-price="${e(formatPrice(s.price))}" data-value="${s.price}" data-edition="${e(s.edition)}"` : ' disabled'}${s === firstBuyable ? ' checked' : ''}>
+                        <span class="opt-dim">${e(s.dimensions)}</span><span class="opt-price">${url ? e(formatPrice(s.price)) : (s.sold_out ? 'Sold out' : 'On request')}</span>
+                        <span class="opt-edition">${e(s.edition)}</span>
+                    </label>`;
+    }).join('\n')}
+                </fieldset>
+                <noscript><style>#purchaseBtn { display: none; }</style></noscript>
+                <a ${purchaseAttrs(firstBuyable)} class="purchase-btn" id="purchaseBtn">Purchase — ${e(formatPrice(firstBuyable.price))}</a>${enquireLink}`;
+
+    const sizeListHtml = single ? '' : canPurchase ? sizeSelectHtml() : `
                 <ul class="size-list" aria-label="Sizes and prices">
 ${sizes.map(s => `                    <li class="size-row">
                         <span class="size-dim">${e(s.dimensions)}</span>
@@ -585,9 +624,11 @@ ${sizes.map(s => `                    <li class="size-row">
                     </li>`).join('\n')}
                 </ul>`;
 
-    const priceAndEnquire = single ? `
+    const sizeNote = work.other_sizes_on_request ? '                <p class="work-size-note">Other sizes available on request.</p>\n' : '';
+    const priceAndEnquire = !single ? '' : canPurchase ? `
+${sizeNote}                <a ${purchaseAttrs(single)} class="purchase-btn">Purchase — ${e(formatPrice(single.price))}</a>${enquireLink}` : `
                 <p class="work-price">${e(formatPrice(single.price))}</p>
-${work.other_sizes_on_request ? '                <p class="work-size-note">Other sizes available on request.</p>\n' : ''}                <a href="${e(mailtoHref(`Enquiry - ${work.title}`, enquiryBody(work.title, artist.name)))}" class="enquire-btn">Enquire</a>` : '';
+${sizeNote}                <a href="${e(mailtoHref(`Enquiry - ${work.title}`, enquiryBody(work.title, artist.name)))}" class="enquire-btn">Enquire</a>`;
 
     const wallHtml = work.wall ? `
                     <img id="wallImage" data-src="${e(work.wall.src)}" alt="${e(work.title)}, by ${e(artist.name)}, shown framed on a wall" width="${work.wall.width}" height="${work.wall.height}" decoding="async" hidden>` : '';
@@ -696,7 +737,7 @@ ${jsonLd}
             <p class="work-artist"><a href="${e(artist.page)}">${e(artist.name)}</a></p>
             <h1 class="work-title">${e(work.title)}${work.year ? ` <span class="work-year">(${e(work.year)})</span>` : ''}</h1>
 ${work.description ? `            <p class="work-description">${e(work.description)}</p>\n` : ''}${metaLines ? `            <p class="work-meta">${metaLines}</p>` : ''}${sizeListHtml}${priceAndEnquire}
-            <p class="work-note">${e(artist.collecting_note || DEFAULT_COLLECTING_NOTE)}</p>
+            <p class="work-note">${e(canPurchase ? withoutFraming(artist.collecting_note || DEFAULT_COLLECTING_NOTE) : (artist.collecting_note || DEFAULT_COLLECTING_NOTE))}</p>
             <p class="work-collecting-link"><a href="/collecting">Information on editions, purchasing and delivery</a></p>
         </div>
     </article>
@@ -949,7 +990,7 @@ function artworkProperties(work, pageText) {
     if (/certificate of authenticity/i.test(pageText)) {
         props.push({ '@type': 'PropertyValue', name: 'Certificate of authenticity', value: 'Included' });
     }
-    if (/framing is available on request/i.test(pageText)) {
+    if (/framing (?:is|are) available on request/i.test(pageText)) {
         props.push({ '@type': 'PropertyValue', name: 'Framing', value: 'Available on request' });
     }
     return props;

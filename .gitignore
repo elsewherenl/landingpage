@@ -74,3 +74,8 @@ images/nad-e-ali/NadEAli_HorseMen_28.jpg
 images/elias/Elias_Moving_Mountain_Cave.png
 images/elias/Elias_Moving_Mountain_Slope.png
 images/elias/Elias_Upper_Gosau_Lake.png
+
+# Stripe: secrets and test-mode links never committed
+.env
+.env.*
+stripe-links.test.json

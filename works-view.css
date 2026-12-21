@@ -187,6 +187,37 @@
     margin: -0.7rem 0 -0.7rem -1rem;
 }
 
+/* The link to the work's own page (added by works-view.js): a quiet text
+   link with an arrow, under Enquire in Gallery and in the open panel in Grid */
+#works .work-view-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    width: max-content;
+    margin-top: 0.9rem;
+    padding: 0.35rem 0;
+    color: #2C2C2C;
+    font-size: max(13px, 0.85rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+}
+#works .work-view-link::after { content: '→'; transition: transform 0.25s ease; }
+#works .work-view-link:hover { text-decoration-line: underline; }
+#works .work-view-link:hover::after { transform: translateX(3px); }
+#works .work-view-link:focus-visible { outline: 1px solid #2C2C2C; outline-offset: 3px; }
+#works.is-grid .work-view-link { display: none; }
+#works.is-grid .work-card.is-open .work-view-link {
+    display: flex;
+    margin-top: 0.6rem;
+    font-size: max(12.48px, 0.78rem);
+}
+@media (pointer: coarse) {
+    #works .work-view-link { padding: 0.7rem 0; margin-top: 0.4rem; }
+}
+
 @media (max-width: 700px) {
     #works.is-grid .works-grid { --wv-gap: 1rem; row-gap: 1.75rem; }
     #works.is-grid .works-grid .work-card { width: var(--w, calc((100% - var(--wv-gap)) / 2)); }
