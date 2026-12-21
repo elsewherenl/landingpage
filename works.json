@@ -63,7 +63,10 @@
                     "width_cm": 30,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 550
+                    "price": 550,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/28EbJ10UO6aTdmc61TabK00"
+                    }
                 }
             ],
             "image": {
@@ -107,7 +110,10 @@
                     "width_cm": 12,
                     "edition": "Edition of 15",
                     "edition_size": 15,
-                    "price": 450
+                    "price": 450,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/28EbJ1bzsfLtfuk0HzabK01"
+                    }
                 }
             ],
             "image": {
@@ -151,7 +157,10 @@
                     "width_cm": 18,
                     "edition": "Edition of 25",
                     "edition_size": 25,
-                    "price": 550
+                    "price": 550,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/5kQ28rdHAdDlci8ai9abK02"
+                    }
                 }
             ],
             "image": {
@@ -197,7 +206,10 @@
                     "width_cm": 12,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 475
+                    "price": 475,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cI3cv7jcbvd95W9e5abK03"
+                    }
                 }
             ],
             "image": {
@@ -242,7 +254,10 @@
                     "width_cm": 55,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cI8wPgTM6aTdmcdulabK04"
+                    }
                 }
             ],
             "image": {
@@ -287,7 +302,10 @@
                     "width_cm": 55,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/dRmcN5avo56PdmcgGxabK05"
+                    }
                 }
             ],
             "image": {
@@ -330,7 +348,10 @@
                     "width_cm": 50,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cI14n7jcgPxfukbmdabK06"
+                    }
                 }
             ],
             "image": {
@@ -375,7 +396,10 @@
                     "width_cm": 40,
                     "edition": "Edition of 15 (+2 Artist Proofs)",
                     "edition_size": 15,
-                    "price": 500
+                    "price": 500,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/bJe00jgTMgPx95WbmdabK07"
+                    }
                 },
                 {
                     "dimensions": "50 × 70 cm",
@@ -383,7 +407,10 @@
                     "width_cm": 70,
                     "edition": "Edition of 10 (+2 Artist Proofs)",
                     "edition_size": 10,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/dRmaEXgTMgPx4PG3TLabK08"
+                    }
                 },
                 {
                     "dimensions": "70 × 100 cm",
@@ -391,7 +418,10 @@
                     "width_cm": 100,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 1000
+                    "price": 1000,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/9B65kD32W9n5fuk3TLabK09"
+                    }
                 }
             ],
             "image": {
@@ -430,7 +460,10 @@
                     "width_cm": 40,
                     "edition": "Edition of 15 (+2 Artist Proofs)",
                     "edition_size": 15,
-                    "price": 500
+                    "price": 500,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/aFa14n8ng42L5TKfCtabK0a"
+                    }
                 },
                 {
                     "dimensions": "50 × 70 cm",
@@ -438,7 +471,10 @@
                     "width_cm": 70,
                     "edition": "Edition of 10 (+2 Artist Proofs)",
                     "edition_size": 10,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/5kQ7sLeLEbvd5TK3TLabK0b"
+                    }
                 },
                 {
                     "dimensions": "70 × 100 cm",
@@ -446,7 +482,10 @@
                     "width_cm": 100,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 1000
+                    "price": 1000,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/4gMcN5avodDl1Du3TLabK0c"
+                    }
                 }
             ],
             "image": {
@@ -485,7 +524,10 @@
                     "width_cm": 30,
                     "edition": "Edition of 15 (+2 Artist Proofs)",
                     "edition_size": 15,
-                    "price": 500
+                    "price": 500,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/5kQbJ132WeHp81Sai9abK0d"
+                    }
                 },
                 {
                     "dimensions": "70 × 50 cm",
@@ -493,7 +535,10 @@
                     "width_cm": 50,
                     "edition": "Edition of 10 (+2 Artist Proofs)",
                     "edition_size": 10,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/4gMfZheLEdDl81S61TabK0e"
+                    }
                 },
                 {
                     "dimensions": "100 × 70 cm",
@@ -501,7 +546,10 @@
                     "width_cm": 70,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 1000
+                    "price": 1000,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/28E9ATfPIeHpgyofCtabK0f"
+                    }
                 }
             ],
             "image": {
@@ -540,7 +588,10 @@
                     "width_cm": 50,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 1100
+                    "price": 1100,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/00w5kD4702YH4PGfCtabK0g"
+                    }
                 },
                 {
                     "dimensions": "60 × 75 cm",
@@ -548,7 +599,10 @@
                     "width_cm": 75,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 2200
+                    "price": 2200,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/00w3cv7jcbvdgyodulabK0h"
+                    }
                 },
                 {
                     "dimensions": "100 × 125 cm",
@@ -556,7 +610,10 @@
                     "width_cm": 125,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 3650
+                    "price": 3650,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/28E28r1YS9n55TK61TabK0i"
+                    }
                 }
             ],
             "image": {
@@ -602,7 +659,10 @@
                     "width_cm": 50,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 1100
+                    "price": 1100,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/fZueVdbzs56P2Hy9e5abK0j"
+                    }
                 },
                 {
                     "dimensions": "60 × 75 cm",
@@ -610,7 +670,10 @@
                     "width_cm": 75,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 2200
+                    "price": 2200,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/aFafZheLE8j1fuk75XabK0k"
+                    }
                 },
                 {
                     "dimensions": "100 × 125 cm",
@@ -618,7 +681,10 @@
                     "width_cm": 125,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 3650
+                    "price": 3650,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/7sY14ncDw7eXbe4ai9abK0l"
+                    }
                 }
             ],
             "image": {
@@ -664,7 +730,10 @@
                     "width_cm": 50,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 1300
+                    "price": 1300,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/bJe5kD7jc56Pci8gGxabK0m"
+                    }
                 },
                 {
                     "dimensions": "60 × 75 cm",
@@ -672,7 +741,10 @@
                     "width_cm": 75,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 2550
+                    "price": 2550,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/bJeeVd9rkczhdmcbmdabK0n"
+                    }
                 },
                 {
                     "dimensions": "100 × 125 cm",
@@ -680,7 +752,10 @@
                     "width_cm": 125,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 4100
+                    "price": 4100,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/7sYfZh8ng9n51Du75XabK0o"
+                    }
                 }
             ],
             "image": {
@@ -725,7 +800,10 @@
                     "width_cm": 30,
                     "edition": "Edition of 8",
                     "edition_size": 8,
-                    "price": 1850
+                    "price": 1850,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/eVqbJ1gTM42L0zqgGxabK0p"
+                    }
                 },
                 {
                     "dimensions": "110 × 73 cm",
@@ -733,7 +811,10 @@
                     "width_cm": 73,
                     "edition": "Edition of 5",
                     "edition_size": 5,
-                    "price": 4495
+                    "price": 4495,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/9B6fZh7jcar96XOdulabK0q"
+                    }
                 }
             ],
             "image": {
@@ -775,7 +856,10 @@
                     "width_cm": 30,
                     "edition": "Edition of 8",
                     "edition_size": 8,
-                    "price": 1850
+                    "price": 1850,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/cNicN55b40Qz6XOai9abK0r"
+                    }
                 },
                 {
                     "dimensions": "110 × 73 cm",
@@ -783,7 +867,10 @@
                     "width_cm": 73,
                     "edition": "Edition of 5",
                     "edition_size": 5,
-                    "price": 4495
+                    "price": 4495,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/aFa8wPavo8j11Du9e5abK0s"
+                    }
                 }
             ],
             "image": {
@@ -825,7 +912,10 @@
                     "width_cm": 20,
                     "edition": "Edition of 15",
                     "edition_size": 15,
-                    "price": 750
+                    "price": 750,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/cNi4gz9rk7eXci88a1abK0t"
+                    }
                 },
                 {
                     "dimensions": "60 × 40 cm",
@@ -833,7 +923,10 @@
                     "width_cm": 40,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 1550
+                    "price": 1550,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/bJeaEX32W7eX5TKfCtabK0u"
+                    }
                 },
                 {
                     "dimensions": "84 × 60 cm",
@@ -841,7 +934,10 @@
                     "width_cm": 60,
                     "edition": "Edition of 13",
                     "edition_size": 13,
-                    "price": 2350
+                    "price": 2350,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/aFa5kD0UO0Qz95W9e5abK0v"
+                    }
                 }
             ],
             "image": {
@@ -883,7 +979,10 @@
                     "width_cm": 20,
                     "edition": "Edition of 15",
                     "edition_size": 15,
-                    "price": 850
+                    "price": 850,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/5kQ6oHdHAfLt3LCfCtabK0w"
+                    }
                 },
                 {
                     "dimensions": "56 × 40 cm",
@@ -891,7 +990,10 @@
                     "width_cm": 40,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 1700
+                    "price": 1700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/7sY14n9rkdDl1Du75XabK0x"
+                    }
                 },
                 {
                     "dimensions": "90 × 60 cm",
@@ -899,7 +1001,10 @@
                     "width_cm": 60,
                     "edition": "Edition of 13",
                     "edition_size": 13,
-                    "price": 2595
+                    "price": 2595,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/fZu14neLEdDlgyofCtabK0y"
+                    }
                 }
             ],
             "image": {
@@ -942,7 +1047,10 @@
                     "width_cm": 30,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 1400
+                    "price": 1400,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/aFa9AT8ng42L3LC9e5abK0z"
+                    }
                 },
                 {
                     "dimensions": "90 × 60 cm",
@@ -950,7 +1058,10 @@
                     "width_cm": 60,
                     "edition": "Edition of 10",
                     "edition_size": 10,
-                    "price": 2595
+                    "price": 2595,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/28EaEXfPIeHp0zq75XabK0A"
+                    }
                 }
             ],
             "image": {
@@ -993,7 +1104,10 @@
                     "width_cm": 48,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 750
+                    "price": 750,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/eVq00jdHA9n581S0HzabK0B"
+                    }
                 }
             ],
             "image": {
@@ -1124,7 +1238,10 @@
                     "width_cm": 49,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cI28r0UOgPxaa0ai9abK0C"
+                    }
                 }
             ],
             "image": {
@@ -1164,7 +1281,10 @@
                     "width_cm": 50,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 700
+                    "price": 700,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/dRm5kD6f89n5dmc1LDabK0D"
+                    }
                 }
             ],
             "image": {
@@ -1204,7 +1324,10 @@
                     "width_cm": 40.5,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 675
+                    "price": 675,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/7sYeVd5b4dDlfuk3TLabK0E"
+                    }
                 }
             ],
             "image": {
@@ -1245,7 +1368,10 @@
                     "width_cm": 44,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 675
+                    "price": 675,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/4gM7sL0UOeHp4PG3TLabK0F"
+                    }
                 }
             ],
             "image": {
@@ -1285,7 +1411,10 @@
                     "width_cm": 43,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 650
+                    "price": 650,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/cNibJ10UOgPx1Du8a1abK0G"
+                    }
                 }
             ],
             "image": {
@@ -1327,7 +1456,10 @@
                     "width_cm": 26.5,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 550
+                    "price": 550,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/8x27sLbzs56Pci8gGxabK0H"
+                    }
                 }
             ],
             "image": {
@@ -1372,7 +1504,10 @@
                     "width_cm": 25,
                     "edition": "Edition of 20 (+2 Artist Proofs)",
                     "edition_size": 20,
-                    "price": 275
+                    "price": 275,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/4gM7sLgTM9n55TKcqhabK0I"
+                    }
                 },
                 {
                     "dimensions": "44 × 40 cm",
@@ -1380,7 +1515,10 @@
                     "width_cm": 40,
                     "edition": "Edition of 15 (+2 Artist Proofs)",
                     "edition_size": 15,
-                    "price": 400
+                    "price": 400,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/00w6oHcDw9n581S61TabK0J"
+                    }
                 },
                 {
                     "dimensions": "67 × 60 cm",
@@ -1388,7 +1526,10 @@
                     "width_cm": 60,
                     "edition": "Edition of 10 (+2 Artist Proofs)",
                     "edition_size": 10,
-                    "price": 650
+                    "price": 650,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cI4gz4708j1be4dulabK0K"
+                    }
                 },
                 {
                     "dimensions": "100 × 90 cm",
@@ -1396,7 +1537,10 @@
                     "width_cm": 90,
                     "edition": "Edition of 5 (+2 Artist Proofs)",
                     "edition_size": 5,
-                    "price": 1050
+                    "price": 1050,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/8x25kDcDw9n595W8a1abK0L"
+                    }
                 }
             ],
             "image": {
