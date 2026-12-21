@@ -489,6 +489,11 @@ document.addEventListener('DOMContentLoaded', function() {
         object-fit: cover;
         display: block;
         transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Kept on its own layer at rest too, so the zoom easing back doesn't
+           re-draw the image a fraction of a pixel short of the frame (a faint
+           dark line under light photos, e.g. Aleksey's snow) */
+        will-change: transform;
+        backface-visibility: hidden;
     }
 
     .artist-tile a:hover .thumb-wrapper img {
