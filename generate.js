@@ -1030,6 +1030,33 @@ function walkJson(node, fn) {
     return node;
 }
 
+// Marks each artist page card whose work can be bought online with
+// data-purchase, so works-view.js labels its link "View & purchase" (else
+// "View work"). Same rule as the work page's Purchase button.
+const canBuyOnline = w => w.sizes.some(s => s.purchase_urls && s.purchase_urls[PURCHASE_DESTINATION] && !s.sold_out);
+function syncPurchaseFlags() {
+    const data = readWorks();
+    const byFile = new Map();
+    for (const w of data.works) {
+        const artist = data.artists[w.artist];
+        if (!artist || !artist.page || !w.card_id) continue;
+        const file = artist.page.replace(/^\//, '') + '.html';
+        if (!byFile.has(file)) byFile.set(file, []);
+        byFile.get(file).push(w);
+    }
+    for (const [file, works] of byFile) {
+        const filePath = path.join(ROOT, file);
+        if (!fs.existsSync(filePath)) continue;
+        let html = fs.readFileSync(filePath, 'utf8');
+        for (const w of works) {
+            const re = new RegExp(`<article class="work-card([^"]*)" id="${w.card_id}"( data-purchase)?>`);
+            if (!re.test(html)) { console.warn(`  ! ${file}: no card #${w.card_id}`); continue; }
+            html = html.replace(re, `<article class="work-card$1" id="${w.card_id}"${canBuyOnline(w) ? ' data-purchase' : ''}>`);
+        }
+        if (writeIfChanged(filePath, html)) console.log(`  purchase flags updated in ${file}`);
+    }
+}
+
 // Brings every public page's structured data in step: the Organization record,
 // and on artist pages each work's extra facts and the artist's Person facts.
 function syncStructuredData() {
@@ -1297,6 +1324,7 @@ async function submitIndexNow(all) {
 // then the sitemap (whose lastmod reads the files' new times), then checks
 function finishSite(workPageFileByUrl) {
     syncStructuredData();
+    syncPurchaseFlags();
     writeLlmsTxt();
     updateSitemap(workPageFileByUrl);
     checkPages();

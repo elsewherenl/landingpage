@@ -105,8 +105,8 @@
 #works.is-grid .work-from {
     display: block;
     font-size: max(13px, 0.9rem);
-    font-weight: 300;
-    color: rgba(44, 44, 44, 0.7);
+    font-weight: 400;
+    color: #2C2C2C; /* the price matters: full charcoal, not muted */
 }
 
 #works.is-grid .sizes-toggle {
@@ -187,35 +187,70 @@
     margin: -0.7rem 0 -0.7rem -1rem;
 }
 
-/* The link to the work's own page (added by works-view.js): a quiet text
-   link with an arrow, under Enquire in Gallery and in the open panel in Grid */
+/* The link to the work's own page (added by works-view.js), the card's main
+   action: in Gallery an outlined button (the old Enquire button's look), with
+   Enquire as a small text link after it; in Grid a text link, always shown */
 #works .work-view-link {
     display: flex;
     align-items: baseline;
-    gap: 0.35rem;
+    justify-content: space-between;
+    gap: 1.25rem;
     width: max-content;
-    margin-top: 0.9rem;
-    padding: 0.35rem 0;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.15rem;
+    border: 1px solid #2C2C2C;
     color: #2C2C2C;
-    font-size: max(13px, 0.85rem);
+    font-size: max(12.96px, 0.94rem);
     font-weight: 400;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
     text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+#works .work-view-link::after { content: '→'; transition: transform 0.25s ease; }
+#works .work-view-link:hover { background: #2C2C2C; color: #F3EFE9; }
+#works .work-view-link:hover::after { transform: translateX(3px); }
+#works .work-view-link:focus-visible { outline: 1px solid #2C2C2C; outline-offset: 3px; }
+
+/* The artist page is for choosing a work; buying and enquiring happen on the
+   work's own page. Once the script has added a card's link to that page, the
+   card's Enquire links go: the outlined button (one size), each size row's
+   Enquire (several sizes, prices then end the table) and Grid's panel. Without
+   the script the cards keep their Enquire links. */
+#works .work-card:has(.work-view-link) .enquire-btn,
+#works .work-card:has(.work-view-link) .size-enquire { display: none; }
+@media (min-width: 481px) { /* phones have their own two-column rows */
+    #works:not(.is-grid) .work-card:has(.work-view-link) .size-list {
+        grid-template-columns: max-content 1fr max-content;
+    }
+}
+
+/* Titles link to the work's page: a faint underline that darkens on hover */
+#works .work-title a {
+    text-decoration-line: underline;
+    text-decoration-color: rgba(44, 44, 44, 0.3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.25s ease;
+}
+#works .work-title a:hover { text-decoration-color: #2C2C2C; }
+
+#works.is-grid .work-view-link {
+    margin-top: 0.35rem;
+    padding: 0.35rem 0;
+    border: 0;
+    gap: 0.35rem;
+    justify-content: flex-start;
+    font-size: max(12.48px, 0.78rem);
+    letter-spacing: 0.02em;
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
 }
-#works .work-view-link::after { content: '→'; transition: transform 0.25s ease; }
-#works .work-view-link:hover { text-decoration-line: underline; }
-#works .work-view-link:hover::after { transform: translateX(3px); }
-#works .work-view-link:focus-visible { outline: 1px solid #2C2C2C; outline-offset: 3px; }
-#works.is-grid .work-view-link { display: none; }
-#works.is-grid .work-card.is-open .work-view-link {
-    display: flex;
-    margin-top: 0.6rem;
-    font-size: max(12.48px, 0.78rem);
-}
+#works.is-grid .work-view-link:hover { background: none; color: #2C2C2C; text-decoration-line: underline; }
 @media (pointer: coarse) {
-    #works .work-view-link { padding: 0.7rem 0; margin-top: 0.4rem; }
+    #works.is-grid .work-view-link { padding: 0.7rem 0; margin-top: 0.1rem; }
+}
+@media (max-width: 700px) {
+    #works:not(.is-grid) .work-view-link { width: 100%; box-sizing: border-box; }
 }
 
 @media (max-width: 700px) {
