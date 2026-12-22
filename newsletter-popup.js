@@ -1,7 +1,7 @@
 /*
  * Newsletter pop-up: a second chance to subscribe, alongside the homepage form.
  *
- * Shows after 4 seconds of active browsing (tab visible and window focused) on
+ * Shows after 8 seconds of active browsing (tab visible and window focused) on
  * the current page, counted in memory only. On the homepage it waits until the
  * sign-up form there is scrolled out of view.
  *
@@ -26,7 +26,7 @@
 (function () {
     'use strict';
 
-    var ACTIVE_MS_NEEDED = 4000;
+    var ACTIVE_MS_NEEDED = 8000;
     var TICK_MS = 1000;
 
     // Written only in response to the visitor (see above)
