@@ -253,8 +253,10 @@ document.addEventListener('DOMContentLoaded', function () {
         link.addEventListener('click', function (e) { e.preventDefault(); open(link); });
     });
 
-    // Size selector: the Purchase button follows the chosen size (its price and Stripe link)
+    // Size selector: the Purchase button follows the chosen size (its price and Stripe link),
+    // and so does the delivery price under it
     var buyBtn = document.getElementById('purchaseBtn');
+    var deliveryPrice = document.getElementById('deliveryPrice');
     document.querySelectorAll('.size-select input').forEach(function (r) {
         r.addEventListener('change', function () {
             if (!buyBtn || !r.checked) return;
@@ -263,6 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
             buyBtn.setAttribute('data-size', r.value);
             buyBtn.setAttribute('data-price', r.getAttribute('data-price'));
             buyBtn.setAttribute('data-value', r.getAttribute('data-value'));
+            if (deliveryPrice) deliveryPrice.textContent = r.getAttribute('data-delivery');
         });
     });
     // Coming back from checkout, the browser may restore a different choice: match it

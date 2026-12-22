@@ -347,4 +347,9 @@ async function main() {
     }
 }
 
-main().catch(err => { console.error(`\n${err.message}`); process.exit(1); });
+// generate.js reads the delivery rates from here, so the artwork pages and Stripe share one source
+module.exports = { DESTINATIONS, bandFor };
+
+if (require.main === module) {
+    main().catch(err => { console.error(`\n${err.message}`); process.exit(1); });
+}

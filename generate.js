@@ -431,7 +431,15 @@ const DEFAULT_COLLECTING_NOTE = 'All works are offered in limited editions and a
 // Online purchase: the destination whose Stripe links the work pages use (stripe-sync.js
 // DESTINATIONS; Netherlands only at launch), and the line under Purchase and Enquire.
 const PURCHASE_DESTINATION = 'nl';
-const PURCHASE_NOTE = 'Online purchases are available within the Netherlands, with tracked delivery. Shipping costs are added at checkout. International delivery and framing are available on request.';
+const PURCHASE_NOTE = 'For delivery outside the Netherlands, or for framing, please use the enquire link above.';
+// The delivery price shown before checkout: the same rates stripe-sync.js puts on the payment links
+const { DESTINATIONS, bandFor } = require('./stripe-sync.js');
+function deliveryPrice(size) {
+    const band = bandFor(size);
+    const rate = band && DESTINATIONS.find(d => d.id === PURCHASE_DESTINATION).rates[band.id];
+    if (!rate) throw new Error(`No delivery rate for ${size.dimensions}, which has a payment link`);
+    return `€${rate}`;
+}
 // With Purchase on the page, framing is in PURCHASE_NOTE, so the collecting note drops its own framing sentence
 const withoutFraming = note => note.replace(/\s*Professional framing is available on request\.?/i, '').trim();
 
@@ -566,7 +574,41 @@ function buildWorkJsonLd(work, artist, artistKey, pageTitle, description) {
     };
 }
 
-function renderWorkPage(work, artist, artistKey) {
+// "More works by <artist>" under the work: up to three others, the ones that follow it
+// in works.json (wrapping round), so every work is linked from others. Shown at one
+// shared height, each as wide as its own shape (--r), never cropped.
+function renderMoreWorks(work, artist, allWorks) {
+    const e = escapeHtml;
+    const own = allWorks.filter(w => w.artist === work.artist);
+    const at = own.indexOf(work);
+    const others = own.slice(at + 1).concat(own.slice(0, at)).filter(w => w.availability === 'InStock').slice(0, 3);
+    if (!others.length) return '';
+    const ratio = w => w.image.width / w.image.height;
+    const total = others.reduce((n, w) => n + ratio(w), 0);
+    const cards = others.map(w => {
+        const img = w.image;
+        const href = `/works/${w.slug}`;
+        const prices = w.sizes.map(s => s.price);
+        const price = (prices.length > 1 ? 'From ' : '') + formatPrice(Math.min(...prices));
+        const tag = `<img src="${e(img.src)}" alt="${e(w.alt)}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async">`;
+        const source = img.webp ? `<source type="image/webp" srcset="${e(img.webp_widths.map(n => `${img.webp}-${n}.webp ${n}w`).join(', '))}" sizes="(max-width: 700px) 78vw, 33vw">` : '';
+        return `            <article class="more-work" style="--r: ${ratio(w).toFixed(4)}">
+                <a href="${e(href)}" class="more-work-media" tabindex="-1" aria-hidden="true"><picture>${source}${tag}</picture></a>
+                <h3 class="more-work-title"><a href="${e(href)}">${e(w.title)}</a></h3>
+                <p class="more-work-price">${e(price)}</p>
+            </article>`;
+    }).join('\n');
+    return `
+    <section class="more-works" aria-labelledby="moreWorksTitle">
+        <h2 class="more-works-heading" id="moreWorksTitle">More works by ${e(artist.name)}</h2>
+        <div class="more-works-row" style="--total: ${total.toFixed(4)}; --n: ${others.length}">
+${cards}
+        </div>
+        <p class="work-collecting-link more-works-all"><a href="${e(artist.page)}#works">View all works by ${e(artist.name)}</a></p>
+    </section>`;
+}
+
+function renderWorkPage(work, artist, artistKey, allWorks) {
     const e = escapeHtml;
     const url = workUrl(work);
     const pageTitle = workPageTitle(work, artist);
@@ -593,7 +635,7 @@ function renderWorkPage(work, artist, artistKey) {
     const purchaseAttrs = s => `href="${e(purchaseUrl(s))}" data-size="${e(s.dimensions || '')}" data-price="${e(formatPrice(s.price))}" data-value="${s.price}"`;
     const enquireLink = `
                 <a href="${e(mailtoHref(`Enquiry - ${work.title}`, enquiryBody(work.title, artist.name)))}" class="enquire-link">Enquire about this work</a>
-                <p class="purchase-note">${e(PURCHASE_NOTE)}</p>`;
+                <p class="purchase-note"><span class="delivery-line">Tracked delivery within the Netherlands: <span id="deliveryPrice">${canPurchase ? e(deliveryPrice(sizes.find(purchaseUrl))) : ''}</span>.</span> ${e(PURCHASE_NOTE)}</p>`;
 
     // Several sizes with online purchase: a size selector (one row per size, the
     // whole row clickable) and one Purchase button that follows the chosen size
@@ -607,13 +649,13 @@ function renderWorkPage(work, artist, artistKey) {
 ${sizes.map(s => {
         const url = purchaseUrl(s);
         return `                    <label class="size-option${url ? '' : ' is-soldout'}">
-                        <input type="radio" name="size" value="${e(s.dimensions)}"${url ? ` data-url="${e(url)}" data-price="${e(formatPrice(s.price))}" data-value="${s.price}" data-edition="${e(s.edition)}"` : ' disabled'}${s === firstBuyable ? ' checked' : ''}>
+                        <input type="radio" name="size" value="${e(s.dimensions)}"${url ? ` data-url="${e(url)}" data-price="${e(formatPrice(s.price))}" data-value="${s.price}" data-delivery="${e(deliveryPrice(s))}" data-edition="${e(s.edition)}"` : ' disabled'}${s === firstBuyable ? ' checked' : ''}>
                         <span class="opt-dim">${e(s.dimensions)}</span><span class="opt-price">${url ? e(formatPrice(s.price)) : (s.sold_out ? 'Sold out' : 'On request')}</span>
                         <span class="opt-edition">${e(s.edition)}</span>
                     </label>`;
     }).join('\n')}
                 </fieldset>
-                <noscript><style>#purchaseBtn { display: none; }</style></noscript>
+                <noscript><style>#purchaseBtn, .delivery-line { display: none; }</style></noscript>
                 <a ${purchaseAttrs(firstBuyable)} class="purchase-btn" id="purchaseBtn">Purchase — ${e(formatPrice(firstBuyable.price))}</a>${enquireLink}`;
 
     const sizeListHtml = single ? '' : canPurchase ? sizeSelectHtml() : `
@@ -742,7 +784,7 @@ ${work.description ? `            <p class="work-description">${e(work.descripti
             <p class="work-note">${e(canPurchase ? withoutFraming(artist.collecting_note || DEFAULT_COLLECTING_NOTE) : (artist.collecting_note || DEFAULT_COLLECTING_NOTE))}</p>
             <p class="work-collecting-link"><a href="/collecting">Information on editions, purchasing and delivery</a></p>
         </div>
-    </article>
+    </article>${renderMoreWorks(work, artist, allWorks)}
 </main>
     <footer class="footer">
 
@@ -836,7 +878,7 @@ function writeWorkPages() {
     for (const work of data.works) {
         const artist = data.artists[work.artist];
         const file = path.join('works', `${work.slug}.html`);
-        const changed = writeIfChanged(path.join(ROOT, file), renderWorkPage(work, artist, work.artist));
+        const changed = writeIfChanged(path.join(ROOT, file), renderWorkPage(work, artist, work.artist, data.works));
         pageFileByUrl[workUrl(work)] = file;
         console.log(`  ${changed ? 'wrote' : 'unchanged'} ${file}`);
     }
@@ -853,7 +895,7 @@ function writeDraftPages() {
     const robots = '<meta name="robots" content="index, follow">';
     for (const work of data.works) {
         if (live.has(work.slug)) throw new Error(`works-drafts.json: "${work.slug}" is already public in works.json`);
-        const html = renderWorkPage(work, data.artists[work.artist], work.artist);
+        const html = renderWorkPage(work, data.artists[work.artist], work.artist, data.works);
         if (!html.includes(robots)) throw new Error('writeDraftPages: robots tag not found in the template');
         const file = path.join('works', `${work.slug}.html`);
         const changed = writeIfChanged(path.join(ROOT, file), html.replace(robots, '<meta name="robots" content="noindex, nofollow">'));
