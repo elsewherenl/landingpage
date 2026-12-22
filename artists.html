@@ -132,9 +132,12 @@
 <link rel="preload" href="fonts/SuisseIntl-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SuisseIntl-Light.woff2" as="font" type="font/woff2" crossorigin>
 
+<!-- Live domain and own-browser check for analytics: must stay before the consent script -->
+<script src="site-env.js"></script>
+
 <!-- CONDITIONAL GOOGLE ANALYTICS - Only loads with user consent -->
 <script>
-    if (localStorage.getItem('analyticsConsent') === 'true') {
+    if (window.ecAnalyticsAllowed && localStorage.getItem('analyticsConsent') === 'true') {
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
@@ -223,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function loadAnalytics() {
-        if (!window.dataLayer) {
+        if (window.ecAnalyticsAllowed && !window.dataLayer) {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());

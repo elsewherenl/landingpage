@@ -721,8 +721,9 @@ ${jsonLd}
 <link rel="preload" href="/fonts/SuisseIntl-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Google Analytics, only with consent (same as every page) -->
+<script src="/site-env.js"></script>
 <script>
-    if (localStorage.getItem('analyticsConsent') === 'true') {
+    if (window.ecAnalyticsAllowed && localStorage.getItem('analyticsConsent') === 'true') {
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
@@ -1311,6 +1312,19 @@ function writeLlmsTxt() {
 
 // Warns (doesn't stop the run) when a public page misses something search
 // engines rely on, so a new artist page is caught before it goes out.
+// GA may only load where site-env.js allows it (live domain, browser not
+// excluded): each place that loads gtag must test ecAnalyticsAllowed, and the
+// page must load site-env.js before the first of them, without defer or async.
+function checkAnalyticsGuard(code, warn, isPage = true) {
+    const loads = [...code.matchAll(/googletagmanager\.com\/gtag/g)];
+    if (!loads.length) return;
+    const guards = (code.match(/if \(window\.ecAnalyticsAllowed && /g) || []).length;
+    if (guards < loads.length) warn(`loads Google Analytics ${loads.length} time(s) but checks ecAnalyticsAllowed ${guards} time(s)`);
+    if (!isPage) return;
+    const env = code.search(/<script src="\/?site-env\.js"><\/script>/);
+    if (env === -1 || env > loads[0].index) warn('site-env.js missing, deferred, or after the analytics script');
+}
+
 function checkPages() {
     const data = readWorks();
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
@@ -1331,6 +1345,7 @@ function checkPages() {
         for (const script of ['site-nav.js', 'image-protect.js', 'ai-referral.js']) {
             if (!html.includes(`src="${script}"`) && !html.includes(`src="/${script}"`)) warn(`no ${script}`);
         }
+        checkAnalyticsGuard(html, warn);
         let ld = [];
         try {
             ld = [...html.matchAll(LD_SCRIPT)].map(m => JSON.parse(m[2]));
@@ -1349,6 +1364,18 @@ function checkPages() {
             }
         }
     }
+    // Every other page that can load GA too (404, thank-you, work pages, local
+    // drafts), not only the public ones above.
+    const checked = new Set(Object.values(PAGE_FILE_BY_URL));
+    for (const dir of ['', 'works']) {
+        for (const name of fs.readdirSync(path.join(ROOT, dir)).filter(n => n.endsWith('.html'))) {
+            const file = dir ? `${dir}/${name}` : name;
+            if (checked.has(file)) continue;
+            checkAnalyticsGuard(fs.readFileSync(path.join(ROOT, file), 'utf8'), msg => warnings.push(`${file}: ${msg}`));
+        }
+    }
+    // Shared scripts that load GA themselves (work.js, after a mid-visit accept).
+    checkAnalyticsGuard(fs.readFileSync(path.join(ROOT, 'works/work.js'), 'utf8'), msg => warnings.push(`works/work.js: ${msg}`), false);
     for (const w of warnings) console.warn(`  ! ${w}`);
     if (!warnings.length) console.log('  page checks: all public pages OK');
 }

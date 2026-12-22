@@ -17,7 +17,7 @@ function trackEvent(name, params) {
 // ---------- Cookie banner settings (same as the artist pages) ----------
 document.addEventListener('DOMContentLoaded', function () {
     function loadAnalytics() {
-        if (!window.dataLayer) {
+        if (window.ecAnalyticsAllowed && !window.dataLayer) {
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());

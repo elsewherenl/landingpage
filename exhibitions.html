@@ -321,9 +321,12 @@
         }
     </style>
 
+    <!-- Live domain and own-browser check for analytics: must stay before the consent script -->
+    <script src="site-env.js"></script>
+
     <!-- CONDITIONAL GOOGLE ANALYTICS - Only loads with user consent -->
     <script>
-        if (localStorage.getItem('analyticsConsent') === 'true') {
+        if (window.ecAnalyticsAllowed && localStorage.getItem('analyticsConsent') === 'true') {
 
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -420,7 +423,7 @@
         }
 
         function loadAnalytics() {
-            if (!window.dataLayer) {
+            if (window.ecAnalyticsAllowed && !window.dataLayer) {
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
