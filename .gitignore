@@ -75,6 +75,16 @@ images/elias/Elias_Moving_Mountain_Cave.png
 images/elias/Elias_Moving_Mountain_Slope.png
 images/elias/Elias_Upper_Gosau_Lake.png
 
+# Lars A. Berg: original portrait and images not used on the site
+images/lars/Lars_Portrait_original.png
+images/lars/Lars_Propane_Tank_web.jpg
+images/lars/Lars_Dirt_On_Lamp_Post_web.jpg
+images/responsive/lars-berg-propane-tank-*
+images/responsive/lars-berg-dirt-on-lamp-post-*
+
+# Works not public yet (node generate.js --drafts)
+works-drafts.json
+
 # Stripe: secrets and test-mode links never committed
 .env
 .env.*

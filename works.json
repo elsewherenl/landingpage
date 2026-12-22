@@ -43,6 +43,11 @@
             "collecting_note": "Elias’s photographs are offered in limited editions, as hand-printed silver gelatin or archival pigment prints, and accompanied by a certificate of authenticity. Professional framing is available on request.",
             "nationality": "Austria",
             "summary": "Austrian analogue photographer in Amsterdam. Hand-printed silver gelatin landscapes of the changing Alps, including The Moving Mountain, in limited editions."
+        },
+        "lars": {
+            "name": "Lars A. Berg",
+            "page": "/lars",
+            "summary": "Oslo-based photographer. Abstract, painterly photographs of rust, scraped paint, graffiti and weathered surfaces. Limited-edition Hahnemühle prints."
         }
     },
     "works": [
@@ -1562,6 +1567,698 @@
                 "Mountains",
                 "Water",
                 "Trees and forests"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-scraped-wall-oslo-bus-terminal",
+            "artist": "lars",
+            "card_id": "scraped-wall-oslo-bus-terminal",
+            "title": "Scraped wall by Oslo Bus Terminal",
+            "year": "2024",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "20 × 30 cm",
+                    "height_cm": 20,
+                    "width_cm": 30,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/5kQ9ATcDw6aTdmcdulabK0M"
+                    }
+                },
+                {
+                    "dimensions": "40 × 60 cm",
+                    "height_cm": 40,
+                    "width_cm": 60,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/fZu7sL5b4eHp1Duai9abK0N"
+                    }
+                },
+                {
+                    "dimensions": "80 × 120 cm",
+                    "height_cm": 80,
+                    "width_cm": 120,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/6oUeVd7jc56PdmcbmdabK0O"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-scraped-wall-oslo-bus-terminal.jpg",
+                "width": 1000,
+                "height": 667,
+                "webp": "/images/responsive/lars-berg-scraped-wall-oslo-bus-terminal",
+                "webp_widths": [
+                    480,
+                    800,
+                    1000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-scraped-wall-oslo-bus-terminal.webp",
+                "width": 1084,
+                "height": 1304
+            },
+            "alt": "Scraped wall by Oslo Bus Terminal, by Lars A. Berg: a scraped white wall where dark patches of exposed surface form a shape like a snow-covered mountain ridge",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-dirt-on-marble-1",
+            "artist": "lars",
+            "card_id": "dirt-on-marble-1",
+            "title": "Dirt on marble 1",
+            "year": "2024",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "30 × 20 cm",
+                    "height_cm": 30,
+                    "width_cm": 20,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/7sY9AT1YS2YHbe41LDabK0P"
+                    }
+                },
+                {
+                    "dimensions": "60 × 40 cm",
+                    "height_cm": 60,
+                    "width_cm": 40,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/aFa5kDeLEgPx3LC4XPabK0Q"
+                    }
+                },
+                {
+                    "dimensions": "120 × 80 cm",
+                    "height_cm": 120,
+                    "width_cm": 80,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cIbJ11YS56P81S2PHabK0R"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-dirt-on-marble-1.jpg",
+                "width": 667,
+                "height": 1000,
+                "webp": "/images/responsive/lars-berg-dirt-on-marble-1",
+                "webp_widths": [
+                    480,
+                    667
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-dirt-on-marble-1.webp",
+                "width": 1142,
+                "height": 1377
+            },
+            "alt": "Dirt on marble 1, by Lars A. Berg: a band of brown dirt on pale marble, like a line of trees reflected in still water under a white sky",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-marble-in-italy",
+            "artist": "lars",
+            "card_id": "marble-in-italy",
+            "title": "Marble in Italy",
+            "year": "2024",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "30 × 20 cm",
+                    "height_cm": 30,
+                    "width_cm": 20,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/4gM28ravo0Qz5TK0HzabK0S"
+                    }
+                },
+                {
+                    "dimensions": "60 × 40 cm",
+                    "height_cm": 60,
+                    "width_cm": 40,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/6oUcN5dHAar9dmcdulabK0T"
+                    }
+                },
+                {
+                    "dimensions": "120 × 80 cm",
+                    "height_cm": 120,
+                    "width_cm": 80,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/6oUfZhfPIdDl3LCai9abK0U"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-marble-in-italy.jpg",
+                "width": 1334,
+                "height": 2000,
+                "webp": "/images/responsive/lars-berg-marble-in-italy",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-marble-in-italy.webp",
+                "width": 1658,
+                "height": 2000
+            },
+            "alt": "Marble in Italy, by Lars A. Berg: a close-up of polished marble, dark grey and black veins twisting through warm orange and white stone",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-rust-on-container-2",
+            "artist": "lars",
+            "card_id": "rust-on-container-2",
+            "title": "Rust on container 2",
+            "year": "2024",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "20 × 30 cm",
+                    "height_cm": 20,
+                    "width_cm": 30,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/14A6oH1YSeHp81S1LDabK0V"
+                    }
+                },
+                {
+                    "dimensions": "40 × 60 cm",
+                    "height_cm": 40,
+                    "width_cm": 60,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/5kQ7sL470fLt3LCeypabK0W"
+                    }
+                },
+                {
+                    "dimensions": "80 × 120 cm",
+                    "height_cm": 80,
+                    "width_cm": 120,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/00wbJ19rk1UD2Hy0HzabK0X"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-rust-on-container-2.jpg",
+                "width": 1000,
+                "height": 667,
+                "webp": "/images/responsive/lars-berg-rust-on-container-2",
+                "webp_widths": [
+                    480,
+                    800,
+                    1000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-rust-on-container-2.webp",
+                "width": 1930,
+                "height": 1600
+            },
+            "alt": "Rust on container 2, by Lars A. Berg: a burst of rust on blue-painted metal, fine cracked lines radiating from an orange-brown centre",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-rust-on-container-3",
+            "artist": "lars",
+            "card_id": "rust-on-container-3",
+            "title": "Rust on container 3",
+            "year": "2023",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "30 × 20 cm",
+                    "height_cm": 30,
+                    "width_cm": 20,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/cNi9ATfPIar981S2PHabK0Y"
+                    }
+                },
+                {
+                    "dimensions": "60 × 40 cm",
+                    "height_cm": 60,
+                    "width_cm": 40,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/bJe00j1YS1UD95WdulabK0Z"
+                    }
+                },
+                {
+                    "dimensions": "120 × 80 cm",
+                    "height_cm": 120,
+                    "width_cm": 80,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/9B6fZh32W1UD1Du61TabK10"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-rust-on-container-3.jpg",
+                "width": 667,
+                "height": 1000,
+                "webp": "/images/responsive/lars-berg-rust-on-container-3",
+                "webp_widths": [
+                    480,
+                    667
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-rust-on-container-3.webp",
+                "width": 1600,
+                "height": 1930
+            },
+            "alt": "Rust on container 3, by Lars A. Berg: a curling streak of orange rust, like a hook or a question mark, running across scratched bright blue paint",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-graffiti-detail",
+            "artist": "lars",
+            "card_id": "graffiti-detail",
+            "title": "Graffiti detail",
+            "year": "2024",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "30 × 20 cm",
+                    "height_cm": 30,
+                    "width_cm": 20,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/bJecN58ng42Ldmc0HzabK11"
+                    }
+                },
+                {
+                    "dimensions": "60 × 40 cm",
+                    "height_cm": 60,
+                    "width_cm": 40,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/cNibJ1fPIar9ci8eypabK12"
+                    }
+                },
+                {
+                    "dimensions": "120 × 80 cm",
+                    "height_cm": 120,
+                    "width_cm": 80,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/bJecN58ng56P2HygGxabK13"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-graffiti-detail.jpg",
+                "width": 667,
+                "height": 1000,
+                "webp": "/images/responsive/lars-berg-graffiti-detail-1",
+                "webp_widths": [
+                    480,
+                    667
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-graffiti-detail-1.webp",
+                "width": 1600,
+                "height": 1930
+            },
+            "alt": "Graffiti detail, by Lars A. Berg: cracked white paint and patches of bright blue spray paint above a dark band flecked with rust red, like clouds over a hillside",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-graffiti-detail-4",
+            "artist": "lars",
+            "card_id": "graffiti-detail-4",
+            "title": "Graffiti detail 4",
+            "year": "2025",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "20 × 30 cm",
+                    "height_cm": 20,
+                    "width_cm": 30,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/6oUbJ16f842L3LC1LDabK14"
+                    }
+                },
+                {
+                    "dimensions": "40 × 60 cm",
+                    "height_cm": 40,
+                    "width_cm": 60,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/fZuaEXdHA6aT1Du4XPabK15"
+                    }
+                },
+                {
+                    "dimensions": "80 × 120 cm",
+                    "height_cm": 80,
+                    "width_cm": 120,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/4gM14n9rkdDleqgdulabK16"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-graffiti-detail-4.jpg",
+                "width": 1000,
+                "height": 667,
+                "webp": "/images/responsive/lars-berg-graffiti-detail-4",
+                "webp_widths": [
+                    480,
+                    800,
+                    1000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-graffiti-detail-4.webp",
+                "width": 1930,
+                "height": 1600
+            },
+            "alt": "Graffiti detail 4, by Lars A. Berg: a red spray-painted surface fading into white, where pale paint below forms a row of spires like a distant city skyline",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-graffiti-detail-5",
+            "artist": "lars",
+            "card_id": "graffiti-detail-5",
+            "title": "Graffiti detail 5",
+            "year": "2024",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "20 × 30 cm",
+                    "height_cm": 20,
+                    "width_cm": 30,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cIbJ19rkgPxeqg8a1abK17"
+                    }
+                },
+                {
+                    "dimensions": "40 × 60 cm",
+                    "height_cm": 40,
+                    "width_cm": 60,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/9B65kDdHAeHpeqg2PHabK18"
+                    }
+                },
+                {
+                    "dimensions": "80 × 120 cm",
+                    "height_cm": 80,
+                    "width_cm": 120,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/cNi00j8ng8j15TKeypabK19"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-graffiti-detail-5.jpg",
+                "width": 2000,
+                "height": 1333,
+                "webp": "/images/responsive/lars-berg-graffiti-detail-5",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-graffiti-detail-5.webp",
+                "width": 2413,
+                "height": 2000
+            },
+            "alt": "Graffiti detail 5, by Lars A. Berg: a close-up of weathered paint, a vivid orange-red stain spreading across a dark surface pitted with small round bubbles",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-rust-on-loader-bucket",
+            "artist": "lars",
+            "card_id": "rust-on-loader-bucket",
+            "title": "Rust on loader bucket",
+            "year": "2024",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "20 × 30 cm",
+                    "height_cm": 20,
+                    "width_cm": 30,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/7sY28r32W8j15TKeypabK1a"
+                    }
+                },
+                {
+                    "dimensions": "40 × 60 cm",
+                    "height_cm": 40,
+                    "width_cm": 60,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/3cIfZhcDwdDl95WfCtabK1b"
+                    }
+                },
+                {
+                    "dimensions": "80 × 120 cm",
+                    "height_cm": 80,
+                    "width_cm": 120,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/00wbJ132W6aTaa04XPabK1c"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-rust-on-loader-bucket.jpg",
+                "width": 2000,
+                "height": 1333,
+                "webp": "/images/responsive/lars-berg-digger-detail",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    2000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-rust-on-loader-bucket.webp",
+                "width": 2413,
+                "height": 2000
+            },
+            "alt": "Rust on loader bucket, by Lars A. Berg: worn yellow paint streaked with dark scrapes, a tall dark mark standing up from the bottom edge like a figure in a windswept field",
+            "subjects": [
+                "Abstract"
+            ]
+        },
+        {
+            "slug": "lars-a-berg-trash-bin",
+            "artist": "lars",
+            "card_id": "trash-bin",
+            "title": "Trash bin",
+            "year": "2023",
+            "medium": "Archival pigment print · Hahnemühle Photo Rag Satin",
+            "art_medium": "Archival pigment print on Hahnemühle Photo Rag Satin",
+            "printed": null,
+            "availability": "InStock",
+            "sizes": [
+                {
+                    "dimensions": "20 × 30 cm",
+                    "height_cm": 20,
+                    "width_cm": 30,
+                    "edition": "Edition of 50",
+                    "edition_size": 50,
+                    "price": 168,
+                    "online_limit": 10,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/7sY00jeLE0Qzaa075XabK1d"
+                    }
+                },
+                {
+                    "dimensions": "40 × 60 cm",
+                    "height_cm": 40,
+                    "width_cm": 60,
+                    "edition": "Edition of 30",
+                    "edition_size": 30,
+                    "price": 325,
+                    "online_limit": 5,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/cNi3cvdHA1UD4PGdulabK1e"
+                    }
+                },
+                {
+                    "dimensions": "80 × 120 cm",
+                    "height_cm": 80,
+                    "width_cm": 120,
+                    "edition": "Edition of 7",
+                    "edition_size": 7,
+                    "price": 790,
+                    "online_limit": 2,
+                    "purchase_urls": {
+                        "nl": "https://buy.stripe.com/28E28rgTM7eX5TKcqhabK1f"
+                    }
+                }
+            ],
+            "image": {
+                "src": "/images/works/lars-a-berg-trash-bin.jpg",
+                "width": 2000,
+                "height": 1333,
+                "webp": "/images/responsive/lars-berg-trash-bin",
+                "webp_widths": [
+                    480,
+                    800,
+                    1200,
+                    1600,
+                    2000
+                ]
+            },
+            "wall": {
+                "src": "/images/wall/lars-berg-trash-bin.webp",
+                "width": 2413,
+                "height": 2000
+            },
+            "alt": "Trash bin, by Lars A. Berg: black-and-white close-up of scratched grey metal, dark scrape marks rising like tall grass across horizontal lines, the surface darkening towards the bottom edge",
+            "subjects": [
+                "Abstract"
             ]
         }
     ],

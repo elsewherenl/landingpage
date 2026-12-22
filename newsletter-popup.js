@@ -148,7 +148,17 @@
         { title: 'Val Fex', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-val-fex', src: '/images/responsive/elias-kepplinger-moving-mountain-slope-800.webp' },
         { title: 'Upper Gosau Lake', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-upper-gosau-lake', src: '/images/responsive/elias-kepplinger-upper-gosau-lake-800.webp' },
         { title: 'Julier Pass', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-julier-pass', src: '/images/responsive/elias-kepplinger-untitled-switzerland-800.webp' },
-        { title: 'Kleines Sölktal', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-kleines-solktal', src: '/images/responsive/elias-kepplinger-styria-800.webp' }
+        { title: 'Kleines Sölktal', artist: 'Elias Kepplinger', page: '/elias', work_page: '/works/elias-kepplinger-kleines-solktal', src: '/images/responsive/elias-kepplinger-styria-800.webp' },
+        { title: 'Scraped wall by Oslo Bus Terminal', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-scraped-wall-oslo-bus-terminal', src: '/images/responsive/lars-berg-scraped-wall-oslo-bus-terminal-800.webp' },
+        { title: 'Dirt on marble 1', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-dirt-on-marble-1', src: '/images/responsive/lars-berg-dirt-on-marble-1-667.webp' },
+        { title: 'Marble in Italy', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-marble-in-italy', src: '/images/responsive/lars-berg-marble-in-italy-800.webp' },
+        { title: 'Rust on container 2', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-rust-on-container-2', src: '/images/responsive/lars-berg-rust-on-container-2-800.webp' },
+        { title: 'Rust on container 3', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-rust-on-container-3', src: '/images/responsive/lars-berg-rust-on-container-3-667.webp' },
+        { title: 'Graffiti detail', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-graffiti-detail', src: '/images/responsive/lars-berg-graffiti-detail-1-667.webp' },
+        { title: 'Graffiti detail 4', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-graffiti-detail-4', src: '/images/responsive/lars-berg-graffiti-detail-4-800.webp' },
+        { title: 'Graffiti detail 5', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-graffiti-detail-5', src: '/images/responsive/lars-berg-graffiti-detail-5-800.webp' },
+        { title: 'Rust on loader bucket', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-rust-on-loader-bucket', src: '/images/responsive/lars-berg-digger-detail-800.webp' },
+        { title: 'Trash bin', artist: 'Lars A. Berg', page: '/lars', work_page: '/works/lars-a-berg-trash-bin', src: '/images/responsive/lars-berg-trash-bin-800.webp' }
     ];
 
     function escapeHtml(str) {

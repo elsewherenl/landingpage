@@ -13,6 +13,7 @@
  *                                       LIVE (live key in .env): links are written into works.json as purchase_urls
  *   node --env-file=.env stripe-sync.js --report [--live]
  *                                       per work and size: edition, sold offline, sold online, remaining
+ *   Add --drafts to any of these for the works in works-drafts.json (not public yet) instead of works.json
  *
  * The key is only ever read from the STRIPE_KEY environment variable and never
  * written anywhere by this script.
@@ -26,7 +27,8 @@
  *
  * Editions: each size's cap is edition_size minus sold_offline (raise sold_offline
  * in works.json when an Enquire sale completes). Stripe counts online sales itself
- * and switches a link off when its cap is reached. With more than one destination,
+ * and switches a link off when its cap is reached. An optional online_limit on a size
+ * caps online sales lower than the edition (e.g. while the artist also sells it). With more than one destination,
  * each link's cap is what remains plus its own sales, so run the script after a
  * sale to bring the other destination's cap down.
  *
@@ -40,13 +42,15 @@ const path = require('path');
 
 const SITE = 'https://elsewherecollective.nl';
 const ROOT = __dirname;
-const WORKS_FILE = path.join(ROOT, 'works.json');
 const TEST_LINKS_FILE = path.join(ROOT, 'stripe-links.test.json');
 
 const args = new Set(process.argv.slice(2));
 const LIVE = args.has('--live');
 const APPLY = args.has('--apply');
 const REPORT = args.has('--report');
+// --drafts: only the works not public yet (gitignored works-drafts.json, see generate.js --drafts)
+const DRAFTS = args.has('--drafts');
+const WORKS_FILE = path.join(ROOT, DRAFTS ? 'works-drafts.json' : 'works.json');
 const KEY = process.env.STRIPE_KEY || '';
 
 // Print size bands, unframed, by the print's longest side. Longer than 125 cm: Enquire only.
@@ -101,7 +105,7 @@ function eligibleSizes(data) {
                 : !bandFor(size) ? 'longer than 125 cm'
                 : null;
             out.push({ work, artist, size, band: bandFor(size), skip: why,
-                cap: (size.edition_size || 0) - (size.sold_offline || 0) });
+                cap: Math.min((size.edition_size || 0) - (size.sold_offline || 0), size.online_limit ?? Infinity) });
         }
     }
     return out;
@@ -336,7 +340,7 @@ async function main() {
             if (r.sold_out) size.sold_out = true; else delete size.sold_out;
         }
         fs.writeFileSync(WORKS_FILE, JSON.stringify(data, null, 4) + '\n');
-        console.log('\nworks.json updated. Run node generate.js --works next.');
+        console.log(`\n${path.basename(WORKS_FILE)} updated. Run node generate.js ${DRAFTS ? '--drafts' : '--works'} next.`);
     } else {
         fs.writeFileSync(TEST_LINKS_FILE, JSON.stringify(results, null, 2) + '\n');
         console.log(`\nTest links written to ${path.basename(TEST_LINKS_FILE)} (not committed).`);

@@ -423,19 +423,21 @@ function isoDate(date) {
 // the pages sit one folder down.
 // ---------------------------------------------------------------------------
 const WORKS_PATH = path.join(ROOT, 'works.json');
+// Works not public yet (same shape as works.json; gitignored, may not exist): see writeDraftPages
+const DRAFT_WORKS_PATH = path.join(ROOT, 'works-drafts.json');
 const WORKS_DIR = path.join(ROOT, 'works');
 const SITE = 'https://elsewherecollective.nl';
 const DEFAULT_COLLECTING_NOTE = 'All works are offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request.';
 // Online purchase: the destination whose Stripe links the work pages use (stripe-sync.js
 // DESTINATIONS; Netherlands only at launch), and the line under Purchase and Enquire.
 const PURCHASE_DESTINATION = 'nl';
-const PURCHASE_NOTE = 'Online purchases are available within the Netherlands, with tracked delivery. International delivery and framing are available on request.';
+const PURCHASE_NOTE = 'Online purchases are available within the Netherlands, with tracked delivery. Shipping costs are added at checkout. International delivery and framing are available on request.';
 // With Purchase on the page, framing is in PURCHASE_NOTE, so the collecting note drops its own framing sentence
 const withoutFraming = note => note.replace(/\s*Professional framing is available on request\.?/i, '').trim();
 
-function readWorks() {
-    if (!fs.existsSync(WORKS_PATH)) return { artists: {}, works: [] };
-    const data = JSON.parse(fs.readFileSync(WORKS_PATH, 'utf8'));
+function readWorks(file = WORKS_PATH) {
+    if (!fs.existsSync(file)) return { artists: {}, works: [] };
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     const seen = new Set();
     for (const work of data.works) {
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(work.slug)) throw new Error(`works.json: bad slug "${work.slug}"`);
@@ -841,6 +843,24 @@ function writeWorkPages() {
     return pageFileByUrl;
 }
 
+// `node generate.js --drafts`: pages for works not public yet, from the
+// gitignored works-drafts.json. Same template, but noindex, and they touch
+// nothing public: no sitemap, llms.txt, works.json or other page. To publish,
+// move the artist and works into works.json and run --works.
+function writeDraftPages() {
+    const live = new Set(readWorks().works.map(w => w.slug));
+    const data = readWorks(DRAFT_WORKS_PATH);
+    const robots = '<meta name="robots" content="index, follow">';
+    for (const work of data.works) {
+        if (live.has(work.slug)) throw new Error(`works-drafts.json: "${work.slug}" is already public in works.json`);
+        const html = renderWorkPage(work, data.artists[work.artist], work.artist);
+        if (!html.includes(robots)) throw new Error('writeDraftPages: robots tag not found in the template');
+        const file = path.join('works', `${work.slug}.html`);
+        const changed = writeIfChanged(path.join(ROOT, file), html.replace(robots, '<meta name="robots" content="noindex, nofollow">'));
+        console.log(`  ${changed ? 'wrote' : 'unchanged'} ${file} (draft, noindex)`);
+    }
+}
+
 // Adds a sitemap <url> block for any page not yet listed (artwork pages)
 function ensureSitemapEntries(sitemapXml, urls) {
     for (const url of urls) {
@@ -966,7 +986,8 @@ const PAGE_FILE_BY_URL = {
     [`${SITE}/nad`]: 'nad.html',
     [`${SITE}/aleksey`]: 'aleksey.html',
     [`${SITE}/jesula`]: 'jesula.html',
-    [`${SITE}/elias`]: 'elias.html'
+    [`${SITE}/elias`]: 'elias.html',
+    [`${SITE}/lars`]: 'lars.html'
 };
 
 // A page's visible text (no scripts, styles or tags), for checking what it says
@@ -1333,6 +1354,11 @@ function finishSite(workPageFileByUrl) {
 async function main() {
     if (process.argv.includes('--indexnow')) {
         await submitIndexNow(process.argv.includes('--all'));
+        return;
+    }
+
+    if (process.argv.includes('--drafts')) {
+        writeDraftPages();
         return;
     }
 

@@ -22,7 +22,7 @@ Its curatorial programme centres on three recurring themes:
 
 ## Collecting photography
 
-elsewhere sells limited-edition photographs by the 6 artists it represents: 28 works on sale, priced from €275 to €4,495 depending on the work and print size. Every work has its own page with images, sizes, editions and prices, listed below under "Available works".
+elsewhere sells limited-edition photographs by the 7 artists it represents: 38 works on sale, priced from €168 to €4,495 depending on the work and print size. Every work has its own page with images, sizes, editions and prices, listed below under "Available works".
 
 - How to buy: buy online from the artwork page (paid securely through Stripe; delivery within the Netherlands, unframed), or enquire through the artwork page or by email. For enquiries, elsewhere confirms availability and answers any questions, then sends an invoice; payment is by bank transfer.
 - Prices: all prices are in euros. No VAT is charged: elsewhere participates in the Dutch small business scheme (KOR). Online purchases show delivery at checkout; for enquiries, delivery and any framing costs are confirmed before purchase.
@@ -97,6 +97,7 @@ Contemporary landscape and environmental photography exploring nature, place and
 
 ## Artists and available works
 
+- [Lars A. Berg](https://elsewherecollective.nl/lars): Oslo-based photographer. Abstract, painterly photographs of rust, scraped paint, graffiti and weathered surfaces. Limited-edition Hahnemühle prints.
 - [Elias Kepplinger](https://elsewherecollective.nl/elias): Austrian analogue photographer in Amsterdam. Hand-printed silver gelatin landscapes of the changing Alps, including The Moving Mountain, in limited editions.
 - [Aleksey Kondratyev](https://elsewherecollective.nl/aleksey): Los Angeles-based documentary photographer. Limited-edition prints from Ice Fishers, on Kazakh fishers of the Ishim River.
 - [Nad E Ali](https://elsewherecollective.nl/nad): Artist from Lahore and Foam Talent 2026. Limited-edition prints from Horse / Men, on the Zuljanah processions of Lahore.
@@ -112,6 +113,16 @@ Works on sale, grouped by price, print size, process and subject. A work offered
 
 #### Under €500
 
+- [Scraped wall by Oslo Bus Terminal](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal) by Lars A. Berg: €168 (20 × 30 cm); €325 (40 × 60 cm)
+- [Dirt on marble 1](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1) by Lars A. Berg: €168 (30 × 20 cm); €325 (60 × 40 cm)
+- [Marble in Italy](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy) by Lars A. Berg: €168 (30 × 20 cm); €325 (60 × 40 cm)
+- [Rust on container 2](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2) by Lars A. Berg: €168 (20 × 30 cm); €325 (40 × 60 cm)
+- [Rust on container 3](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3) by Lars A. Berg: €168 (30 × 20 cm); €325 (60 × 40 cm)
+- [Graffiti detail](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail) by Lars A. Berg: €168 (30 × 20 cm); €325 (60 × 40 cm)
+- [Graffiti detail 4](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4) by Lars A. Berg: €168 (20 × 30 cm); €325 (40 × 60 cm)
+- [Graffiti detail 5](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5) by Lars A. Berg: €168 (20 × 30 cm); €325 (40 × 60 cm)
+- [Rust on loader bucket](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket) by Lars A. Berg: €168 (20 × 30 cm); €325 (40 × 60 cm)
+- [Trash bin](https://elsewherecollective.nl/works/lars-a-berg-trash-bin) by Lars A. Berg: €168 (20 × 30 cm); €325 (40 × 60 cm)
 - [Kleines Sölktal](https://elsewherecollective.nl/works/elias-kepplinger-kleines-solktal) by Elias Kepplinger: €275 (28 × 25 cm); €400 (44 × 40 cm)
 - [Di passaggio](https://elsewherecollective.nl/works/andrea-rosselli-di-passaggio) by Andrea Rosselli: €450 (12 × 12 cm)
 - [Ballerina](https://elsewherecollective.nl/works/andrea-rosselli-ballerina) by Andrea Rosselli: €475 (12 × 12 cm)
@@ -136,6 +147,16 @@ Works on sale, grouped by price, print size, process and subject. A work offered
 - [Hohes Kreuz](https://elsewherecollective.nl/works/elias-kepplinger-hohes-kreuz) by Elias Kepplinger: €700 (48 × 50 cm)
 - [Lucent Shadows](https://elsewherecollective.nl/works/jesula-toussaint-visser-lucent-shadows) by Jésula Toussaint Visser: €750 (28 × 20 cm)
 - [View of Krippenstein](https://elsewherecollective.nl/works/elias-kepplinger-view-of-krippenstein) by Elias Kepplinger: €750 (58 × 48 cm)
+- [Scraped wall by Oslo Bus Terminal](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal) by Lars A. Berg: €790 (80 × 120 cm)
+- [Dirt on marble 1](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1) by Lars A. Berg: €790 (120 × 80 cm)
+- [Marble in Italy](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy) by Lars A. Berg: €790 (120 × 80 cm)
+- [Rust on container 2](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2) by Lars A. Berg: €790 (80 × 120 cm)
+- [Rust on container 3](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3) by Lars A. Berg: €790 (120 × 80 cm)
+- [Graffiti detail](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail) by Lars A. Berg: €790 (120 × 80 cm)
+- [Graffiti detail 4](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4) by Lars A. Berg: €790 (80 × 120 cm)
+- [Graffiti detail 5](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5) by Lars A. Berg: €790 (80 × 120 cm)
+- [Rust on loader bucket](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket) by Lars A. Berg: €790 (80 × 120 cm)
+- [Trash bin](https://elsewherecollective.nl/works/lars-a-berg-trash-bin) by Lars A. Berg: €790 (80 × 120 cm)
 - [Thought Bubble](https://elsewherecollective.nl/works/jesula-toussaint-visser-thought-bubble) by Jésula Toussaint Visser: €850 (30 × 20 cm)
 
 #### €1,000 to €1,999
@@ -169,6 +190,16 @@ Works on sale, grouped by price, print size, process and subject. A work offered
 
 #### Small (longest side up to 40 cm)
 
+- [Scraped wall by Oslo Bus Terminal](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal) by Lars A. Berg: 20 × 30 cm, €168
+- [Dirt on marble 1](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1) by Lars A. Berg: 30 × 20 cm, €168
+- [Marble in Italy](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy) by Lars A. Berg: 30 × 20 cm, €168
+- [Rust on container 2](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2) by Lars A. Berg: 20 × 30 cm, €168
+- [Rust on container 3](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3) by Lars A. Berg: 30 × 20 cm, €168
+- [Graffiti detail](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail) by Lars A. Berg: 30 × 20 cm, €168
+- [Graffiti detail 4](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4) by Lars A. Berg: 20 × 30 cm, €168
+- [Graffiti detail 5](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5) by Lars A. Berg: 20 × 30 cm, €168
+- [Rust on loader bucket](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket) by Lars A. Berg: 20 × 30 cm, €168
+- [Trash bin](https://elsewherecollective.nl/works/lars-a-berg-trash-bin) by Lars A. Berg: 20 × 30 cm, €168
 - [Kleines Sölktal](https://elsewherecollective.nl/works/elias-kepplinger-kleines-solktal) by Elias Kepplinger: 28 × 25 cm, €275
 - [Di passaggio](https://elsewherecollective.nl/works/andrea-rosselli-di-passaggio) by Andrea Rosselli: 12 × 12 cm, €450
 - [Ballerina](https://elsewherecollective.nl/works/andrea-rosselli-ballerina) by Andrea Rosselli: 12 × 12 cm, €475
@@ -183,6 +214,16 @@ Works on sale, grouped by price, print size, process and subject. A work offered
 
 #### Medium (longest side 41 to 80 cm)
 
+- [Scraped wall by Oslo Bus Terminal](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal) by Lars A. Berg: 40 × 60 cm, €325
+- [Dirt on marble 1](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1) by Lars A. Berg: 60 × 40 cm, €325
+- [Marble in Italy](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy) by Lars A. Berg: 60 × 40 cm, €325
+- [Rust on container 2](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2) by Lars A. Berg: 40 × 60 cm, €325
+- [Rust on container 3](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3) by Lars A. Berg: 60 × 40 cm, €325
+- [Graffiti detail](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail) by Lars A. Berg: 60 × 40 cm, €325
+- [Graffiti detail 4](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4) by Lars A. Berg: 40 × 60 cm, €325
+- [Graffiti detail 5](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5) by Lars A. Berg: 40 × 60 cm, €325
+- [Rust on loader bucket](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket) by Lars A. Berg: 40 × 60 cm, €325
+- [Trash bin](https://elsewherecollective.nl/works/lars-a-berg-trash-bin) by Lars A. Berg: 40 × 60 cm, €325
 - [Kleines Sölktal](https://elsewherecollective.nl/works/elias-kepplinger-kleines-solktal) by Elias Kepplinger: 44 × 40 cm, €400; 67 × 60 cm, €650
 - [Upper Gosau Lake](https://elsewherecollective.nl/works/elias-kepplinger-upper-gosau-lake) by Elias Kepplinger: 44 × 43 cm, €650
 - [Icefall with a View of Hoher Gjaidstein](https://elsewherecollective.nl/works/elias-kepplinger-icefall-hoher-gjaidstein) by Elias Kepplinger: 47.5 × 40.5 cm, €675
@@ -207,6 +248,16 @@ Works on sale, grouped by price, print size, process and subject. A work offered
 
 #### Large (longest side over 80 cm)
 
+- [Scraped wall by Oslo Bus Terminal](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal) by Lars A. Berg: 80 × 120 cm, €790
+- [Dirt on marble 1](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1) by Lars A. Berg: 120 × 80 cm, €790
+- [Marble in Italy](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy) by Lars A. Berg: 120 × 80 cm, €790
+- [Rust on container 2](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2) by Lars A. Berg: 80 × 120 cm, €790
+- [Rust on container 3](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3) by Lars A. Berg: 120 × 80 cm, €790
+- [Graffiti detail](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail) by Lars A. Berg: 120 × 80 cm, €790
+- [Graffiti detail 4](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4) by Lars A. Berg: 80 × 120 cm, €790
+- [Graffiti detail 5](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5) by Lars A. Berg: 80 × 120 cm, €790
+- [Rust on loader bucket](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket) by Lars A. Berg: 80 × 120 cm, €790
+- [Trash bin](https://elsewherecollective.nl/works/lars-a-berg-trash-bin) by Lars A. Berg: 80 × 120 cm, €790
 - [The Unveiling of Sardar Badshah](https://elsewherecollective.nl/works/nad-e-ali-the-unveiling-of-sardar-badshah) by Nad E Ali: 70 × 100 cm, €1,000
 - [Moving through Remembrance](https://elsewherecollective.nl/works/nad-e-ali-moving-through-remembrance) by Nad E Ali: 70 × 100 cm, €1,000
 - [Apples of Hope: Mannat for Ali Asghar (AS)](https://elsewherecollective.nl/works/nad-e-ali-apples-of-hope) by Nad E Ali: 100 × 70 cm, €1,000
@@ -252,6 +303,16 @@ Sizing available on request: [Hoher Dachstein, Northwest](https://elsewherecolle
 - [Ice Fishers 15](https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-15) by Aleksey Kondratyev: Archival pigment print · Hahnemühle FineArt Baryta
 - [Ice Fishers 20](https://elsewherecollective.nl/works/aleksey-kondratyev-untitled-20) by Aleksey Kondratyev: Archival pigment print · Hahnemühle FineArt Baryta
 - [Kleines Sölktal](https://elsewherecollective.nl/works/elias-kepplinger-kleines-solktal) by Elias Kepplinger: Archival pigment print · Hahnemühle FineArt Baryta
+- [Scraped wall by Oslo Bus Terminal](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Dirt on marble 1](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Marble in Italy](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Rust on container 2](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Rust on container 3](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Graffiti detail](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Graffiti detail 4](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Graffiti detail 5](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Rust on loader bucket](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
+- [Trash bin](https://elsewherecollective.nl/works/lars-a-berg-trash-bin) by Lars A. Berg: Archival pigment print · Hahnemühle Photo Rag Satin
 
 #### Other prints (paper as given on the work page)
 
@@ -262,6 +323,19 @@ Sizing available on request: [Hoher Dachstein, Northwest](https://elsewherecolle
 - [Doll](https://elsewherecollective.nl/works/jesula-toussaint-visser-doll) by Jésula Toussaint Visser: Epson Cold Press Natural
 
 ### By subject
+
+#### Abstract
+
+- [Scraped wall by Oslo Bus Terminal](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal) by Lars A. Berg
+- [Dirt on marble 1](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1) by Lars A. Berg
+- [Marble in Italy](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy) by Lars A. Berg
+- [Rust on container 2](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2) by Lars A. Berg
+- [Rust on container 3](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3) by Lars A. Berg
+- [Graffiti detail](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail) by Lars A. Berg
+- [Graffiti detail 4](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4) by Lars A. Berg
+- [Graffiti detail 5](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5) by Lars A. Berg
+- [Rust on loader bucket](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket) by Lars A. Berg
+- [Trash bin](https://elsewherecollective.nl/works/lars-a-berg-trash-bin) by Lars A. Berg
 
 #### Architecture
 
@@ -410,6 +484,21 @@ All works are offered in limited editions and accompanied by a certificate of au
 - [Kleines Sölktal (Summer 2025)](https://elsewherecollective.nl/works/elias-kepplinger-kleines-solktal): Archival pigment print · Hahnemühle FineArt Baryta. 28 × 25 cm, Edition of 20 (+2 Artist Proofs), €275; 44 × 40 cm, Edition of 15 (+2 Artist Proofs), €400; 67 × 60 cm, Edition of 10 (+2 Artist Proofs), €650; 100 × 90 cm, Edition of 5 (+2 Artist Proofs), €1,050.
 
 Elias’s photographs are offered in limited editions, as hand-printed silver gelatin or archival pigment prints, and accompanied by a certificate of authenticity. Professional framing is available on request.
+
+### Lars A. Berg
+
+- [Scraped wall by Oslo Bus Terminal (2024)](https://elsewherecollective.nl/works/lars-a-berg-scraped-wall-oslo-bus-terminal): Archival pigment print · Hahnemühle Photo Rag Satin. 20 × 30 cm, Edition of 50, €168; 40 × 60 cm, Edition of 30, €325; 80 × 120 cm, Edition of 7, €790.
+- [Dirt on marble 1 (2024)](https://elsewherecollective.nl/works/lars-a-berg-dirt-on-marble-1): Archival pigment print · Hahnemühle Photo Rag Satin. 30 × 20 cm, Edition of 50, €168; 60 × 40 cm, Edition of 30, €325; 120 × 80 cm, Edition of 7, €790.
+- [Marble in Italy (2024)](https://elsewherecollective.nl/works/lars-a-berg-marble-in-italy): Archival pigment print · Hahnemühle Photo Rag Satin. 30 × 20 cm, Edition of 50, €168; 60 × 40 cm, Edition of 30, €325; 120 × 80 cm, Edition of 7, €790.
+- [Rust on container 2 (2024)](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-2): Archival pigment print · Hahnemühle Photo Rag Satin. 20 × 30 cm, Edition of 50, €168; 40 × 60 cm, Edition of 30, €325; 80 × 120 cm, Edition of 7, €790.
+- [Rust on container 3 (2023)](https://elsewherecollective.nl/works/lars-a-berg-rust-on-container-3): Archival pigment print · Hahnemühle Photo Rag Satin. 30 × 20 cm, Edition of 50, €168; 60 × 40 cm, Edition of 30, €325; 120 × 80 cm, Edition of 7, €790.
+- [Graffiti detail (2024)](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail): Archival pigment print · Hahnemühle Photo Rag Satin. 30 × 20 cm, Edition of 50, €168; 60 × 40 cm, Edition of 30, €325; 120 × 80 cm, Edition of 7, €790.
+- [Graffiti detail 4 (2025)](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-4): Archival pigment print · Hahnemühle Photo Rag Satin. 20 × 30 cm, Edition of 50, €168; 40 × 60 cm, Edition of 30, €325; 80 × 120 cm, Edition of 7, €790.
+- [Graffiti detail 5 (2024)](https://elsewherecollective.nl/works/lars-a-berg-graffiti-detail-5): Archival pigment print · Hahnemühle Photo Rag Satin. 20 × 30 cm, Edition of 50, €168; 40 × 60 cm, Edition of 30, €325; 80 × 120 cm, Edition of 7, €790.
+- [Rust on loader bucket (2024)](https://elsewherecollective.nl/works/lars-a-berg-rust-on-loader-bucket): Archival pigment print · Hahnemühle Photo Rag Satin. 20 × 30 cm, Edition of 50, €168; 40 × 60 cm, Edition of 30, €325; 80 × 120 cm, Edition of 7, €790.
+- [Trash bin (2023)](https://elsewherecollective.nl/works/lars-a-berg-trash-bin): Archival pigment print · Hahnemühle Photo Rag Satin. 20 × 30 cm, Edition of 50, €168; 40 × 60 cm, Edition of 30, €325; 80 × 120 cm, Edition of 7, €790.
+
+All works are offered in limited editions and accompanied by a certificate of authenticity. Professional framing is available on request.
 
 ## Location
 
