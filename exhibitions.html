@@ -892,8 +892,8 @@
                 margin-top: 2rem;
             }
 
-            /* One column, but with varied scale so it reads as an edit, not
-               a uniform feed: opening night and Aleksey full width, Andrea
+            /* Tablets: one column, but with varied scale so it reads as an
+               edit, not a uniform feed (phones: all full width, below): opening night and Aleksey full width, Andrea
                85%, Jésula 85% on the right, Elias 65% on the left,
                Mitsutaka 85% on the left */
             .exhibition-hero--skina .exh-side {
@@ -941,6 +941,14 @@
 
             .exh-pair > .exh-figure {
                 flex: none;
+                width: 100%;
+            }
+
+            /* Phones: every Skina photo full width and in line, as Alpha's */
+            .exhibition-hero--skina .exh-side,
+            .exh-portrait,
+            .exh-detail,
+            .exh-row-left {
                 width: 100%;
             }
 
@@ -1448,7 +1456,7 @@
                 <!-- Andrea under the poster (medium); Aleksey beside it, the
                      width of the right column (prominent) -->
                 <figure class="exh-figure exh-side">
-                    <picture><source type="image/webp" srcset="images/responsive/skina-andrea-rosselli-480.webp 480w, images/responsive/skina-andrea-rosselli-768.webp 768w" sizes="(max-width: 960px) 85vw, 34vw"><img src="images/exhibitions/skina/skina-andrea-rosselli_web.jpg" alt="Basilica di Galliano, Cantù, Ballerina and Di passaggio by Andrea Rosselli, three black frames with white mounts hung in a row at Skina, with the wall text beside them" width="768" height="576" loading="lazy" decoding="async"></picture>
+                    <picture><source type="image/webp" srcset="images/responsive/skina-andrea-rosselli-480.webp 480w, images/responsive/skina-andrea-rosselli-768.webp 768w" sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 85vw, 34vw"><img src="images/exhibitions/skina/skina-andrea-rosselli_web.jpg" alt="Basilica di Galliano, Cantù, Ballerina and Di passaggio by Andrea Rosselli, three black frames with white mounts hung in a row at Skina, with the wall text beside them" width="768" height="576" loading="lazy" decoding="async"></picture>
                     <figcaption class="photo-credit"><a href="/andrea" class="text-link">Andrea Rosselli</a>, <a href="/works/andrea-rosselli-basilica-di-galliano" class="text-link">Basilica di Galliano, Cant&ugrave;</a>, <a href="/works/andrea-rosselli-ballerina" class="text-link">Ballerina</a> and <a href="/works/andrea-rosselli-di-passaggio" class="text-link">Di passaggio</a></figcaption>
                 </figure>
 
@@ -1462,17 +1470,17 @@
                  on the left, Jésula's large on the right, bottoms aligned -->
             <div class="exhibition-stagger">
                 <figure class="exh-figure exh-detail">
-                    <picture><source type="image/webp" srcset="images/responsive/skina-elias-kepplinger-view-of-krippenstein-480.webp 480w, images/responsive/skina-elias-kepplinger-view-of-krippenstein-733.webp 733w" sizes="(max-width: 960px) 65vw, 38vw"><img src="images/exhibitions/skina/skina-elias-kepplinger-view-of-krippenstein_web.jpg" alt="View of Krippenstein (Spring 2026) by Elias Kepplinger, a black-and-white print of misty mountain ridges and snow-patched rock in a white mount at Skina" width="733" height="782" loading="lazy" decoding="async"></picture>
+                    <picture><source type="image/webp" srcset="images/responsive/skina-elias-kepplinger-view-of-krippenstein-480.webp 480w, images/responsive/skina-elias-kepplinger-view-of-krippenstein-733.webp 733w" sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 65vw, 38vw"><img src="images/exhibitions/skina/skina-elias-kepplinger-view-of-krippenstein_web.jpg" alt="View of Krippenstein (Spring 2026) by Elias Kepplinger, a black-and-white print of misty mountain ridges and snow-patched rock in a white mount at Skina" width="733" height="782" loading="lazy" decoding="async"></picture>
                     <figcaption class="photo-credit"><a href="/elias" class="text-link">Elias Kepplinger</a>, <a href="/works/elias-kepplinger-view-of-krippenstein" class="text-link">View of Krippenstein</a> (Spring 2026)</figcaption>
                 </figure>
 
                 <figure class="exh-figure exh-portrait">
-                    <picture><source type="image/webp" srcset="images/responsive/skina-jesula-toussaint-visser-thought-bubble-480.webp 480w, images/responsive/skina-jesula-toussaint-visser-thought-bubble-800.webp 800w, images/responsive/skina-jesula-toussaint-visser-thought-bubble-1238.webp 1238w" sizes="(max-width: 960px) 85vw, 46vw"><img src="images/exhibitions/skina/skina-jesula-toussaint-visser-thought-bubble_web.jpg" alt="Thought Bubble by Jésula Toussaint Visser, a blurred amber-toned portrait in a black frame on a white wall at Skina, with its wall label" width="1238" height="1708" loading="lazy" decoding="async"></picture>
+                    <picture><source type="image/webp" srcset="images/responsive/skina-jesula-toussaint-visser-thought-bubble-480.webp 480w, images/responsive/skina-jesula-toussaint-visser-thought-bubble-800.webp 800w, images/responsive/skina-jesula-toussaint-visser-thought-bubble-1238.webp 1238w" sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 85vw, 46vw"><img src="images/exhibitions/skina/skina-jesula-toussaint-visser-thought-bubble_web.jpg" alt="Thought Bubble by Jésula Toussaint Visser, a blurred amber-toned portrait in a black frame on a white wall at Skina, with its wall label" width="1238" height="1708" loading="lazy" decoding="async"></picture>
                     <figcaption class="photo-credit"><a href="/jesula" class="text-link">J&eacute;sula Toussaint Visser</a>, <a href="/works/jesula-toussaint-visser-thought-bubble" class="text-link">Thought Bubble</a></figcaption>
                 </figure>
 
                 <figure class="exh-figure exh-row-left">
-                    <picture><source type="image/webp" srcset="images/responsive/skina-mitsutaka-tsuryu-in-transit-480.webp 480w, images/responsive/skina-mitsutaka-tsuryu-in-transit-800.webp 800w, images/responsive/skina-mitsutaka-tsuryu-in-transit-1295.webp 1295w" sizes="(max-width: 960px) 85vw, 52vw"><img src="images/exhibitions/skina/skina-mitsutaka-tsuryu-in-transit_web.jpg" alt="In Transit by Mitsutaka Tsuryu, a blurred black-and-white Tokyo station platform in a dark frame, with its wall label and the series text for Presence and Absence beside it at Skina" width="1295" height="1214" loading="lazy" decoding="async"></picture>
+                    <picture><source type="image/webp" srcset="images/responsive/skina-mitsutaka-tsuryu-in-transit-480.webp 480w, images/responsive/skina-mitsutaka-tsuryu-in-transit-800.webp 800w, images/responsive/skina-mitsutaka-tsuryu-in-transit-1295.webp 1295w" sizes="(max-width: 600px) calc(100vw - 3rem), (max-width: 960px) 85vw, 52vw"><img src="images/exhibitions/skina/skina-mitsutaka-tsuryu-in-transit_web.jpg" alt="In Transit by Mitsutaka Tsuryu, a blurred black-and-white Tokyo station platform in a dark frame, with its wall label and the series text for Presence and Absence beside it at Skina" width="1295" height="1214" loading="lazy" decoding="async"></picture>
                     <figcaption class="photo-credit"><a href="/mitsutaka" class="text-link">Mitsutaka Tsuryu</a>, <a href="/works/mitsutaka-tsuryu-in-transit" class="text-link">In Transit</a></figcaption>
                 </figure>
             </div>
