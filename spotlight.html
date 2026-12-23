@@ -5379,7 +5379,7 @@ Materially entangled with the very landscape he is documenting, Aindreas asks, â
         trackEvent('view_available_works', {
             artist_name: artistEl ? artistEl.textContent.trim() : '',
             artist_page: link.getAttribute('href'),
-            source: link.classList.contains('entry-link') ? 'editorial' : 'lightbox'
+            click_location: link.classList.contains('entry-link') ? 'editorial' : 'lightbox'
         });
     });
 </script>

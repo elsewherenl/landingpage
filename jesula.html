@@ -2559,7 +2559,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function trackWallView(source) {
         if (typeof trackEvent !== 'function') return;
-        trackEvent('view_on_wall', { artwork_title: triggers[currentIndex].getAttribute('data-title') || '', source: source });
+        trackEvent('view_on_wall', { artwork_title: triggers[currentIndex].getAttribute('data-title') || '', click_location: source });
     }
 
     document.querySelectorAll('.wall-btn').forEach(function (btn) {

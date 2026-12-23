@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
             b.setAttribute('aria-pressed', String(b === btn));
         });
         if (showWall) {
-            trackEvent('view_on_wall', { artwork_title: article.getAttribute('data-title'), source: 'work_page' });
+            trackEvent('view_on_wall', { artwork_title: article.getAttribute('data-title'), click_location: 'work_page' });
         }
     });
 })();
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', function () {
         box.setAttribute('aria-hidden', 'false');
         document.body.classList.add('enquiry-open');
         lastLink = link;
-        trackEvent('enquire_click', Object.assign({ artist_name: artist, artwork_title: title, source: 'work_page' },
+        trackEvent('enquire_click', Object.assign({ artist_name: artist, artwork_title: title, click_location: 'work_page' },
             size ? { print_size: size } : {}));
         setTimeout(function () { form.elements.name.focus({ preventScroll: true }); }, 50);
     }
@@ -282,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
         link.addEventListener('click', function () {
             trackEvent('purchase_click', { artist_name: artist, artwork_title: title,
                 print_size: link.getAttribute('data-size') || '', value: Number(link.getAttribute('data-value')) || 0,
-                currency: 'EUR', source: 'work_page' });
+                currency: 'EUR', click_location: 'work_page' });
         });
     });
     box.querySelector('.enquiry-close').addEventListener('click', close);
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '. We’ll reply to ' + form.elements.email.value.trim() + ' shortly.';
         box.classList.add('is-sent');
         box.querySelector('.enquiry-panel').scrollTop = 0;
-        trackEvent('enquiry_sent', { artist_name: artist, artwork_title: title, print_size: current.size, source: 'work_page' });
+        trackEvent('enquiry_sent', { artist_name: artist, artwork_title: title, print_size: current.size, click_location: 'work_page' });
         form.reset();
     }
 
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (toWall === wallMode) return;
             wallMode = toWall;
             render();
-            if (toWall) trackEvent('view_on_wall', { artwork_title: trigger.getAttribute('data-title') || '', source: 'lightbox' });
+            if (toWall) trackEvent('view_on_wall', { artwork_title: trigger.getAttribute('data-title') || '', click_location: 'lightbox' });
         });
     });
 
